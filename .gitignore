@@ -1,0 +1,8 @@
+# Rascunhos internos: ficam só no computador, nunca no repositório público
+modelo-de-negocio.md
+vela-solucao.html
+_rascunhos/
+
+# Sistema
+.DS_Store
+Thumbs.db
