@@ -249,3 +249,10 @@
   .sg-src{grid-column:2}
   .med{grid-template-columns:1fr 1fr}
 }
+/* anel de risco maior, com o texto curto dentro; ponto da situação com a cor certa */
+.pv-ringwrap,.pv-ring{width:136px;height:136px}
+.pv-ring circle{stroke-width:8}
+.pv-ringtxt b{font-size:32px;letter-spacing:-.04em}
+.pv-ringtxt span{font-size:10.5px;margin-top:4px;max-width:92px}
+.pv-ringtxt .rw{font-size:12px;margin-bottom:1px}
+.chip-st.s-stable i{background:var(--low)} .chip-st.s-post i{background:var(--medium)}

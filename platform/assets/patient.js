@@ -1,8 +1,9 @@
-/* Plataforma Vela (demo): ficha do idoso. Primeira versão: só a Dona Maria. Dados fictícios. */
+/* Plataforma Vela (demo): ficha do idoso. A Maria está aqui; as outras fichas vêm de fichas.js (VelaPatient.add). Dados fictícios. */
 window.VelaPatient = (function () {
   var DETAIL = {
     'maria-souza': {
       lives: 'Mora sozinha · filha Ana a 20 min',
+      why: 'Por que a Vela sinalizou a Maria', chip: 'Caso aberto às 07:05', famTo: 'à Ana',
       intake: 'Avaliação de entrada por enfermeira em 12 mar 2035',
       changeText: 'Muito diferente do normal dela',
       contacts: { self: 'Ligar para Maria', family: 'Mensagem para Ana' },
@@ -129,6 +130,12 @@ window.VelaPatient = (function () {
   function num(v, f) { return v.toLocaleString('pt-BR', { minimumFractionDigits: f, maximumFractionDigits: f }); }
   var premise = '<span class="pv-premise" title="Supõe o compartilhamento de dados de energia (Open Energy) funcionando no Brasil">premissa 2035</span>';
 
+  /* como falar da pessoa: a Maria / o José, dela / dele */
+  function who(p) {
+    var f = p.sex === 'f', n = p.name.split(' ')[0];
+    return { f: f, a: (f ? 'a ' : 'o ') + n, da: (f ? 'da ' : 'do ') + n, dela: f ? 'dela' : 'dele', ela: f ? 'ela' : 'ele' };
+  }
+
   /* anel de risco */
   function ring(p) {
     var r = 52, c = 2 * Math.PI * r, b = band(p.risk);
@@ -175,8 +182,9 @@ window.VelaPatient = (function () {
     var html = '<div class="pv-grid">';
 
     // por que a Vela sinalizou
+    var W = who(p);
     html += '<section class="pv-card pv-why span-2">' +
-      '<div class="pv-ch"><div><div class="pv-eyebrow"><i class="spark-ico"></i>Por que a Vela sinalizou a Maria</div>' +
+      '<div class="pv-ch"><div><div class="pv-eyebrow"><i class="spark-ico"></i>' + esc(M.why) + '</div>' +
       '<p class="pv-summary">' + esc(M.summary) + '</p></div></div>' +
       '<ol class="pv-signals">' + M.signals.map(function (s, i) {
         return '<li><span class="n">' + (i + 1) + '</span><div class="sg-main"><div class="sg-t">' + esc(s.title) + '</div><div class="sg-d">' + esc(s.detail) + '</div></div>' +
@@ -189,14 +197,14 @@ window.VelaPatient = (function () {
     // evolução do risco
     html += '<section class="pv-card pv-riskchart">' +
       '<div class="pv-ch"><div class="pv-eyebrow">Risco de internação · últimos 14 dias</div></div>' +
-      '<div class="rc-head"><span class="rc-now">72%</span><span class="rc-was">era 18% há 7 dias</span></div>' +
+      '<div class="rc-head"><span class="rc-now">' + p.risk + '%</span><span class="rc-was">era ' + p.prev + '% há 7 dias</span></div>' +
       chart(p.series, null, { w: 320, h: 150, min: 0, max: 80, axis: true, yAxis: true, grid: [0, 20, 40, 60, 80], cls: 'risk', zones: [[40, 80, 'z-high'], [20, 40, 'z-medium']] }) +
       '<div class="rc-legend"><span><i class="lg-h"></i>Alto: 40% ou mais</span><span><i class="lg-m"></i>Médio: 20 a 39%</span></div>' +
       '</section>';
 
     // plano em andamento
     html += '<section class="pv-card pv-plan span-2">' +
-      '<div class="pv-ch"><div class="pv-eyebrow">O que a Vela fez e o que vem</div><span class="pv-chip-live"><i></i>Caso aberto às 07:05</span></div>' +
+      '<div class="pv-ch"><div class="pv-eyebrow">O que a Vela fez e o que vem</div><span class="pv-chip-live"><i></i>' + esc(M.chip) + '</span></div>' +
       '<ol class="pv-steps">' + M.plan.map(function (s) {
         return '<li class="' + (s.done ? 'done' : 'todo') + (s.key ? ' ok' : '') + '"><span class="dot"></span><span class="tm">' + s.t + '</span><span class="tx">' + (s.key ? '<b>' + esc(s.text) + '</b>' : esc(s.text)) + '</span></li>';
       }).join('') + '</ol>' +
@@ -214,12 +222,12 @@ window.VelaPatient = (function () {
 
     // o normal dela x agora
     html += '<section class="pv-card span-3">' +
-      '<div class="pv-ch"><div><div class="pv-eyebrow">O normal dela × agora</div><p class="pv-sub">A faixa cinza é o normal da Maria, aprendido nos últimos meses. Tudo é comparado com ela mesma, não com uma média.</p></div></div>' +
+      '<div class="pv-ch"><div><div class="pv-eyebrow">O normal ' + W.dela + ' × agora</div><p class="pv-sub">A faixa cinza é o normal ' + W.da + ', aprendido nos últimos meses. Tudo é comparado com ' + W.ela + ' mesm' + (W.f ? 'a' : 'o') + ', não com uma média.</p></div></div>' +
       '<div class="pv-normal">' + M.normal.map(function (m) {
         var now = m.v[m.v.length - 1], out = now < m.band[0] || now > m.band[1];
         return '<div class="nm"><div class="nm-top"><span class="nm-l">' + esc(m.label) + '</span>' + (out ? '<span class="nm-flag">fora do normal</span>' : '<span class="nm-ok">normal</span>') + '</div>' +
           '<div class="nm-v">' + num(now, m.fmt) + '<small>' + m.unit + '</small></div>' +
-          '<div class="nm-n">normal dela: ' + num(m.band[0], m.fmt) + ' a ' + num(m.band[1], m.fmt) + ' ' + m.unit + '</div>' +
+          '<div class="nm-n">normal ' + W.dela + ': ' + num(m.band[0], m.fmt) + ' a ' + num(m.band[1], m.fmt) + ' ' + m.unit + '</div>' +
           chart(m.v, m.band, { w: 240, h: 64, cls: out ? 'bad' : '' }) +
           '<div class="nm-src">' + esc(m.src) + (m.premise ? ' ' + premise : '') + ' · 14 dias</div></div>';
       }).join('') + '</div></section>';
@@ -257,9 +265,10 @@ window.VelaPatient = (function () {
       '</section></div>';
   }
 
-  function tabRede(M) {
+  function tabRede(p, M) {
+    var W = who(p), maria = p.id === 'maria-souza';
     return '<div class="pv-grid cols-2">' +
-      '<section class="pv-card"><div class="pv-ch"><div class="pv-eyebrow">Pessoas em volta da Maria</div></div>' +
+      '<section class="pv-card"><div class="pv-ch"><div class="pv-eyebrow">Pessoas em volta ' + W.da + '</div></div>' +
       '<div class="people">' + M.people.map(function (x) {
         return '<div class="person"><span class="av">' + x.init + '</span><div><b>' + esc(x.name) + '</b><span>' + esc(x.role) + '</span><small>' + esc(x.info) + '</small></div></div>';
       }).join('') + '</div></section>' +
@@ -267,10 +276,10 @@ window.VelaPatient = (function () {
       '<div class="consents">' + M.consents.map(function (c) {
         return '<div><span class="ck-ok">✓</span><b>' + esc(c[0]) + '</b><small>autorizado em ' + esc(c[1]) + '</small></div>';
       }).join('') + '</div></section>' +
-      '<section class="pv-card"><div class="pv-ch"><div><div class="pv-eyebrow">Resumo semanal para a família</div><p class="pv-sub">Enviado à Ana no WhatsApp, em linguagem simples</p></div></div>' +
-      '<div class="bubble">' + esc(M.familyNote) + '</div><a class="lnk solo" href="#/familia/maria-souza">Ver o que a Ana recebe <span class="arr">↗</span></a></section>' +
-      '<section class="pv-card"><div class="pv-ch"><div><div class="pv-eyebrow">Resumo para a médica</div><p class="pv-sub">Uma página, enviada antes da teleconsulta</p></div></div>' +
-      '<div class="doc">' + M.doctorNote.map(function (l, i) { return i ? '<p>' + esc(l) + '</p>' : '<b>' + esc(l) + '</b>'; }).join('') + '</div><a class="lnk solo" href="#/medico/maria-souza">Abrir o resumo completo da Dra. Helena <span class="arr">↗</span></a></section>' +
+      '<section class="pv-card"><div class="pv-ch"><div><div class="pv-eyebrow">Resumo semanal para a família</div><p class="pv-sub">Enviado ' + esc(M.famTo) + ' no WhatsApp, em linguagem simples</p></div></div>' +
+      '<div class="bubble">' + esc(M.familyNote) + '</div>' + (maria ? '<a class="lnk solo" href="#/familia/maria-souza">Ver o que a Ana recebe <span class="arr">↗</span></a>' : '') + '</section>' +
+      '<section class="pv-card"><div class="pv-ch"><div><div class="pv-eyebrow">Resumo para o médico</div><p class="pv-sub">Uma página, enviada ao médico da família</p></div></div>' +
+      '<div class="doc">' + M.doctorNote.map(function (l, i) { return i ? '<p>' + esc(l) + '</p>' : '<b>' + esc(l) + '</b>'; }).join('') + '</div>' + (maria ? '<a class="lnk solo" href="#/medico/maria-souza">Abrir o que o médico vê <span class="arr">↗</span></a>' : '') + '</section>' +
       '</div>';
   }
 
@@ -291,13 +300,13 @@ window.VelaPatient = (function () {
     var M = DETAIL[p.id], b = band(p.risk);
     app.classList.toggle('pv-again', !!mode);
     app.classList.toggle('pv-still', mode === 'still');
-    var body = state.tab === 'sinais' ? tabSinais(M) : state.tab === 'remedios' ? tabRemedios(M) : state.tab === 'rede' ? tabRede(M) : state.tab === 'tempo' ? tabTempo(M) : tabGeral(p, M);
+    var body = state.tab === 'sinais' ? tabSinais(M) : state.tab === 'remedios' ? tabRemedios(M) : state.tab === 'rede' ? tabRede(p, M) : state.tab === 'tempo' ? tabTempo(M) : tabGeral(p, M);
     app.innerHTML =
       '<a class="pv-back" href="' + state.back[0] + '">← ' + state.back[1] + '</a>' +
       '<section class="pv-hero">' +
       '<div class="pv-photo"><img src="assets/fotos/' + p.id + '.jpg" alt=""></div>' +
       '<div class="pv-id">' +
-      '<div class="pv-status"><span class="chip-st"><i></i>Em atenção</span><span class="pv-carteira">Carteirinha •••• ' + p.card + '</span></div>' +
+      '<div class="pv-status"><span class="chip-st s-' + p.status + '"><i></i>' + D.statuses[p.status] + '</span><span class="pv-carteira">Carteirinha •••• ' + p.card + '</span></div>' +
       '<h1>' + esc(p.name) + '</h1>' +
       '<div class="pv-meta">' + p.age + ' anos · ' + esc(p.hood) + ', ' + D.regions[p.region] + ' · ' + esc(M.lives) + '</div>' +
       '<div class="tags">' + p.conds.map(function (c) { return '<span>' + D.conditions[c] + '</span>'; }).join('') + '</div>' +
@@ -305,9 +314,9 @@ window.VelaPatient = (function () {
       '<div class="pv-actions"><button class="pv-btn" data-demo>' + esc(M.contacts.self) + '</button><button class="pv-btn" data-demo>' + esc(M.contacts.family) + '</button></div>' +
       '</div>' +
       '<div class="pv-risk r-' + b + '">' +
-      '<div class="pv-ringwrap">' + ring(p) + '<div class="pv-ringtxt"><b>' + p.risk + '%</b><span><strong class="rw">' + ({ high: 'Alto', medium: 'Médio', low: 'Baixo' })[b] + '</strong> risco de internação<br>em 30 dias</span></div></div>' +
+      '<div class="pv-ringwrap">' + ring(p) + '<div class="pv-ringtxt"><b>' + p.risk + '%</b><span><strong class="rw">' + ({ high: 'Alto', medium: 'Médio', low: 'Baixo' })[b] + '</strong>risco em 30 dias</span></div></div>' +
       '<div class="pv-riskinfo"><div class="ri"><span>Há 7 dias</span><b>' + p.prev + '%</b></div>' +
-      '<div class="ri"><span>Rotina hoje</span><b class="bad">' + esc(M.changeText) + '</b></div>' +
+      '<div class="ri"><span>Rotina hoje</span><b class="' + (p.change === 'nenhuma' ? '' : 'bad') + '">' + esc(M.changeText) + '</b></div>' +
       '<div class="ri"><span>Intervenções da Vela</span><b>' + p.actions.total + ' em 90 dias</b></div></div>' +
       '</div></section>' +
       '<nav class="pv-tabs" role="tablist">' + TABS.map(function (t) {
@@ -319,7 +328,7 @@ window.VelaPatient = (function () {
       bt.addEventListener('click', function () { state.tab = bt.dataset.tab; render(app, p, D, toast, 'tab'); });
     });
     var tk = app.querySelector('#takeover');
-    if (tk) tk.addEventListener('click', function () { toast('Demonstração: o caso passaria para você e a Vela deixaria de agir sozinha com a Maria.'); });
+    if (tk) tk.addEventListener('click', function () { toast('Demonstração: o caso passaria para você e a Vela deixaria de agir sozinha com ' + who(p).a + '.'); });
     app.querySelectorAll('[data-tl]').forEach(function (bt) {
       bt.addEventListener('click', function () { state.tl = bt.dataset.tl; render(app, p, D, toast, 'still'); });
     });
@@ -330,6 +339,7 @@ window.VelaPatient = (function () {
 
   return {
     has: function (id) { return !!DETAIL[id]; },
+    add: function (id, d) { DETAIL[id] = d; },
     detail: function (id) { return DETAIL[id]; },
     render: function (app, p, D, toast, back) { state.tab = 'geral'; state.tl = ''; if (back) state.back = back; render(app, p, D, toast); window.scrollTo(0, 0); }
   };
