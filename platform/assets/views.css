@@ -429,3 +429,10 @@ body[data-view="vela"] .side-powered{visibility:hidden}
 @media (max-width:760px){.theme-top{display:none}}
 .dr-who{margin-right:52px;white-space:nowrap}
 .fam-ph{padding-right:52px}
+.lang-top{position:fixed;top:16px;right:66px;z-index:60;height:38px;min-width:42px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink-2);
+  display:grid;place-items:center;font:600 11.5px/1 var(--mono);letter-spacing:.08em;text-decoration:none;box-shadow:var(--shadow-1);transition:transform .2s var(--ease),border-color .2s,color .2s}
+.lang-top:hover{transform:translateY(-1px);border-color:var(--line-2);color:var(--ink)}
+.dr-who{margin-right:100px}
+.fam-ph{padding-right:100px}
+@media (max-width:760px){.lang-top{top:10px;right:60px;height:36px}}
+@media (max-width:760px){.side-brand .lbl{margin-right:50px}}
