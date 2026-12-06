@@ -23,7 +23,7 @@ window.VelaReport = (function () {
       '<button class="btn" id="rp-close" aria-label="Fechar">✕</button></div></div>' +
 
       '<article class="rp-page">' +
-      '<header class="rp-h"><div class="rp-brand"><div class="plan-mark empty"></div>' +
+      '<header class="rp-h"><div class="rp-brand"><div class="plan-mark pm-empty"></div>' +
       '<div><b>Seu plano de saúde</b><span class="rp-pw">Cuidado em Casa · powered by <svg class="vl" viewBox="0 0 1361.9 418.8" role="img" aria-label="Vela"><use href="#vela-logo"/></svg></span></div></div>' +
       '<div class="rp-when"><b>Relatório mensal</b><span>' + M.name.charAt(0).toUpperCase() + M.name.slice(1) + '</span></div></header>' +
 

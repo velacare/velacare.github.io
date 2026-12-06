@@ -50,7 +50,7 @@
     var V = VIEWS[v];
     var pm = document.querySelector('.plan-mark');
     pm.innerHTML = v === 'vela' ? '<svg viewBox="0 0 432.7 432.7" class="vs"><use href="#vela-s"/></svg>' : (V.mark || '');
-    pm.classList.toggle('empty', v === 'plano');
+    pm.classList.toggle('pm-empty', v === 'plano');
     if (v === 'vela') document.querySelector('.plan-name').innerHTML = '<svg class="vl" viewBox="0 0 1361.9 418.8" role="img" aria-label="Vela"><use href="#vela-logo"/></svg>';
     else document.querySelector('.plan-name').textContent = V.brand[0];
     document.querySelector('.plan-sub').textContent = V.brand[1];
