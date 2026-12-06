@@ -170,3 +170,9 @@ svg.vl{height:22px;width:auto;aspect-ratio:1361.9/418.8}
 .side-powered svg.vl{height:22px}
 .rp-pw{display:inline-flex;align-items:center;gap:6px}
 .rp-pw svg.vl{height:22px}
+
+/* risco: palavra e número sempre juntos (design system) */
+.pcx-risk b em{font-style:normal;font-weight:500;font-size:.62em;letter-spacing:0;margin-right:1px;vertical-align:.32em;opacity:.92}
+.dr-risk strong em{font-style:normal;font-weight:500;font-size:.42em;letter-spacing:-.01em;vertical-align:.7em;margin-right:4px}
+.pv-ringtxt .rw{display:block;font-weight:600;color:var(--high-ink)}
+.pv-risk.r-medium .pv-ringtxt .rw{color:var(--medium-ink)} .pv-risk.r-low .pv-ringtxt .rw{color:var(--low-ink)}

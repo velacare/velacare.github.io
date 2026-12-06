@@ -305,7 +305,7 @@ window.VelaPatient = (function () {
       '<div class="pv-actions"><button class="pv-btn" data-demo>' + esc(M.contacts.self) + '</button><button class="pv-btn" data-demo>' + esc(M.contacts.family) + '</button></div>' +
       '</div>' +
       '<div class="pv-risk r-' + b + '">' +
-      '<div class="pv-ringwrap">' + ring(p) + '<div class="pv-ringtxt"><b>' + p.risk + '%</b><span>risco de internação<br>em 30 dias</span></div></div>' +
+      '<div class="pv-ringwrap">' + ring(p) + '<div class="pv-ringtxt"><b>' + p.risk + '%</b><span><strong class="rw">' + ({ high: 'Alto', medium: 'Médio', low: 'Baixo' })[b] + '</strong> risco de internação<br>em 30 dias</span></div></div>' +
       '<div class="pv-riskinfo"><div class="ri"><span>Há 7 dias</span><b>' + p.prev + '%</b></div>' +
       '<div class="ri"><span>Rotina hoje</span><b class="bad">' + esc(M.changeText) + '</b></div>' +
       '<div class="ri"><span>Intervenções da Vela</span><b>' + p.actions.total + ' em 90 dias</b></div></div>' +

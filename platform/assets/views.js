@@ -218,7 +218,7 @@ window.VelaViews = (function () {
       '<div class="dr-id"><span class="eb">Teleconsulta hoje às 14h30 · pedida pela Vela às 07:45</span><h1>Maria <em>Souza</em></h1>' +
       '<p>79 anos · feminino · Mooca, São Paulo · mora sozinha · filha Ana é o contato autorizado</p>' +
       '<div class="tags"><span>Insuficiência cardíaca (FEVE 38%)</span><span>Diabetes tipo 2</span><span>Hipertensão</span><span>Sem alergias conhecidas</span></div></div>' +
-      '<div class="dr-risk"><span class="mono">Risco de internação · 30 dias</span><strong>72%</strong><small>era 18% há 7 dias</small>' +
+      '<div class="dr-risk"><span class="mono">Risco de internação · 30 dias</span><strong><em>Alto ·</em> 72%</strong><small>era 18% há 7 dias</small>' +
       '<button class="btn dark" id="join"><svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="12.5" height="11" rx="2"/><path d="M15.5 10.5l5-3v9l-5-3z"/></svg>Entrar na teleconsulta</button></div>' +
       '</header>' +
 
