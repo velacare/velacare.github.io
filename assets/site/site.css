@@ -888,6 +888,5 @@ footer.site a:hover{color:#fff}
 .orb-s{position:relative;display:block;width:30px;height:30px;fill:currentColor}
 .orq-core .orb-s{width:28px;height:28px}
 .flow-hub .orb-s{width:30px;height:30px;margin:0 auto 4px}
-.duo-orb .orb-s{width:30px;height:30px;transition:transform .4s}
-.duo.on .duo-orb .orb-s{transform:rotate(-30deg)}
+.duo-orb .orb-s{width:30px;height:30px}
 @media (max-width:640px){.orb-s,.flow-hub .orb-s{width:22px;height:22px}.orq-core .orb-s{width:22px;height:22px}}
