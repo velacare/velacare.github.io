@@ -42,7 +42,7 @@ window.VelaPatient = (function () {
         { t: '14:30', text: 'Teleconsulta com a Dra. Helena Prado' },
         { t: '', text: 'Depois: ligações de acompanhamento em 24, 48 e 72 horas' }
       ],
-      rule: { name: 'Regra de cuidado da Avena · insuficiência cardíaca', text: 'Falta de ar nova + diurético em falta → teleconsulta no mesmo dia. Regra aprovada uma vez pela diretoria médica da Avena (mar 2035); a Vela aplica sem esperar aprovação caso a caso.' },
+      rule: { name: 'Regra de cuidado da Avena · insuficiência cardíaca', text: 'Falta de ar nova + diurético em falta → teleconsulta no mesmo dia.' },
 
       outlook: [
         { title: 'Fragilidade nos próximos 6 a 12 meses', tone: 'medium', value: 'Piorando devagar',

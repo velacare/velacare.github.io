@@ -12,7 +12,7 @@ window.VelaCopilot = (function () {
         a: 'Hoje a Vela liga todo dia para eles, marca teleconsulta em até 24 h e avisa a família. Com a rede da Avena dá para ir além:<ol>' +
           '<li><b>Visita de enfermagem em casa</b> para os 11 com remédio em falta, em até 48 h.</li>' +
           '<li><b>Entrega automática de remédio</b> quando a retirada atrasar 2 dias, sem esperar a ligação.</li>' +
-          '<li><b>Cardiologista em 7 dias</b> para os 9 com insuficiência cardíaca e rotina mudando.</li></ol>Quer que eu monte essas regras para a aprovação do médico do plano?' },
+          '<li><b>Cardiologista em 7 dias</b> para os 9 com insuficiência cardíaca e rotina mudando.</li></ol>Quer que eu monte essas regras de cuidado?' },
       { k: ['melhor dos ' + R.medium], q: 'Como podemos cuidar melhor dos ' + R.medium + ' idosos de risco médio?',
         a: 'É a faixa onde mais gente sobe para o risco alto. Três ideias com a rede da Avena:<ol>' +
           '<li><b>Revisão de remédios por farmacêutico</b> para os 33 com remédio atrasado.</li>' +

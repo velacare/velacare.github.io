@@ -6,17 +6,17 @@ window.VelaCentral = (function () {
   /* planos clientes (fictícios). Os números da Avena são os mesmos da visão do plano. */
   var PLANS = [
     { id: 'avena', name: 'Avena Saúde', city: 'São Paulo', since: 'mar 2035', seniors: 1312, high: 32, rate: '3,0%', cmp: '3,4%', drop: '−12%', talks: 1240, changes: 38, solved: 35, team: 3, stage: 'Contrato' },
-    { id: 'p2', name: 'Plano Serra', city: 'Belo Horizonte', since: 'jan 2035', seniors: 2140, high: 51, rate: '2,8%', cmp: '3,3%', drop: '−15%', talks: 2010, changes: 61, solved: 56, team: 5, stage: 'Contrato' },
-    { id: 'p3', name: 'Plano Maré', city: 'Recife', since: 'out 2035', seniors: 846, high: 19, rate: '3,6%', cmp: '3,7%', drop: 'medindo', talks: 790, changes: 24, solved: 22, team: 2, stage: 'Piloto' }
+    { id: 'p2', name: 'Norvale', city: 'Belo Horizonte', since: 'jan 2035', seniors: 2140, high: 51, rate: '2,8%', cmp: '3,3%', drop: '−15%', talks: 2010, changes: 61, solved: 56, team: 5, stage: 'Contrato' },
+    { id: 'p3', name: 'Marévia', city: 'Recife', since: 'out 2035', seniors: 846, high: 19, rate: '3,6%', cmp: '3,7%', drop: 'medindo', talks: 790, changes: 24, solved: 22, team: 2, stage: 'Piloto' }
   ];
   function sum(k) { return PLANS.reduce(function (a, p) { return a + p[k]; }, 0); }
 
   /* o que já aconteceu hoje (o feed começa com isto e recebe eventos novos) */
   var FEED0 = [
     ['09:38', 'ia', 'Maria Souza', 'avena', 'Bom-dia respondido por áudio. A voz está mais cansada que o normal dela.'],
-    ['09:36', 'rede', 'Antônio Brito', 'p2', 'Exame de potássio marcado no laboratório da rede Serra, amanhã às 7h.'],
+    ['09:36', 'rede', 'Antônio Brito', 'p2', 'Exame de potássio marcado no laboratório da rede Norvale, amanhã às 7h.'],
     ['09:33', 'ia', 'Benedito Carvalho', 'avena', 'Ligação de rotina: tomou os remédios, dormiu bem, sem queixas.'],
-    ['09:31', 'exc', 'Zélia Moura', 'p3', 'Queda detectada pelo relógio e não atendeu a ligação. Subiu para a enfermeira do Plano Maré.'],
+    ['09:31', 'exc', 'Zélia Moura', 'p3', 'Queda detectada pelo relógio e não atendeu a ligação. Subiu para a equipe da Marévia.'],
     ['09:27', 'ia', 'Irene Nascimento', 'avena', 'Lembrou a filha de renovar a receita do anticoagulante, que vence sexta.'],
     ['09:22', 'rede', 'Geraldo Ribeiro', 'avena', 'Teleconsulta de retorno pós-alta marcada com a clínica da Avena.'],
     ['09:15', 'ia', 'Lúcia Araújo', 'p2', 'Calor de 34 °C amanhã: mandou lembrete de água e de deixar o ventilador ligado.'],
@@ -28,7 +28,7 @@ window.VelaCentral = (function () {
     ['ia', 'Sebastião Lima', 'avena', 'Pós-alta, dia 12: sem falta de ar e sem inchaço. Segue o plano de 30 dias.'],
     ['ia', 'Neusa Prado', 'p2', 'Conta de luz da madrugada no normal: dormiu a noite toda.'],
     ['exc', 'Valter Siqueira', 'p2', 'Dor no peito relatada na ligação. Regra de urgência: SAMU acionado e família avisada.'],
-    ['rede', 'Zélia Moura', 'p3', 'A enfermeira assumiu o caso e ligou para a vizinha, que foi até a casa.'],
+    ['rede', 'Zélia Moura', 'p3', 'A equipe da Marévia assumiu o caso e ligou para a vizinha, que foi até a casa.'],
     ['ia', 'Lourdes Pereira', 'avena', 'Remédio da pressão retirado na farmácia ontem, sem atraso.'],
     ['ia', 'Joaquim Teixeira', 'avena', 'Conversou 6 minutos com a Vela: contou da visita do neto.']
   ];
@@ -37,20 +37,20 @@ window.VelaCentral = (function () {
   /* fila de exceções: o que saiu das regras e foi para gente do plano */
   var QUEUE = [
     ['Valter Siqueira', 'p2', 'Dor no peito na ligação', 'SAMU acionado pela regra de urgência', 'agora', 'urg'],
-    ['Zélia Moura', 'p3', 'Queda e não atendeu', 'Enfermeira do Plano Maré assumiu', '9 min', 'on'],
+    ['Zélia Moura', 'p3', 'Queda e não atendeu', 'A equipe da Marévia assumiu', '9 min', 'on'],
     ['Maria Souza', 'avena', 'Risco subiu de 18% para 72%', 'Teleconsulta 14h30 com a Dra. Helena', '2 h', 'on'],
-    ['Cícero Melo', 'p2', 'Recusou a consulta duas vezes', 'Aguardando a enfermeira do Plano Serra', '34 min', 'wait'],
-    ['Olga Freitas', 'avena', 'Família pediu para pausar as ligações', 'Aguardando a coordenação da Avena', '1 h', 'wait']
+    ['Cícero Melo', 'p2', 'Recusou a consulta duas vezes', 'Aguardando a equipe da Norvale', '34 min', 'wait'],
+    ['Olga Freitas', 'avena', 'Família pediu para pausar as ligações', 'Aguardando a equipe da Avena', '1 h', 'wait']
   ];
   var QST = { urg: 'Urgência', on: 'Com o plano', wait: 'Aguardando' };
 
-  /* regras de cuidado: aprovadas uma vez pela diretoria médica de cada plano */
+  /* regras de cuidado de cada plano */
   var RULES = [
-    ['Remédio do coração em falta', 'Pedir na farmácia da rede e avisar a família', 'Avena · Serra · Maré', 214, 0],
-    ['Peso ou inchaço subindo na insuficiência cardíaca', 'Marcar teleconsulta em até 24 h', 'Avena · Serra', 96, 4],
-    ['Pós-alta de 30 dias', 'Ligar em dias alternados e marcar o retorno', 'Avena · Serra · Maré', 141, 2],
-    ['Calor acima de 32 °C', 'Lembrete de água para quem mora sozinho', 'Avena · Serra · Maré', 1180, 0],
-    ['Dor no peito, desmaio ou falta de ar forte', 'SAMU e família na hora, sem esperar ninguém', 'Avena · Serra · Maré', 7, 7]
+    ['Remédio do coração em falta', 'Pedir na farmácia da rede e avisar a família', 'Avena · Norvale · Marévia', 214, 0],
+    ['Peso ou inchaço subindo na insuficiência cardíaca', 'Marcar teleconsulta em até 24 h', 'Avena · Norvale', 96, 4],
+    ['Pós-alta de 30 dias', 'Ligar em dias alternados e marcar o retorno', 'Avena · Norvale · Marévia', 141, 2],
+    ['Calor acima de 32 °C', 'Lembrete de água para quem mora sozinho', 'Avena · Norvale · Marévia', 1180, 0],
+    ['Dor no peito, desmaio ou falta de ar forte', 'SAMU e família na hora, sem esperar ninguém', 'Avena · Norvale · Marévia', 7, 7]
   ];
 
   var SOURCES = [
@@ -101,7 +101,7 @@ window.VelaCentral = (function () {
       '<div class="cv-filt" id="cv-filt"><button class="on" data-f="">Tudo</button><button data-f="ia">Vela resolveu</button><button data-f="rede">Rede do plano</button><button data-f="exc">Exceções</button></div></div>' +
       '<ul class="cv-list" id="cv-list">' + FEED0.map(function (e) { return feedItem(e); }).join('') + '</ul></section>' +
 
-      '<section class="box cv-q"><div class="box-h"><div><span class="mono">Exceções</span><h2>Fora das regras, com gente do plano</h2><p>A Vela não decide sozinha: avisa e acompanha até alguém assumir</p></div></div>' +
+      '<section class="box cv-q"><div class="box-h"><div><span class="mono">Exceções</span><h2>Casos que foram para a equipe do plano</h2><p>A Vela avisa e acompanha até alguém do plano assumir</p></div></div>' +
       '<div class="cv-ql">' + QUEUE.map(function (q) {
         return '<div class="cv-qi ' + q[5] + '">' + photo(q[0]) + '<div><div class="cv-evh"><b>' + esc(q[0]) + '</b><span class="cv-pl">' + planName(q[1]) + '</span></div>' +
           '<p><strong>' + esc(q[2]) + '</strong></p><p class="mut">' + esc(q[3]) + '</p></div>' +
@@ -117,10 +117,10 @@ window.VelaCentral = (function () {
           '<td class="r">' + fmt(p.seniors) + '</td><td class="r"><span class="cv-rk">Alto · ' + p.high + '</span></td><td class="r"><b>' + p.rate + '</b></td><td class="r mut">' + p.cmp + '</td>' +
           '<td class="r"><b class="' + (p.drop === 'medindo' ? 'mut' : 'good') + '">' + p.drop + '</b></td><td class="r">' + p.team + '</td></tr>';
       }).join('') + '</tbody></table>' +
-      '<div class="rk-f">O Plano Maré está no piloto: a diferença só vale depois de 3 meses. Clique na Avena para ver a plataforma como o plano vê.</div></section>' +
+      '<div class="rk-f">A Marévia está no piloto: o primeiro resultado sai 90 dias depois do contrato. Clique na Avena para ver a plataforma como o plano vê.</div></section>' +
 
       '<div class="cv-3">' +
-      '<section class="box"><div class="box-h"><div><span class="mono">Regras de cuidado</span><h2>O que a Vela faz sem pedir</h2><p>Cada regra foi aprovada uma vez pela diretoria médica do plano. Últimos 30 dias.</p></div></div>' +
+      '<section class="box"><div class="box-h"><div><span class="mono">Regras de cuidado</span><h2>O que a Vela faz sem pedir</h2><p>Todos os planos, últimos 30 dias</p></div></div>' +
       '<div class="cv-rules">' + RULES.map(function (r) {
         return '<div class="cv-rule"><div><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span><small>' + r[2] + '</small></div><div class="cv-rn"><strong>' + fmt(r[3]) + '</strong><small>vezes</small>' +
           (r[4] ? '<em>' + r[4] + ' foram para o plano</em>' : '') + '</div></div>';
