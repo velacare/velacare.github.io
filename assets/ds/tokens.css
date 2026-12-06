@@ -121,7 +121,6 @@
   /* tipografia: famílias */
   --font-sans:var(--v-font-sans);
   --font-mono:var(--v-font-mono);     /* a voz da máquina: rótulos, horas, números de dado */
-  --font-logo:"Outfit",var(--v-font-sans);  /* só o nome "vela" na logo; nunca em texto corrido */
   /* destaque: a 2ª frase do título em Vigília, mesma fonte, mesmo peso, sem itálico */
   --type-emph-color:var(--color-brand-strong);
   --type-emph-color-night:var(--color-night-brand);

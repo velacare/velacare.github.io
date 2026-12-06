@@ -36,8 +36,8 @@
   if(blinds){
     var srcs = (blinds.dataset.images || '').split(',').filter(Boolean);
     var fallback = [
-      'radial-gradient(120% 90% at 30% 25%,#f3d7bf 0%,#d9a47c 45%,#8c5a3a 100%)',
-      'radial-gradient(120% 90% at 70% 30%,#e9e2d6 0%,#b9a58d 50%,#5e4a39 100%)'
+      'radial-gradient(120% 90% at 30% 25%,#fce6f9 0%,#cf7bc8 45%,#551552 100%)',
+      'radial-gradient(120% 90% at 70% 30%,#f3eee7 0%,#c9bba9 50%,#3a0a38 100%)'
     ];
     var slats = [], N = 0, imgs = [], cur = 0, busy = false, hot = {}, inside = false;
     function rnd(a, b){ return a + Math.random() * (b - a); }
