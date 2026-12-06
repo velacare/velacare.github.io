@@ -9,3 +9,6 @@ _rascunhos/
 # Sistema
 .DS_Store
 Thumbs.db
+
+# vídeo do case (arquivo grande, fica fora do git)
+_video/
