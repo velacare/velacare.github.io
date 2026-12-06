@@ -363,6 +363,17 @@ h3{font-size:23px;font-weight:500;letter-spacing:var(--ls-h3);line-height:var(--
 .res .pil{flex:none;max-width:420px;font-size:15px;line-height:1.38;color:var(--color-muted)}
 .res .pil b{color:var(--color-text-2);font-weight:500}
 
+/* três regras do modelo */
+.r3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px}
+.r3>div{border-top:2px solid var(--color-brand);padding-top:20px}
+.r3 .n{font-family:var(--font-mono);font-size:13px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--color-brand-strong)}
+.r3 .v{margin-top:14px;font-size:72px;font-weight:500;letter-spacing:var(--ls-kpi);line-height:1}
+.r3 p{margin-top:12px;font-size:19px;line-height:1.4;color:var(--color-text-2);max-width:30ch}
+.ex1{margin-top:56px}
+.ex1 .k{margin-bottom:12px}
+.ex1 .bar{height:52px;border-radius:var(--radius-md);overflow:hidden;display:flex;font-size:16px}
+.ex1 .bar i{display:flex;align-items:center;padding:0 16px;font-style:normal;color:#fff;white-space:nowrap}
+
 /* ---------- 13 SIMULADOR */
 .sim{padding:18px 32px;display:grid;grid-template-columns:.9fr 1.2fr;gap:44px;flex:1;min-height:0}
 .sim h3{font-size:22px}
@@ -440,21 +451,33 @@ input[type=range]:focus-visible{outline:none}
 .prot .k{margin-right:6px}
 .prot span:not(.k){font-size:15px;padding:5px 12px;border-radius:var(--radius-pill);background:rgba(255,255,255,.8);color:var(--color-text-2);box-shadow:inset 0 0 0 1px var(--color-line-strong)}
 
+/* medição: três pontos */
+.pts{display:flex;flex-direction:column}
+.pts>div{display:grid;grid-template-columns:56px 1fr;padding:18px 0;border-top:1px solid var(--color-line-strong)}
+.pts>div:last-child{border-bottom:1px solid var(--color-line-strong)}
+.pts .n{font-size:30px;letter-spacing:-.03em;line-height:1;color:var(--color-brand)}
+.pts b{font-weight:500;font-size:21px}
+.pts p{margin-top:4px;font-size:17px;line-height:1.4;color:var(--color-text-2)}
+.meas .mp .k{display:block}
+.meas .grp{margin-top:22px;gap:16px}
+.meas .eqline{margin-top:22px;font-size:19px}
+
 /* ---------- 15 MERCADO */
-.mk{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:center;flex:1;min-height:0}
+.mk{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:center;flex:1;min-height:0}
 .mk svg{width:100%;height:auto}
 .mk circle{transition:transform 1.2s var(--ease);transform-box:view-box;transform-origin:150px 298px;transform:scale(0)}
 .slide.cur .mk circle{transform:scale(1)}
 .slide.cur .mk circle:nth-child(2){transition-delay:.25s}.slide.cur .mk circle:nth-child(3){transition-delay:.5s}
-.mrows{display:grid;gap:10px}
-.mrow{display:grid;grid-template-columns:250px 1fr;gap:22px;padding:14px 20px;align-items:center}
+.mrows{display:grid}
+.mrow{display:grid;grid-template-columns:300px 1fr;gap:28px;padding:22px 0;align-items:center;border-top:1px solid var(--color-line-strong)}
+.mrow:last-child{border-bottom:1px solid var(--color-line-strong)}
 .mrow .nm{display:flex;flex-direction:column;gap:2px}
 .mrow .nm .k{display:flex;align-items:center;gap:8px}
 .mrow .nm .k::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
-.mrow .nm b{font-size:32px;font-weight:500;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
+.mrow .nm b{font-size:36px;font-weight:500;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
 .mrow .nm span{font-size:15px;color:var(--color-muted)}
-.calc{font-size:15.5px;line-height:1.5;color:var(--color-text-2)}
-.calc code{font-family:var(--font-mono);font-size:14px;color:var(--color-text)}
+.calc{font-size:17px;line-height:1.55;color:var(--color-text-2)}
+.calc code{font-family:var(--font-mono);font-size:15px;color:var(--color-text)}
 .calc .tot{font-weight:500;color:var(--color-text)}
 .base{margin-top:12px;font-size:15px;line-height:1.4;color:var(--color-muted)}
 .base b{color:var(--color-text-2);font-weight:500}
@@ -531,10 +554,10 @@ input[type=range]:focus-visible{outline:none}
       <button class="rv d1" data-go="5"><span class="n">02</span><h3>Público-alvo</h3><p>Quem compra, quem usa e quem é acompanhado.</p><svg class="go" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <button class="rv d2" data-go="6"><span class="n">03</span><h3>A solução</h3><p>Como a Vela liga a casa à rede do plano.</p><svg class="go" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <button class="rv d2" data-go="7"><span class="n">04</span><h3>Por que 2035</h3><p>O que já existe e o que assumimos.</p><svg class="go" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <button class="rv d3" data-go="9"><span class="n">05</span><h3>O produto</h3><p>Ontologia, três camadas e um caso típico.</p><svg class="go" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <button class="rv d3" data-go="12"><span class="n">06</span><h3>Modelo de negócio</h3><p>Como cobramos, simulação e medição.</p><svg class="go" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <button class="rv d4" data-go="15"><span class="n">07</span><h3>Mercado</h3><p>Tamanho do mercado e como foi calculado.</p><svg class="go" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <button class="rv d4" data-go="16"><span class="n">08</span><h3>Avenidas de crescimento</h3><p>Hospitais, governo e famílias.</p><svg class="go" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="rv d3" data-go="9"><span class="n">05</span><h3>O produto</h3><p>Ontologia e três camadas.</p><svg class="go" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="rv d3" data-go="11"><span class="n">06</span><h3>Modelo de negócio</h3><p>Como cobramos, simulação e medição.</p><svg class="go" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="rv d4" data-go="14"><span class="n">07</span><h3>Mercado</h3><p>Tamanho do mercado e como foi calculado.</p><svg class="go" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="rv d4" data-go="15"><span class="n">08</span><h3>Avenidas de crescimento</h3><p>Hospitais, governo e famílias.</p><svg class="go" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
   </section>
 
@@ -753,74 +776,24 @@ input[type=range]:focus-visible{outline:none}
     </div>
   </section>
 
-  <!-- ===================================================== 11 PRODUTO: caso típico -->
-  <section class="slide" data-sec="05 · O produto" data-src="Caso ilustrativo. Sem a Vela = pronto-socorro + internação (estimativa).">
-    <div class="sh" style="margin-bottom:16px">
-      <div><span class="label rv">05 <b>· Na prática</b></span><h2 class="rv d1">Um caso típico: <span>resolvido em casa, sem internação.</span></h2></div>
-      <p class="lead rv d2">Idosa de 79 anos, insuficiência cardíaca, mora sozinha; a filha mora a 20 minutos. Caso ilustrativo, o mesmo da plataforma.</p>
-    </div>
-    <div class="body">
-      <div class="case glass rv d1">
-        <div class="ct">
-          <div class="hd">Quando</div><div class="hd">O que a Vela percebeu</div><div class="hd">O que a Vela fez</div><div class="hd">Risco em 30 dias</div>
-          <div class="w">Seg</div><div>Tosse nova na ligação. Filha: “comeu pouco”. Sono curto. Diurético 9 dias atrasado.</div><div>Juntou os sinais e comparou com o normal dela.</div><div class="rk"><span class="risk lo">Baixo · 18%</span></div>
-          <div class="w">Ter · 07:05</div><div>Padrão compatível com início de descompensação cardíaca, a confirmar por médico.</div><div><b>Vela Resolve:</b> a IA ligou, confirmou falta de ar ao deitar, orientou, conferiu o remédio e avisou a filha.</div><div class="rk"><span class="risk hi">Alto · 72%</span></div>
-          <div class="w">Ter · 09:00</div><div>Só a orientação não bastou.</div><div><b>Vela Orquestra:</b> comparou 5 opções da rede. Pronto-socorro custaria ~12x mais; home care, só no dia seguinte. Escolheu telemedicina + exame em casa.</div><div class="rk"><span class="risk hi">Alto · 72%</span></div>
-          <div class="w">Ter · 14:30</div><div>—</div><div>Consulta com a IA de copiloto, diurético ajustado e coleta em casa. Remédio entregue às 17:10.</div><div class="rk"><span class="risk hi">Alto · 72%</span></div>
-          <div class="w">Qua – Sex</div><div>Sinais voltam para a faixa normal dela.</div><div>Ligações em 24, 48 e 72 horas. Caso fechado no 3º dia.</div><div class="rk"><span class="risk md">Médio · 24%</span></div>
-        </div>
-        <div class="outc">
-          <div class="cost">
-            <span class="k">Custo para o plano</span>
-            <div class="r"><span>Com a Vela</span><span class="bar"><i style="--w:1.1%;background:var(--color-brand)"></i></span><b>~R$ 220</b></div>
-            <div class="r"><span>Sem a Vela</span><span class="bar"><i style="--w:100%;background:var(--risk-high)"></i></span><b>~R$ 20 mil</b></div>
-          </div>
-          <p class="learn"><b>O que a Vela aprendeu:</b> o padrão e a ação que funcionou entram na ontologia e melhoram o próximo caso.</p>
-          <a class="btn line" href="../platform/">Ver na plataforma <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ===================================================== 12 MODELO: como cobramos -->
-  <section class="slide" data-sec="06 · Modelo de negócio">
-    <div class="sh" style="margin-bottom:18px">
-      <div><span class="label rv">06 <b>· Modelo de negócio</b></span><h2 class="rv d1">Só ganhamos <span>quando o plano gasta menos.</span></h2></div>
-      <p class="lead rv d2">Três regras. O exemplo em cada uma usa economia de 3,5% sobre R$ 30 mil por idoso por ano.</p>
-    </div>
+  <section class="slide" data-sec="06 · Modelo de negócio" data-src="Piloto (1º ano ou menos de 5 mil idosos): R$ 35 por idoso por mês, sem success fee.">
+    <div class="sh"><span class="label rv">06 <b>· Modelo de negócio</b></span><h2 class="rv d1">Só ganhamos <span>quando o plano gasta menos.</span></h2><p class="lead rv d2">Quem paga é o plano. O idoso e a família não pagam nada.</p></div>
     <div class="body">
-      <div class="payer darkbox rv d1"><span class="k">Quem paga</span><p><b>O plano de saúde.</b> O idoso e a família não pagam nada. A rede do plano não paga a Vela, e a Vela não ganha sobre o que o plano paga à rede.</p></div>
-      <div class="eq">
-        <div class="rule glass rv d1">
-          <span class="k">1 · Taxa fixa</span>
-          <div class="v">R$ 25 <small>/ idoso / mês</small></div>
-          <p>Por idoso acompanhado, sempre paga. Cobre a operação.</p>
-          <div class="ex"><em>Exemplo</em>R$ 25 × 12 = <b>R$ 300</b> por ano</div>
-        </div>
-        <div class="op rv d2">+</div>
-        <div class="rule glass rv d2">
-          <span class="k">2 · Success fee · só acima de 2%</span>
-          <div class="tiers"><div><span>Até 4%</span><b>15%</b></div><div><span>4% a 6%</span><b>25%</b></div><div><span>Acima de 6%</span><b>35%</b></div></div>
-          <p>Percentual sobre os reais economizados, por faixa de economia.</p>
-          <div class="ex"><em>Exemplo</em>3,5% × R$ 30 mil = R$ 1.050 economizados<br>15% × R$ 1.050 = <b>R$ 158</b></div>
-        </div>
-        <div class="op rv d3">≤</div>
-        <div class="rule glass rv d3">
-          <span class="k">3 · Teto</span>
-          <div class="v">50% <small>da economia</small></div>
-          <p>Taxa + success fee nunca passam da metade do que o plano economizou.</p>
-          <div class="ex"><em>Exemplo</em>R$ 300 + R$ 158 = R$ 458<br>= 44% de R$ 1.050 → <b>dentro do teto</b></div>
-        </div>
+      <div class="r3">
+        <div class="rv d1"><span class="n">01 · Taxa fixa</span><div class="v">R$ 25</div><p>por idoso por mês. Cobre a operação.</p></div>
+        <div class="rv d2"><span class="n">02 · Success fee</span><div class="v">15 a 35%</div><p>dos reais economizados, só se a economia passar de 2%.</p></div>
+        <div class="rv d3"><span class="n">03 · Teto</span><div class="v">50%</div><p>da economia, no máximo. O plano fica sempre com a maior parte.</p></div>
       </div>
-      <div class="res rv d4">
+      <div class="ex1 rv d4">
+        <p class="k">Exemplo por idoso, por ano: economia de 3,5% sobre R$ 30 mil = R$ 1.050</p>
         <div class="bar"><i style="width:28.6%;background:var(--color-text-2)">Taxa R$ 300</i><i style="width:15%;background:var(--v-plum-400)">Fee R$ 158</i><i style="width:56.4%;background:var(--color-brand)">Fica com o plano: R$ 592 (56%)</i></div>
-        <p class="pil"><b>Piloto</b> (1º ano ou menos de 5 mil idosos): R$ 35 por idoso por mês, sem success fee; R$ 10 dos 35 dependem de metas.</p>
       </div>
     </div>
   </section>
 
   <!-- ===================================================== 13 MODELO: simulador -->
-  <section class="slide" data-sec="06 · Modelo de negócio">
+  <section class="slide" data-sec="06 · Modelo de negócio" data-src="Faixa esperada de 3% a 4,5%: a internação é ~40% do custo do idoso de alto risco. Com ~12% menos internações, a economia bruta é ~4,8%; tirando os serviços que a Vela aciona, sobra 3% a 4,5%.">
     <div class="sh" style="margin-bottom:16px">
       <div><span class="label rv">06 <b>· Simule</b></span><h2 class="rv d1">Quanto o plano economiza. <span>Quanto a Vela ganha.</span></h2></div>
       <p class="lead rv d2">Arraste a economia. Valores por idoso de alto risco por ano, com o cálculo de cada linha.</p>
@@ -835,7 +808,6 @@ input[type=range]:focus-visible{outline:none}
         </div>
         <div class="ticks"><span>0%</span><span>2%</span><span>4%</span><span>6%</span><span>8%</span></div>
         <div class="sizes" id="sizes"><span class="sub" style="margin-right:4px">Tamanho do plano:</span><button data-n="1000">1.000</button><button data-n="5000" class="act">5.000</button><button data-n="20000">20.000</button><span class="sub">idosos</span></div>
-        <p class="assume"><b>Por que 3% a 4,5%:</b> a internação é ~40% do custo do idoso de alto risco. Com ~12% menos internações, a economia bruta é ~4,8%; tirando os serviços que a Vela aciona, sobra 3% a 4,5%.</p>
       </div>
       <div class="out">
         <div class="row"><span>Economia do plano</span><small id="f-s">3,5% × R$ 30.000</small><b id="o-s">R$ 1.050</b></div>
@@ -851,68 +823,40 @@ input[type=range]:focus-visible{outline:none}
   </section>
 
   <!-- ===================================================== 14 MODELO: como medimos -->
-  <section class="slide" data-sec="06 · Modelo de negócio">
-    <div class="sh" style="margin-bottom:18px">
-      <div><span class="label rv">06 <b>· Como medimos</b></span><h2 class="rv d1">A economia é medida, <span>não declarada pela Vela.</span></h2></div>
-      <p class="lead rv d2">Comparamos dois grupos de idosos com o mesmo perfil de risco. A diferença de custo é a economia.</p>
-    </div>
+  <section class="slide" data-sec="06 · Modelo de negócio" data-src="Por que olhar o acumulado: nos primeiros meses o custo sobe (mais telemedicina e exames) antes de cair.">
+    <div class="sh"><span class="label rv">06 <b>· Como medimos</b></span><h2 class="rv d1">A economia é medida, <span>não declarada pela Vela.</span></h2><p class="lead rv d2">Comparamos dois grupos de idosos com o mesmo perfil de risco. A diferença de custo é a economia.</p></div>
     <div class="body">
       <div class="meas">
         <div class="mp glass rv d1">
-          <h3><em>1</em>Dois grupos, a mesma régua</h3>
+          <span class="k">Custo por idoso por ano</span>
           <div class="grp">
-            <div class="r"><span class="t"><b>Grupo de comparação</b>regiões que a Vela ainda não atende</span><span class="bar cmp"><i style="--w:100%">R$ 30.000</i></span></div>
+            <div class="r"><span class="t"><b>Grupo de comparação</b>regiões sem a Vela</span><span class="bar cmp"><i style="--w:100%">R$ 30.000</i></span></div>
             <div class="r"><span class="t"><b>Grupo Vela</b>mesmo perfil de risco</span><span class="bar vel"><i style="--w:96.5%">R$ 28.950</i></span></div>
           </div>
-          <div class="eqline">Economia = <b>R$ 30.000 − R$ 28.950 = R$ 1.050</b> por idoso (3,5%) × idosos da Vela</div>
-          <ul>
-            <li>A Vela entra por ondas, região por região. Quem ainda não tem a Vela é o grupo de comparação.</li>
-            <li>Conta tudo o que o plano pagou, inclusive os serviços que a Vela acionou. Só a fatura da Vela fica de fora.</li>
-            <li>Custo ajustado pelo risco de cada idoso.</li>
-          </ul>
+          <div class="eqline">Economia = <b>R$ 1.050</b> por idoso (3,5%)</div>
         </div>
-        <div class="mp glass rv d2">
-          <h3><em>2</em>Quando medimos e cobramos</h3>
-          <div class="cal">
-            <div><b>Todo mês</b><span>A comparação aparece no painel do plano. Sem cobrança.</span></div>
-            <div><b>Todo trimestre</b><span>Cobrança do success fee sobre a economia acumulada no ano, 3 meses depois de o trimestre fechar.</span></div>
-            <div><b>Todo ano</b><span>O atuário do plano e um auditor independente conferem e ajustam.</span></div>
-          </div>
-          <p class="jnote">Por que olhar o acumulado: nos primeiros meses o custo sobe (mais telemedicina e exames) antes de cair. O plano não paga success fee antes de a economia aparecer.</p>
+        <div class="pts">
+          <div class="rv d2"><span class="n">01</span><div><b>Grupo de comparação</b><p>A Vela entra região por região. Quem ainda não tem a Vela é a comparação.</p></div></div>
+          <div class="rv d3"><span class="n">02</span><div><b>Todo o custo entra</b><p>Inclusive os serviços que a Vela acionou. Só a fatura da Vela fica de fora.</p></div></div>
+          <div class="rv d4"><span class="n">03</span><div><b>Conferido por fora</b><p>Cobrança por trimestre. O atuário do plano e um auditor independente conferem todo ano.</p></div></div>
         </div>
       </div>
-      <div class="prot rv d3"><span class="k">Proteções do plano</span><span>Gatilho de 2%</span><span>Teto de 50%</span><span>Serviços entram no custo</span><span>Limite de serviços por idoso</span><span>Saída se ficar abaixo do gatilho</span></div>
     </div>
   </section>
 
   <!-- ===================================================== 15 MERCADO -->
-  <section class="slide" data-sec="07 · Mercado">
-    <div class="sh" style="margin-bottom:16px">
-      <div><span class="label rv">07 <b>· Mercado</b></span><h2 class="rv d1">Tamanho do mercado em 2035, <span>conta por conta.</span></h2></div>
-      <p class="lead rv d2">Receita por idoso: R$ 300 de taxa + ~R$ 170 de success fee esperado (economia de 3% a 4,5%) = <b>~R$ 470 por ano</b>.</p>
-    </div>
+  <section class="slide" data-sec="07 · Mercado" data-src="Base: 11,6 mi de idosos nos planos em 2035 (8,8 mi hoje, IESS, +3,1% ao ano), 10% de alto risco. Premissas: crônicos graves são 20% dos idosos (2,3 mi × R$ 300); prevenção a R$ 5 por mês (8,2 mi × R$ 60).">
+    <div class="sh"><span class="label rv">07 <b>· Mercado</b></span><h2 class="rv d1">Tamanho do mercado em 2035, <span>conta por conta.</span></h2><p class="lead rv d2">Receita por idoso de alto risco: R$ 300 de taxa + ~R$ 170 de success fee = <b>~R$ 470 por ano</b>.</p></div>
     <div class="mk">
       <svg viewBox="0 0 300 300" class="rv d1" aria-hidden="true">
         <circle cx="150" cy="150" r="148" fill="var(--v-plum-100)" stroke="var(--color-brand-tint)"/>
         <circle cx="150" cy="222" r="76" fill="var(--v-plum-300)"/>
         <circle cx="150" cy="270" r="28" fill="var(--color-brand)"/>
       </svg>
-      <div>
-        <div class="mrows">
-          <div class="mrow glass rv d1" style="--c:var(--v-plum-100)">
-            <div class="nm"><span class="k">Mercado total</span><b>~R$ 1,7 bi / ano</b><span>todos os idosos dos planos</span></div>
-            <div class="calc">Alto risco: <code>1,1 mi × R$ 470 = R$ 520 mi</code><br>Crônicos graves sem internação recente: <code>2,3 mi × R$ 300 = R$ 690 mi</code> <span class="chip prem">20% dos idosos</span><br>Demais idosos, prevenção: <code>8,2 mi × R$ 60 = R$ 490 mi</code> <span class="chip prem">R$ 5 por mês</span><br><span class="tot">Total ≈ R$ 1,7 bi (faixa de R$ 1,5 a 2 bi)</span></div>
-          </div>
-          <div class="mrow glass rv d2" style="--c:var(--v-plum-300)">
-            <div class="nm"><span class="k">Mercado de entrada</span><b>~R$ 520 mi / ano</b><span>idosos de alto risco</span></div>
-            <div class="calc"><code>11,6 mi idosos × 10% de alto risco = 1,1 mi</code><br><code>1,1 mi × R$ 470 = R$ 520 mi por ano</code></div>
-          </div>
-          <div class="mrow glass rv d3" style="--c:var(--color-brand)">
-            <div class="nm"><span class="k">Meta da Vela em 2035</span><b>~R$ 70 mi / ano</b><span>~13% do mercado de entrada</span></div>
-            <div class="calc"><code>25 operadoras × ~6 mil idosos = ~150 mil idosos</code><br><code>150 mil × R$ 470 = ~R$ 70 mi por ano</code></div>
-          </div>
-        </div>
-        <p class="base rv d4"><b>Base:</b> 11,6 mi de idosos nos planos em 2035 (8,8 mi hoje, IESS, + 3,1% ao ano). <b>Para os planos:</b> economia possível de R$ 1 a 1,5 bi por ano (1,1 mi × R$ 30 mil × 3% a 4,5%).</p>
+      <div class="mrows">
+        <div class="mrow rv d1" style="--c:var(--v-plum-200)"><div class="nm"><span class="k">Mercado total</span><b>~R$ 1,7 bi / ano</b></div><div class="calc">Todos os idosos dos planos:<br><code>alto risco R$ 520 mi + crônicos graves R$ 690 mi + prevenção R$ 490 mi</code></div></div>
+        <div class="mrow rv d2" style="--c:var(--v-plum-300)"><div class="nm"><span class="k">Mercado de entrada</span><b>~R$ 520 mi / ano</b></div><div class="calc">Idosos de alto risco:<br><code>1,1 mi × R$ 470</code></div></div>
+        <div class="mrow rv d3" style="--c:var(--color-brand)"><div class="nm"><span class="k">Meta da Vela em 2035</span><b>~R$ 70 mi / ano</b></div><div class="calc">~13% do mercado de entrada:<br><code>25 operadoras · ~150 mil idosos × R$ 470</code></div></div>
       </div>
     </div>
   </section>
@@ -984,7 +928,7 @@ input[type=range]:focus-visible{outline:none}
     <p class="fsrc" id="fsrc"></p>
     <div class="fr">
     <a class="logo" href="../case/" aria-label="Voltar ao case"><img class="l1" src="../assets/ds/logo/vela-logo-noite.svg" alt="Vela"><img class="l2" src="../assets/ds/logo/vela-logo-claro.svg" alt="Vela"></a>
-    <span class="count" id="count"><b>01</b> / 17</span>
+    <span class="count" id="count"><b>01</b> / 16</span>
     <div class="navb">
       <button id="fs" aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       <button id="prev" aria-label="Slide anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
