@@ -3,7 +3,7 @@
    Na demonstração, as respostas vêm de regras sobre os dados fictícios, não de um modelo de linguagem. */
 window.VelaCopilot = (function () {
   var api = {};
-  var LEAF = '<svg viewBox="0 0 32 32"><path d="M16 5C10.5 10.5 9.5 18 16 27C22.5 18 21.5 10.5 16 5Z" fill="#fff"/></svg>';
+  var LEAF = '<svg class="vs" viewBox="0 0 432.7 432.7" aria-hidden="true"><use href="#vela-s"/></svg>';
 
   function answers(D) {
     var K = VelaKPI, R = K.risk, F = K.forecast, Rz = K.results, P = K.portfolio;

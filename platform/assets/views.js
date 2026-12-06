@@ -47,7 +47,7 @@ window.VelaViews = (function () {
     /* ---------- WhatsApp ---------- */
     var wa =
       '<div class="phone wa"><div class="ph-notch"></div><div class="ph-screen">' + SB +
-      '<div class="wa-top"><span class="wa-back">‹</span><span class="wa-av"><i></i></span><div class="wa-who"><b>Vela · cuidado da Maria</b><small id="wa-st">online</small></div>' +
+      '<div class="wa-top"><span class="wa-back">‹</span><span class="wa-av"><svg class="vs" viewBox="0 0 432.7 432.7" aria-hidden="true"><use href="#vela-s"/></svg></span><div class="wa-who"><b>Vela · cuidado da Maria</b><small id="wa-st">online</small></div>' +
       '<span class="wa-ic">' + IC.video + '</span></div>' +
       '<div class="wa-body" id="wa-body">' +
       '<div class="wa-day">Domingo</div>' +
@@ -68,7 +68,7 @@ window.VelaViews = (function () {
     /* ---------- app da família ---------- */
     var app2 =
       '<div class="phone fa"><div class="ph-notch"></div><div class="ph-screen" id="fa-screen">' + SB +
-      '<div class="fa-top"><span class="fa-logo"><i></i>Vela <small>Família</small></span><span class="fa-bell">' + IC.bell + '<i></i></span></div>' +
+      '<div class="fa-top"><span class="fa-logo"><svg class="vl" viewBox="0 0 1361.9 418.8" role="img" aria-label="Vela"><use href="#vela-logo"/></svg><small>Família</small></span><span class="fa-bell">' + IC.bell + '<i></i></span></div>' +
 
       '<div class="fa-hero"><img src="assets/fotos/' + p.id + '.jpg" alt=""><span class="fa-shade"></span>' +
       '<span class="fa-pill"><i></i>Precisa de atenção</span>' +
@@ -211,7 +211,7 @@ window.VelaViews = (function () {
 
     app.innerHTML =
       '<div class="dr">' +
-      '<div class="dr-bar"><span class="fm-logo"><i></i>Vela</span><span class="dr-bar-t">Resumo clínico para a consulta</span>' +
+      '<div class="dr-bar"><span class="fm-logo"><svg class="vl" viewBox="0 0 1361.9 418.8" role="img" aria-label="Vela"><use href="#vela-logo"/></svg></span><span class="dr-bar-t">Resumo clínico para a consulta</span>' +
       '<span class="dr-who"><span class="initials">HP</span><span><b>Dra. Helena Prado</b><small>Médica de família · rede Avena</small></span></span></div>' +
 
       '<header class="dr-head">' + photo(p.id, 'dr-av') +

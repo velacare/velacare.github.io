@@ -33,9 +33,9 @@ window.VelaHome = (function () {
       '<section class="kp" id="kp"><div class="kp-glow"><i></i><i></i><i></i><b></b></div>' +
       kc(1, 'Idosos acompanhados', U.fmt(K.followed), '', '<em>+' + K.newMonth + '</em> no mês', C.spark(followSpark, '#6c675f', 84, 28),
         [['Moram sozinhos', U.fmt(P.alone)], ['Em pós-alta de 30 dias', P.postDischarge], ['Internados hoje', P.hospitalized]]) +
-      kc(2, 'Em risco alto', R.high, pct(R.high), '<em class="up">+' + R.wk.high + '</em> em 7 dias', C.spark(K.riskSpark, '#e5484d', 84, 28),
+      kc(2, 'Em risco alto', R.high, pct(R.high), '<em class="up">+' + R.wk.high + '</em> em 7 dias', C.spark(K.riskSpark, '#ae3a4e', 84, 28),
         [['Entraram no risco alto', K.highWeek.in], ['Saíram do risco alto', K.highWeek.out], ['Já com consulta ou visita marcada', K.highWeek.withCare + ' de ' + R.high]], 'hot') +
-      kc(3, 'Internações · 7 dias', F.week, 'faixa ' + F.weekRange, 'pico qui e sex, com o calor', C.spark(K.forecastSpark, '#c8622f', 84, 28),
+      kc(3, 'Internações · 7 dias', F.week, 'faixa ' + F.weekRange, 'pico qui e sex, com o calor', C.spark(K.forecastSpark, '#72246e', 84, 28),
         [['Vêm dos idosos de risco alto', F.fromHigh + '%'], ['Em 7 dias normais seriam', '9'], ['Próximos 30 dias', F.month + ' (' + F.monthRange + ')']]) +
       kc(4, 'Precisam da equipe hoje', K.team.today, '', 'de ' + K.ops24.changes + ' mudanças percebidas', C.spark(K.team.spark, '#6c675f', 84, 28),
         [['Resolvidas pela Vela em 24 h', K.ops24.solved + ' de ' + K.ops24.changes], ['Tempo até a equipe assumir', K.team.takeover], ['Últimos 30 dias', K.team.month + ' casos']]) +

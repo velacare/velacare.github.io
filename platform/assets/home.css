@@ -7,7 +7,7 @@
 /* números principais */
 .hx{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
 .hx-c{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 14px;overflow:hidden;animation:rise .3s ease-out both}
-.hx-c.hot{border-color:#f1d3d4;background:linear-gradient(180deg,#fff 0%,#fff 55%,#fdf6f6 100%)}
+.hx-c.hot{border-color:#f3c9cf;background:linear-gradient(180deg,#fff 0%,#fff 55%,var(--high-bg) 100%)}
 .hx-l{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:7px}
 .hx-l i{width:8px;height:8px;border-radius:2px}
 .hx-v{font-size:34px;font-weight:600;letter-spacing:-1.2px;line-height:1.1;margin-top:6px;font-variant-numeric:tabular-nums}
@@ -48,7 +48,7 @@
 .fc .g{stroke:#efe9e0;stroke-width:1}
 .fc .ax{font-size:11px;fill:var(--faint);font-family:inherit}
 .fc .ax.d{fill:var(--muted)}
-.fc .heat{fill:#fbefe6}
+.fc .heat{fill:var(--risk-med-bg)}
 .fc .heat-t{font-size:9.5px;fill:var(--acc-text);font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .fc .norm{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 4;opacity:.55}
 .fc .norm-t{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;fill:var(--muted)}
@@ -111,7 +111,7 @@
 .flow>div:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 #fff,0 18px 30px -20px rgba(80,50,20,.5)}
 .flow>div b{display:block;font-size:24px;font-weight:500;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .flow>div span{display:block;font-size:11.5px;color:var(--muted);line-height:1.3}
-.flow>div.ok{background:linear-gradient(180deg,#fff4ec,#fbe6d6)}
+.flow>div.ok{background:linear-gradient(180deg,var(--v-plum-50),var(--v-plum-100))}
 .flow>div.ok b{color:var(--acc-text)}
 .flow>div.tm b{color:var(--ink)}
 .flow>i{align-self:center;width:7px;height:7px;border-top:1.5px solid var(--faint);border-right:1.5px solid var(--faint);transform:rotate(45deg);justify-self:center}

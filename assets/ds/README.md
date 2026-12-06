@@ -4,18 +4,15 @@ Página visual: `assets/ds/index.html`. Tokens: `assets/ds/tokens.css`. Vale par
 
 **Status:** a Vigília foi aprovada pelo João em 06/12. O semáforo da Vela (rubi, damasco e eucalipto) entrou no mesmo dia.
 
-## Logo (versão 2, circular)
-- **Símbolo "Ondas":** uma chama no centro e anéis que vão virando círculo. A chama é a pequena luz acesa por quem vela, e os anéis são a escuta da Vela em volta da pessoa. Referências: liti, Syntage e Crown, só como estilo.
-- **Composição:** símbolo à esquerda e o nome "vela" à direita, em caixa baixa, Outfit 500 com −3,5% (`--font-logo`). O símbolo tem a altura do nome. A Outfit é só para o nome; o resto continua em Inter e JetBrains Mono.
-- **Tamanho óptico:** abaixo de 32 px, use o símbolo pequeno, com dois anéis (`vela-simbolo-pequeno-*.svg` e `#vela-sp`). O mínimo é 16 px; a logo inteira tem pelo menos 72 px de largura.
-- **Formatos:** horizontal (principal), empilhada, só o símbolo e ícone de app. Com o plano, a logo do plano vem primeiro e a Vela aparece pequena, com "powered by vela".
+## Logo (versão final, escolhida pelo João em 06/12)
+- **Símbolo:** três arcos que giram e fecham um círculo, como braços em volta de alguém. É a Vela em volta do idoso: escuta, percebe e age sem ele precisar pedir.
+- **Nome:** "Vela", com V maiúsculo, num traço redondo e firme. É desenho, não fonte: nunca redigite o nome numa fonte.
+- **Vetor:** o símbolo e o nome foram vetorizados do arquivo que o João mandou. A cor do original era só referência e foi trocada pela paleta da Vela.
+- **Formatos:** horizontal (principal), empilhada (símbolo sobre o nome), só o símbolo e ícone de app. Com o plano, a logo do plano vem primeiro e a Vela aparece pequena, com "powered by".
 - **Cores:** noite `#250324`, claro `#F6ECF3`, Vigília `#8E3889` e branco. Nunca nas cores de risco, com o laranja antigo, com sombra ou com degradê.
-- **Arquivos:**
-  - símbolos: `assets/ds/logo/vela-simbolo-{noite,claro,vigilia,branco}.svg` e `vela-simbolo-pequeno-*.svg`;
-  - versão 1 guardada: `vela-chama-*.svg`;
-  - no HTML: `<svg><use href="#vela-s"/></svg>`, como no board.
-- **Alternativas:** Duas luas e Escuta (versão 2) e a Chama em duas metades (versão 1) estão no canvas "Vela · Logo" do Claude Design.
-- **Pendente:** vetorizar o nome. Hoje ele é texto em Outfit; para virar arquivo de logo fechado, precisa ser convertido em curvas.
+- **Tamanho:** respiro de metade da altura do símbolo. Mínimo de 16 px para o símbolo e de 72 px de largura para a logo inteira.
+- **Arquivos:** `assets/ds/logo/vela-{logo,simbolo,nome}-{noite,claro,vigilia,branco}.svg`. No HTML, use os símbolos `#vela-logo`, `#vela-s` e `#vela-w`, com a cor vinda de `color`, como no board.
+- **Versões anteriores** (chama, ondas, duas luas, escuta) foram apagadas do design system e do canvas.
 
 ## A cor: Vigília
 - **Vigília 600 `#8E3889`** é a assinatura, uma ameixa profunda (OKLCH `.49 .155 330`). Branco por cima dá contraste 6,8.
