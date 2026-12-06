@@ -27,7 +27,7 @@ window.VelaCopilot = (function () {
       { k: ['maria', 'souza'], q: 'Por que a Maria Souza foi sinalizada?',
         a: 'O risco da Maria subiu de 18% para <b>72%</b> em 7 dias. Ela dorme 4,8 h (normal: 6,5 a 7,5 h), acorda 6 vezes por noite, falou com falta de ar na ligação de hoje e o diurético acabou há 9 dias. Pela regra de cuidado da Avena, a Vela marcou teleconsulta para hoje às 14h30 com a Dra. Helena Prado e avisou a filha.' },
       { k: ['equipe', 'precisa', 'encaminh', 'fila'], q: 'Quem precisa da equipe hoje?',
-        a: '<b>3 casos</b>: Joaquim Teixeira (sem contato desde segunda), José Almeida (piora apesar do cuidado) e Sebastião Lima (recusou o retorno do pós-alta). Nos últimos 30 dias foram ' + K.team.month + ', e o principal motivo é idoso sem contato (31%).' },
+        a: '<b>3 casos</b>: Francisco Oliveira (a cuidadora relatou tornozelos inchados), Joaquim Teixeira (a família pediu para pausar as ligações) e Lourdes Pereira (caiu e não quis o botão de emergência). Nos últimos 30 dias foram ' + K.team.month + ', e o principal motivo é idoso sem contato (31%).' },
       { k: ['econom', 'custo', 'gasto', 'dinheiro', 'retorno', 'roi', 'evitad', 'a menos'], q: 'Quanto a carteira gastou a menos?',
         a: 'Em novembro, a carteira teve <b>' + Rz.avoidedMonth + ' internações a menos</b> que o grupo de comparação, cerca de <b>' + Rz.savedMonth + '</b> a menos em internação, contra ' + Rz.feeMonth + ' pagos à Vela. Desde março: ' + Rz.avoidedYear + ' internações a menos e ' + Rz.savedYear + '.' },
       { k: ['taxa', 'comparação', 'comparacao', 'resultado'], q: 'Como está a taxa de internação?',
