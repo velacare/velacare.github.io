@@ -491,7 +491,7 @@
     plan: [
       { t: '06:15', done: true, text: 'O relógio mostrou o 5º dia com a frequência acima do normal' },
       { t: '06:20', done: true, text: 'A Vela marcou uma ligação extra para amanhã às 10h' },
-      { t: '09:20', done: true, key: true, text: 'Pediu eletrocardiograma em casa pela rede da Avena para sexta' },
+      { t: '09:22', done: true, key: true, text: 'Pediu eletrocardiograma em casa pela rede da Avena para sexta' },
       { t: 'amanhã', text: 'Ligação extra da IA às 10h' },
       { t: 'sex', text: 'Eletrocardiograma em casa; o resultado vai para o cardiologista' }
     ],
@@ -530,7 +530,7 @@
     doctorNote: ['Geraldo Ribeiro, 86 anos · IC, FA, DRC', 'FC de repouso 78 bpm há 5 dias (basal 66–72), 3 alertas de ritmo irregular na semana.', 'Assintomático. Bisoprolol: 3 doses perdidas em novembro. Apixabana em dia.', 'Risco de internação em 30 dias: 14% (era 13%). ECG domiciliar na sexta.'],
     consents: consents('15 jan 2035'),
     timeline: [
-      { d: '05 dez', t: '09:20', type: 'vela', title: 'Eletrocardiograma pedido', text: 'Em casa, sexta' },
+      { d: '05 dez', t: '09:22', type: 'vela', title: 'Eletrocardiograma pedido', text: 'Em casa, sexta' },
       { d: '05 dez', t: '06:15', type: 'watch', title: 'Coração acelerado', text: '5º dia acima do normal' },
       { d: '02 dez', t: '10:12', type: 'call', title: 'Ligação de rotina', text: 'Sem queixas' },
       { d: '01 dez', t: '', type: 'watch', title: 'Ritmo irregular', text: 'Aviso do relógio' },

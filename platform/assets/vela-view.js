@@ -14,33 +14,33 @@ window.VelaCentral = (function () {
   /* o que já aconteceu hoje (o feed começa com isto e recebe eventos novos) */
   var FEED0 = [
     ['09:38', 'ia', 'Maria Souza', 'avena', 'Bom-dia respondido por áudio. A voz está mais cansada que o normal dela.'],
-    ['09:36', 'rede', 'Antônio Brito', 'p2', 'Exame de potássio marcado no laboratório da rede Norvale, amanhã às 7h.'],
+    ['09:36', 'rede', 'Raimundo Santos', 'p2', 'Exame de potássio marcado no laboratório da rede Norvale, amanhã às 7h.'],
     ['09:33', 'ia', 'Benedito Carvalho', 'avena', 'Ligação de rotina: tomou os remédios, dormiu bem, sem queixas.'],
-    ['09:31', 'exc', 'Zélia Moura', 'p3', 'Queda detectada pelo relógio e não atendeu a ligação. Subiu para a equipe da Marévia.'],
+    ['09:31', 'exc', 'Aparecida Gomes', 'p3', 'Queda detectada pelo relógio e não atendeu a ligação. Subiu para a equipe da Marévia.'],
     ['09:27', 'ia', 'Irene Nascimento', 'avena', 'Lembrou a filha de renovar a receita do anticoagulante, que vence sexta.'],
-    ['09:22', 'rede', 'Geraldo Ribeiro', 'avena', 'Teleconsulta de retorno pós-alta marcada com a clínica da Avena.'],
-    ['09:15', 'ia', 'Lúcia Araújo', 'p2', 'Calor de 34 °C amanhã: mandou lembrete de água e de deixar o ventilador ligado.'],
+    ['09:22', 'rede', 'Geraldo Ribeiro', 'avena', 'Coração acelerado há 5 dias: eletrocardiograma em casa marcado para sexta.'],
+    ['09:15', 'ia', 'Helena Costa', 'p3', 'Calor de 34 °C amanhã: mandou lembrete de água e de deixar o ventilador ligado.'],
     ['08:58', 'ia', 'Antônia Ferreira', 'avena', 'Ouviu o áudio da neta no grupo da família: tudo bem, sem sinal novo.']
   ];
   var POOL = [
     ['ia', 'Francisco Oliveira', 'avena', 'Bom-dia respondido. Passos de ontem no normal dele.'],
     ['rede', 'Maria Souza', 'avena', 'Farmácia confirmou: a furosemida saiu às 10:12 e chega até as 12h.'],
-    ['ia', 'Sebastião Lima', 'avena', 'Pós-alta, dia 12: sem falta de ar e sem inchaço. Segue o plano de 30 dias.'],
-    ['ia', 'Neusa Prado', 'p2', 'Conta de luz da madrugada no normal: dormiu a noite toda.'],
-    ['exc', 'Valter Siqueira', 'p2', 'Dor no peito relatada na ligação. Regra de urgência: SAMU acionado e família avisada.'],
-    ['rede', 'Zélia Moura', 'p3', 'A equipe da Marévia assumiu o caso e ligou para a vizinha, que foi até a casa.'],
+    ['ia', 'Sebastião Lima', 'avena', 'Pós-alta, dia 6: sem febre e comendo bem. Segue o plano de 30 dias.'],
+    ['ia', 'Raimundo Santos', 'p2', 'Conta de luz da madrugada no normal: dormiu a noite toda.'],
+    ['exc', 'Oswaldo Moreira', 'p2', 'Dor no peito relatada na ligação. Regra de urgência: SAMU acionado e família avisada.'],
+    ['rede', 'Aparecida Gomes', 'p3', 'A equipe da Marévia assumiu o caso e ligou para a vizinha, que foi até a casa.'],
     ['ia', 'Lourdes Pereira', 'avena', 'Remédio da pressão retirado na farmácia ontem, sem atraso.'],
-    ['ia', 'Joaquim Teixeira', 'avena', 'Conversou 6 minutos com a Vela: contou da visita do neto.']
+    ['rede', 'Antônia Ferreira', 'avena', 'Peso subiu 1,8 kg: visita do home care da Avena hoje às 11h.']
   ];
   var TAG = { ia: ['Vela resolveu', 'ia'], rede: ['Acionou a rede do plano', 'rede'], exc: ['Exceção para o plano', 'exc'] };
 
   /* fila de exceções: o que saiu das regras e foi para gente do plano */
   var QUEUE = [
-    ['Valter Siqueira', 'p2', 'Dor no peito na ligação', 'SAMU acionado pela regra de urgência', 'agora', 'urg'],
-    ['Zélia Moura', 'p3', 'Queda e não atendeu', 'A equipe da Marévia assumiu', '9 min', 'on'],
+    ['Oswaldo Moreira', 'p2', 'Dor no peito na ligação', 'SAMU acionado pela regra de urgência', 'agora', 'urg'],
+    ['Aparecida Gomes', 'p3', 'Queda e não atendeu', 'A equipe da Marévia assumiu', '9 min', 'on'],
     ['Maria Souza', 'avena', 'Risco subiu de 18% para 72%', 'Teleconsulta 14h30 com a Dra. Helena', '2 h', 'on'],
-    ['Cícero Melo', 'p2', 'Recusou a consulta duas vezes', 'Aguardando a equipe da Norvale', '34 min', 'wait'],
-    ['Olga Freitas', 'avena', 'Família pediu para pausar as ligações', 'Aguardando a equipe da Avena', '1 h', 'wait']
+    ['Raimundo Santos', 'p2', 'Recusou a consulta duas vezes', 'Foi para a equipe da Norvale', '34 min', 'wait'],
+    ['Joaquim Teixeira', 'avena', 'Família pediu para pausar as ligações', 'Foi para a equipe da Avena', '1 h', 'wait']
   ];
   var QST = { urg: 'Urgência', on: 'Com o plano', wait: 'Aguardando' };
 
@@ -59,9 +59,10 @@ window.VelaCentral = (function () {
   ];
 
   var timer = null;
+  var PHOTOS = ['maria-souza', 'jose-almeida', 'antonia-ferreira', 'sebastiao-lima', 'francisco-oliveira', 'lourdes-pereira', 'conceicao-rodrigues', 'geraldo-ribeiro', 'irene-nascimento', 'benedito-carvalho', 'joaquim-teixeira', 'helena-costa', 'raimundo-santos', 'aparecida-gomes', 'oswaldo-moreira'];
   function photo(name) {
     var id = name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '-');
-    var D = window.VELA, has = D && D.patients.some(function (p) { return p.id === id; });
+    var has = PHOTOS.indexOf(id) >= 0;
     return has ? '<span class="cv-av"><img src="assets/fotos/' + id + '.jpg" alt=""></span>'
       : '<span class="cv-av ini">' + name.split(' ').map(function (w) { return w[0]; }).slice(0, 2).join('') + '</span>';
   }

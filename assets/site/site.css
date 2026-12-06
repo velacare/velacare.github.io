@@ -744,8 +744,8 @@ footer.site a:hover{color:#fff}
 .story-head p{font-size:17px;line-height:1.6;color:var(--muted)}
 /* os dois lados: hoje (ninguém conecta) x com a Vela */
 .duo{position:relative;margin-top:40px}
-.duo-switch{position:relative;display:flex;width:max-content;margin:0 auto 26px;padding:4px;border-radius:999px;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px rgba(18,17,16,.07)}
-.duo-switch button{position:relative;z-index:1;border:0;background:none;font:500 13px var(--sans);letter-spacing:-.01em;color:var(--muted);padding:8px 18px;border-radius:999px;cursor:pointer;transition:color .4s}
+.duo-switch{position:relative;display:grid;grid-template-columns:1fr 1fr;width:max-content;margin:0 auto 26px;padding:4px;border-radius:999px;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px rgba(18,17,16,.07)}
+.duo-switch button{position:relative;z-index:1;border:0;background:none;font:500 13px var(--sans);letter-spacing:-.01em;color:var(--muted);padding:8px 18px;text-align:center;white-space:nowrap;border-radius:999px;cursor:pointer;transition:color .4s}
 .duo-switch button.on{color:#fff}
 .duo-knob{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--ink);transition:transform .55s cubic-bezier(.2,.8,.2,1),background .4s}
 .duo.on .duo-knob{transform:translateX(100%);background:var(--accent)}

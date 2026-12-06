@@ -24,7 +24,7 @@ window.VelaHome = (function () {
     }
 
     app.innerHTML =
-      '<header class="ph"><div><span class="eb">Avena Saúde · Cuidado em Casa · ' + D.city + '</span>' +
+      '<header class="ph"><div><span class="eb">Seu plano de saúde · Cuidado em Casa · ' + D.city + '</span>' +
       '<h1>Como está a <em>carteira</em> hoje</h1><p>' + D.today.label + ' · ' + U.fmt(K.followed) + ' idosos acompanhados pela Vela</p></div>' +
       '<div class="ph-act"><span class="ph-meta"><i></i>Atualizado às 09:40</span>' +
       '<button class="btn dark" id="report"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M10 12.5h5M10 16h5"/></svg>Gerar relatório</button></div></header>' +

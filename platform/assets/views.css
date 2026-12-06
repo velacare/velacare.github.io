@@ -11,7 +11,6 @@ body[data-view="plano"] .vsw{left:calc(50% + 32px)}
 .vsw a.on{background:var(--ink);color:#fff;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
 
 /* nas visões do médico e da família o Especialista do plano não aparece */
-body[data-view="familia"] #copilot,body[data-view="medico"] #copilot,body[data-view="vela"] #copilot{display:none}
 body[data-view="familia"] main{max-width:1320px;padding-top:40px}
 body[data-view="medico"] main{max-width:1320px}
 body[data-view="familia"]{background:linear-gradient(180deg,#f3eee7 0%,#efe7dc 100%);background-attachment:fixed}
@@ -411,3 +410,19 @@ body[data-view="vela"] .side-powered{visibility:hidden}
 .cv-sb i{display:block;height:100%;border-radius:6px;background:var(--color-brand-deco)}
 .cv-src small{font-size:11px;color:var(--faint)}
 @media (max-width:1200px){.cv-row,.cv-3{grid-template-columns:1fr}}
+
+/* ---------- marca do plano: espaço do plano de saúde ---------- */
+.plan-mark.empty{background:transparent!important;box-shadow:inset 0 0 0 1.5px var(--line-2);border:0;outline:1.5px dashed var(--line-2);outline-offset:-1.5px;box-shadow:none}
+.plan-mark svg:not(.vs){fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.side-brand .lbl{min-width:0;flex:1 1 auto}
+.plan-name,.plan-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.initials .ui-ic{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.side-powered svg.vl{height:15px}
+.side-powered{font-size:10.5px;gap:6px}
+
+/* ---------- modo noturno: botão no canto de cima ---------- */
+.theme-top{position:fixed;top:16px;right:20px;z-index:60;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink-2);
+  display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-1);transition:transform .2s var(--ease),border-color .2s,color .2s}
+.theme-top:hover{transform:translateY(-1px);border-color:var(--line-2);color:var(--ink)}
+.theme-top svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){.theme-top{display:none}}

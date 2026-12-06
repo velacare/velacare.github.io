@@ -29,33 +29,32 @@ window.VelaAcoes = (function () {
 
   /* cartões do quadro: [coluna, plano, nome, o que foi feito, hora] */
   var CARDS = [
-    ['ia', 'avena', 'Benedito Carvalho', 'Ligou: tomou os remédios e dormiu bem.', '09:33'],
-    ['ia', 'avena', 'Irene Nascimento', 'Lembrou a filha de renovar a receita do anticoagulante.', '09:27'],
-    ['ia', 'avena', 'Antônia Ferreira', 'Bom-dia respondido. Ouviu o áudio da neta: sem sinal novo.', '08:58'],
-    ['ia', 'avena', 'Lourdes Pereira', 'Remédio da pressão em falta: pediu na farmácia, chega às 15h.', '08:40'],
-    ['rede', 'avena', 'Geraldo Ribeiro', 'Teleconsulta de retorno pós-alta marcada com a clínica da Avena.', '09:22'],
-    ['rede', 'avena', 'Sebastião Lima', 'Exame em casa: coleta de sangue amanhã às 7h.', '08:51'],
-    ['rede', 'avena', 'Conceição Rodrigues', 'Peso subiu 2 kg: a médica da rede ajustou o diurético.', '08:12'],
-    ['exc', 'avena', 'Raimundo Santos', 'Recusou a teleconsulta duas vezes. Está com a equipe da Avena.', '09:05'],
-    ['exc', 'avena', 'Olga Freitas', 'A família pediu para pausar as ligações. Aguardando a equipe da Avena.', '08:44'],
-    ['exc', 'avena', 'Terezinha Martins', 'Não atende há 2 dias. A equipe da Avena ligou para a vizinha.', '07:58'],
-    ['ia', 'p2', 'Lúcia Araújo', 'Calor de 34 °C amanhã: lembrete de água e ventilador.', '09:15'],
-    ['ia', 'p2', 'Neusa Prado', 'Conta de luz da madrugada no normal: dormiu a noite toda.', '08:30'],
-    ['rede', 'p2', 'Antônio Brito', 'Exame de potássio em casa, pelo laboratório da Norvale, amanhã às 7h.', '09:36'],
-    ['exc', 'p2', 'Valter Siqueira', 'Dor no peito na ligação: SAMU e família na hora. A equipe da Norvale acompanha.', '09:39'],
-    ['exc', 'p2', 'Cícero Melo', 'Recusou a consulta duas vezes. Aguardando a equipe da Norvale.', '09:06'],
-    ['ia', 'p3', 'Nair Cavalcanti', 'Bom-dia por áudio: tudo bem, foi à missa.', '09:10'],
-    ['rede', 'p3', 'Severino Bezerra', 'Teleconsulta com a clínica da Marévia hoje às 16h.', '08:47'],
-    ['exc', 'p3', 'Zélia Moura', 'Queda pelo relógio e não atendeu. A equipe da Marévia assumiu.', '09:31']
+    ['ia', 'avena', 'Benedito Carvalho', 'Bom-dia respondido: foi à feira. Remédios em dia.', '09:33'],
+    ['ia', 'avena', 'Irene Nascimento', 'Lembrou a filha de renovar a receita do anticoagulante, que vence sexta.', '09:27'],
+    ['ia', 'avena', 'Conceição Rodrigues', 'Pós-alta, dia 19: peso estável e sem falta de ar.', '08:30'],
+    ['rede', 'avena', 'Geraldo Ribeiro', 'Coração acelerado há 5 dias: eletrocardiograma em casa na sexta.', '09:22'],
+    ['rede', 'avena', 'José Almeida', 'Bombinha de alívio 6 vezes ao dia: teleconsulta hoje às 16h com o pneumologista.', '09:20'],
+    ['rede', 'avena', 'Antônia Ferreira', 'Peso subiu 1,8 kg: visita do home care às 11h, com coleta de sangue.', '09:10'],
+    ['rede', 'avena', 'Lourdes Pereira', 'Caiu ontem e levantou sozinha: teste de marcha em casa na quinta.', '09:00'],
+    ['rede', 'avena', 'Sebastião Lima', 'Pós-alta, dia 6: raio-x de controle marcado na rede para o dia 10.', '08:51'],
+    ['exc', 'avena', 'Francisco Oliveira', 'A cuidadora contou que os tornozelos incharam. Foi para a equipe da Avena.', '08:25'],
+    ['exc', 'avena', 'Joaquim Teixeira', 'A família pediu para pausar as ligações. A equipe da Avena fala com ela hoje.', '07:50'],
+    ['ia', 'p2', 'Oswaldo Moreira', 'Remédio da pressão retirado na farmácia ontem, sem atraso.', '08:30'],
+    ['rede', 'p2', 'Raimundo Santos', 'Exame de potássio em casa, pelo laboratório da Norvale, amanhã às 7h.', '09:36'],
+    ['exc', 'p2', 'Oswaldo Moreira', 'Dor no peito na ligação: SAMU e família na hora. A equipe da Norvale acompanha.', '09:39'],
+    ['exc', 'p2', 'Raimundo Santos', 'Recusou a consulta duas vezes. Foi para a equipe da Norvale.', '09:06'],
+    ['ia', 'p3', 'Helena Costa', 'Calor de 34 °C amanhã: lembrete de água e ventilador.', '09:15'],
+    ['rede', 'p3', 'Helena Costa', 'Teleconsulta com a clínica da Marévia hoje às 16h.', '08:47'],
+    ['exc', 'p3', 'Aparecida Gomes', 'Queda pelo relógio e não atendeu. A equipe da Marévia assumiu.', '09:31']
   ];
   /* o que chega em "Percebeu agora" e depois anda para a coluna certa: [plano, nome, sinal, destino, o que foi feito] */
   var INCOMING = [
     ['avena', 'Maria Souza', 'Risco subiu de 18% para 72%: dormiu mal, voz cansada, peso +1,4 kg.', 'rede', 'Teleconsulta às 14h30 com a Dra. Helena. Furosemida a caminho.'],
-    ['p2', 'Odete Rocha', 'Não retirou o remédio da pressão na data.', 'ia', 'Pediu na farmácia e avisou o filho. Entrega às 15h.'],
-    ['avena', 'Francisco Oliveira', 'Passos caíram pela metade há 2 dias.', 'ia', 'Ligou: dor no joelho, já com gelo. Nova ligação amanhã.'],
-    ['p3', 'Severino Bezerra', 'Tosse nova no áudio de bom-dia.', 'rede', 'Teleconsulta com a clínica da Marévia hoje às 17h.'],
-    ['avena', 'Helena Costa', 'Não respondeu o bom-dia.', 'ia', 'Ligou de novo às 10h: estava na feira. Tudo bem.'],
-    ['p2', 'Lúcia Araújo', 'Inchaço nas pernas contado à Vela.', 'rede', 'Teleconsulta com a clínica da Norvale amanhã às 9h.']
+    ['p2', 'Raimundo Santos', 'Não retirou o remédio da pressão na data.', 'ia', 'Pediu na farmácia e avisou a filha. Entrega às 15h.'],
+    ['avena', 'Benedito Carvalho', 'Passos caíram pela metade ontem.', 'ia', 'Ligou: dia de chuva, ficou em casa. Nova ligação amanhã.'],
+    ['p3', 'Helena Costa', 'Tosse nova no áudio de bom-dia.', 'rede', 'Teleconsulta com a clínica da Marévia hoje às 17h.'],
+    ['avena', 'Irene Nascimento', 'Não respondeu o bom-dia.', 'ia', 'Ligou de novo às 10h: estava na fisioterapia. Tudo bem.'],
+    ['p3', 'Aparecida Gomes', 'A vizinha contou que ela está com dor no quadril.', 'rede', 'Visita de enfermagem da Marévia hoje às 15h.']
   ];
   /* pós-alta com nome e foto na régua (só da Avena) */
   var POSTNAMED = [['Sebastião Lima', 6, 'pneumonia'], ['Conceição Rodrigues', 19, 'cardíaca'], ['Irene Nascimento', 27, 'fratura']];
@@ -130,7 +129,7 @@ window.VelaAcoes = (function () {
       '</section>' +
 
       '<section class="box ac-board-box"><div class="box-h"><div><span class="mono">Quadro do dia</span><h2>Cada mudança, do sinal à ação</h2>' +
-      '<p>Um cartão por idoso. Quando a Vela percebe algo, o cartão entra em "Percebeu agora" e anda para a coluna do que foi feito.' + (all ? '' : ' Clique para abrir a ficha.') + '</p></div></div>' +
+      '<p>Um cartão por mudança. Quando a Vela percebe algo, o cartão entra em "Percebeu agora" e anda para a coluna do que foi feito.' + (all ? '' : ' Clique para abrir a ficha.') + '</p></div></div>' +
       '<div class="ac-board" id="ac-board">' + COLS.map(function (c) {
         var list = c[0] === 'now' ? '' : cards.filter(function (x) { return x[0] === c[0]; }).map(function (x) { return card(x); }).join('');
         return '<div class="ac-col ' + c[0] + '" data-col="' + c[0] + '"><div class="ac-colh"><div><b>' + c[1] + '</b><small>' + c[2] + '</small></div><span class="ac-n">' + fmt(counts[c[0]]) + '</span></div>' +

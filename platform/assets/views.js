@@ -212,7 +212,7 @@ window.VelaViews = (function () {
     app.innerHTML =
       '<div class="dr">' +
       '<div class="dr-bar"><span class="fm-logo"><svg class="vl" viewBox="0 0 1361.9 418.8" role="img" aria-label="Vela"><use href="#vela-logo"/></svg></span><span class="dr-bar-t">Resumo clínico para a consulta</span>' +
-      '<span class="dr-who"><span class="initials">HP</span><span><b>Dra. Helena Prado</b><small>Médica de família · rede Avena</small></span></span></div>' +
+      '<span class="dr-who"><span class="initials"><svg viewBox="0 0 24 24" class="ui-ic"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1-3.6 3.7-5.5 7-5.5s6 1.9 7 5.5"/></svg></span><span><b>Médico da família</b><small>Rede do plano</small></span></span></div>' +
 
       '<header class="dr-head">' + photo(p.id, 'dr-av') +
       '<div class="dr-id"><span class="eb">Teleconsulta hoje às 14h30 · pedida pela Vela às 07:45</span><h1>Maria <em>Souza</em></h1>' +

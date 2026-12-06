@@ -49,7 +49,7 @@ window.VelaCopilot = (function () {
   function mount(root, D) {
     var A = answers(D);
     function find(q) { return A.filter(function (x) { return x.q === q; })[0]; }
-    var GREET = 'Olá, Carla. Pergunte sobre risco, previsão, pacientes ou resultados da carteira.';
+    var GREET = 'Olá! Pergunte sobre risco, previsão, pacientes ou resultados da carteira.';
     var chats = [
       { id: 1, title: 'Carteira hoje', when: 'agora', msgs: [] },
       { id: 2, title: 'Onda de calor amanhã', when: '08:12', msgs: [['me', 'O que a Vela vai fazer na onda de calor?'], ['bot', find('O que a Vela vai fazer na onda de calor?').a]] },

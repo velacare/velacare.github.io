@@ -4,8 +4,6 @@
   var app = document.getElementById('app');
   var toastEl = document.getElementById('toast');
 
-  document.getElementById('user-name').textContent = D.user.name;
-  document.getElementById('user-role').textContent = D.user.role;
   document.getElementById('nav-count').textContent = D.totals.followed.toLocaleString('pt-BR');
 
   /* ---------- utilidades ---------- */
@@ -35,13 +33,14 @@
     vela: '<svg viewBox="0 0 432.7 432.7" class="vm-vs"><use href="#vela-s"/></svg>',
     familia: '<svg viewBox="0 0 24 24"><circle cx="8" cy="7.5" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M2.8 19.5c.6-3.4 2.6-5.3 5.2-5.3s4.6 1.9 5.2 5.3M13.6 19.5c.5-2.6 1.8-4 3.4-4s2.9 1.4 3.4 4"/></svg>'
   };
+  var USER_IC = '<svg viewBox="0 0 24 24" class="ui-ic"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1-3.6 3.7-5.5 7-5.5s6 1.9 7 5.5"/></svg>';
   var VIEWS = {
     vela: { name: 'Vela', who: 'Central da operação · todos os planos', brand: ['Vela', 'Central da operação'], user: ['RV', 'Rafaela Vidal', 'Operação Vela'], href: '#/vela',
       nav: [['#/vela', 'Central da operação', 'vela', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'], ['#/vela/acoes', 'Ações', 'acoes', '<svg viewBox="0 0 24 24"><path d="M4 7h11"/><path d="m12 4 3 3-3 3"/><path d="M20 17H9"/><path d="m12 14-3 3 3 3"/></svg>']] },
-    plano: { name: 'Plano de saúde', who: 'Gestão da carteira · Carla Mendes', brand: ['Avena Saúde', 'Cuidado em Casa'], user: ['CM', D.user.name, D.user.role], href: '#/' },
-    medico: { name: 'Médico da família', who: 'Dra. Helena Prado · rede Avena', brand: ['Dra. Helena Prado', 'Médica de família · rede Avena'], user: ['HP', 'Dra. Helena Prado', 'Médica de família'], href: '#/medico/maria-souza',
+    plano: { name: 'Plano de saúde', who: 'Gestão da carteira · equipe do plano', brand: ['Seu plano de saúde', 'Cuidado em Casa'], user: [USER_IC, D.user.name, D.user.role], href: '#/' },
+    medico: { name: 'Médico da família', who: 'Médico da família · rede do plano', brand: ['Médico da família', 'Rede do plano'], mark: ICON.medico, user: [USER_IC, 'Médico da família', 'Rede do plano'], href: '#/medico/maria-souza',
       nav: [['#/medico/maria-souza', 'Consulta de hoje · Maria', 'medico', '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>']] },
-    familia: { name: 'Família', who: 'Ana, filha da Maria · sem login', brand: ['Família Souza', 'Acompanhando a Maria'], user: ['AS', 'Ana Souza', 'Filha da Maria'], href: '#/familia/maria-souza',
+    familia: { name: 'Família', who: 'Ana, filha da Maria · sem login', brand: ['Família Souza', 'Acompanhando a Maria'], mark: '<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg>', user: ['AS', 'Ana Souza', 'Filha da Maria'], href: '#/familia/maria-souza',
       nav: [['#/familia/maria-souza', 'Como está a mãe', 'familia', '<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg>']] }
   };
   var curView = '';
@@ -50,13 +49,13 @@
     if (v === curView) return; curView = v;
     var V = VIEWS[v];
     var pm = document.querySelector('.plan-mark');
-    if (!pm.dataset.orig) pm.dataset.orig = pm.innerHTML;
-    pm.innerHTML = v === 'vela' ? '<svg viewBox="0 0 432.7 432.7" class="vs"><use href="#vela-s"/></svg>' : pm.dataset.orig;
+    pm.innerHTML = v === 'vela' ? '<svg viewBox="0 0 432.7 432.7" class="vs"><use href="#vela-s"/></svg>' : (V.mark || '');
+    pm.classList.toggle('empty', v === 'plano');
     if (v === 'vela') document.querySelector('.plan-name').innerHTML = '<svg class="vl" viewBox="0 0 1361.9 418.8" role="img" aria-label="Vela"><use href="#vela-logo"/></svg>';
     else document.querySelector('.plan-name').textContent = V.brand[0];
     document.querySelector('.plan-sub').textContent = V.brand[1];
     document.getElementById('view-name').textContent = V.name;
-    document.getElementById('user-ini').textContent = V.user[0];
+    document.getElementById('user-ini').innerHTML = V.user[0];
     document.getElementById('user-name').textContent = V.user[1];
     document.getElementById('user-role').textContent = V.user[2];
     document.getElementById('nav').innerHTML = V.nav ? V.nav.map(function (n) {
@@ -83,7 +82,7 @@
   /* modo noturno: fica salvo no navegador */
   function setThemeLabel() {
     var dark = document.documentElement.dataset.theme === 'dark';
-    document.getElementById('theme-lbl').textContent = dark ? 'Modo claro' : 'Modo noturno';
+    var lbl = document.getElementById('theme-lbl'); if (lbl) lbl.textContent = dark ? 'Modo claro' : 'Modo noturno';
     document.querySelectorAll('[data-theme-toggle]').forEach(function (b) { b.setAttribute('aria-label', dark ? 'Modo claro' : 'Modo noturno'); });
   }
   document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
