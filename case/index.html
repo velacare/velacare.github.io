@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vela · Compass case</title>
+<meta name="description" content="Vela, a company from 2035: the website, the live platform and the story of how it was built.">
+<link rel="icon" href="../assets/ds/logo/vela-simbolo-vigilia.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/ds/tokens.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font-optical-sizing:auto}
+  body{
+    min-height:100vh;display:flex;flex-direction:column;
+    background:var(--color-bg);color:var(--color-text);
+    font-family:var(--font-sans);font-size:var(--type-body);line-height:var(--lh-body);
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  /* atmosfera: brilho do crepúsculo atrás do vidro */
+  .glow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .glow i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+  .glow i:nth-child(1){width:560px;height:560px;background:var(--v-dusk-1);top:-180px;right:-120px;opacity:.32}
+  .glow i:nth-child(2){width:520px;height:520px;background:var(--v-dusk-2);bottom:-220px;left:-140px;opacity:.38}
+  .glow i:nth-child(3){width:380px;height:380px;background:var(--v-dusk-3);top:38%;left:42%;opacity:.35}
+
+  .wrap{position:relative;z-index:1;width:100%;max-width:var(--page-max);margin:0 auto;padding:0 var(--page-x)}
+
+  header{padding:var(--space-8) 0}
+  header .wrap{display:flex;align-items:center;justify-content:space-between}
+  .logo img{height:28px;display:block}
+  .meta{font-family:var(--font-mono);font-size:var(--type-label);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--color-muted)}
+
+  main{flex:1;display:flex;align-items:center}
+  .hero{padding:var(--space-4) 0 var(--space-12)}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:var(--type-label);
+    letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--color-brand-strong);margin-bottom:var(--space-5)}
+  .eyebrow b{width:7px;height:7px;border-radius:50%;background:var(--color-brand);box-shadow:0 0 0 0 rgba(142,56,137,.45);animation:pulse 2.4s var(--ease) infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(142,56,137,.45)}70%{box-shadow:0 0 0 10px rgba(142,56,137,0)}100%{box-shadow:0 0 0 0 rgba(142,56,137,0)}}
+  h1{font-size:var(--type-display);font-weight:var(--fw-medium);line-height:var(--lh-tight);letter-spacing:var(--ls-display);max-width:16ch}
+  h1 span{color:var(--type-emph-color)}
+  .lead{margin-top:var(--space-6);max-width:56ch;font-size:var(--type-lead);color:var(--color-text-2)}
+
+  .cards{margin-top:var(--space-10);display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5)}
+  .card{
+    position:relative;display:flex;flex-direction:column;min-height:270px;padding:var(--space-6);
+    border-radius:var(--radius-xl);text-decoration:none;color:inherit;overflow:hidden;isolation:isolate;
+    background:var(--glass-bg);border:var(--glass-border);box-shadow:var(--shadow-glass);
+    -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+    transition:transform var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease),background var(--dur-2) var(--ease);
+  }
+  .card::before{ /* vidro canelado */
+    content:"";position:absolute;inset:0;z-index:-1;background:var(--glass-ribs);opacity:.5;pointer-events:none}
+  .card::after{ /* brilho que segue o mouse */
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(207,123,200,.28),transparent 60%);
+    transition:opacity var(--dur-2) var(--ease)}
+  .card:hover{transform:translateY(-6px);background:var(--glass-bg-on);box-shadow:var(--shadow-glass-up)}
+  .card:hover::after{opacity:1}
+  .card:focus-visible{outline:none;box-shadow:var(--shadow-glass-up),var(--shadow-focus)}
+
+  .card .top{display:flex;align-items:center;justify-content:space-between}
+  .num{font-family:var(--font-mono);font-size:var(--fs-12);letter-spacing:var(--ls-label);color:var(--color-muted)}
+  .tag{font-family:var(--font-mono);font-size:var(--tag-fs);letter-spacing:.06em;text-transform:uppercase;
+    padding:3px 9px;border-radius:var(--radius-pill);background:var(--color-brand-soft);color:var(--color-brand-strong);border:var(--ai-border)}
+  .icon{margin-top:var(--space-8);width:44px;height:44px;border-radius:var(--radius-md);display:grid;place-items:center;
+    background:var(--color-surface);box-shadow:var(--shadow-1);color:var(--color-brand);
+    transition:background var(--dur-2) var(--ease),color var(--dur-2) var(--ease)}
+  .card:hover .icon{background:var(--color-brand);color:var(--color-on-brand)}
+  .icon svg{width:22px;height:22px}
+  .card h2{margin-top:var(--space-5);font-size:var(--type-h3);font-weight:var(--fw-medium);letter-spacing:var(--ls-h3);line-height:var(--lh-title)}
+  .card p{margin-top:var(--space-2);font-size:var(--type-small);color:var(--color-muted);max-width:32ch}
+  .go{margin-top:auto;padding-top:var(--space-6);display:flex;align-items:center;justify-content:space-between;
+    font-size:var(--type-small);font-weight:var(--fw-medium);color:var(--color-brand-strong)}
+  .go svg{width:18px;height:18px;transition:transform var(--dur-2) var(--ease)}
+  .card:hover .go svg{transform:translate(3px,-3px)}
+
+  .card.pending{cursor:default}
+  .card.pending .go{color:var(--color-muted)}
+  .card.pending:hover{transform:translateY(-3px)}
+  .card.pending:hover .icon{background:var(--color-surface);color:var(--color-brand)}
+
+  footer{position:relative;z-index:1;padding:var(--space-8) 0}
+  footer .wrap{display:flex;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap;
+    font-size:var(--fs-13);color:var(--color-muted);border-top:1px solid var(--color-line);padding-top:var(--space-6)}
+
+  @media (max-width:900px){
+    .cards{grid-template-columns:1fr}
+    .card{min-height:0}
+    .icon{margin-top:var(--space-6)}
+    header .meta{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Vela website"><img src="../assets/ds/logo/vela-logo-noite.svg" alt="Vela"></a>
+    <span class="meta">Compass case · Norte Ventures</span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <span class="eyebrow"><b></b>A company from 2035</span>
+    <h1>Meet Vela.<br><span>Choose where to start.</span></h1>
+    <p class="lead">Vela helps health plans notice when a high-risk older member is getting worse at home, and resolve it before it becomes a hospital admission.</p>
+
+    <div class="cards">
+      <a class="card" href="../">
+        <div class="top"><span class="num">01</span><span class="tag">Website</span></div>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div>
+        <h2>The company in 2035</h2>
+        <p>What Vela sells, how it works and how it gets paid.</p>
+        <div class="go">Open the website <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+      </a>
+
+      <a class="card" href="../platform/">
+        <div class="top"><span class="num">02</span><span class="tag">Platform</span></div>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg></div>
+        <h2>The product, live</h2>
+        <p>Click through the demo the health plan's care team uses every day.</p>
+        <div class="go">Open the platform <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+      </a>
+
+      <!-- Projeto: troque href="#" pelo link do artefato e tire a classe "pending" -->
+      <a class="card pending" href="#" aria-disabled="true">
+        <div class="top"><span class="num">03</span><span class="tag">The project</span></div>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h4"/></svg></div>
+        <h2>How it was built</h2>
+        <p>The problem, the research, the business model and how AI was used.</p>
+        <div class="go">Link coming soon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Fictional company created for the Norte Ventures Compass case.</span>
+    <span>Case by João Sobreira · December 2026</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.card').forEach(function(card){
+    card.addEventListener('pointermove',function(e){
+      var r=card.getBoundingClientRect();
+      card.style.setProperty('--mx',(e.clientX-r.left)+'px');
+      card.style.setProperty('--my',(e.clientY-r.top)+'px');
+    });
+    if(card.classList.contains('pending')){
+      card.addEventListener('click',function(e){e.preventDefault();});
+    }
+  });
+</script>
+</body>
+</html>
