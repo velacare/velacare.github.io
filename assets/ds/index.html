@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vela · Design System v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=Outfit:wght@500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--color-sunk);color:var(--color-text);font-family:var(--font-sans);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow:hidden;line-height:1.5}
+ul{list-style:none}
+
+/* ===================== o board ===================== */
+#vp{position:fixed;inset:0;overflow:hidden;cursor:grab;touch-action:none;
+  background-image:radial-gradient(rgba(40,22,34,.16) 1.2px,transparent 1.2px);background-size:24px 24px}
+#vp.arrastando{cursor:grabbing}
+#cv{position:absolute;left:0;top:0;transform-origin:0 0;padding:160px;
+  display:grid;grid-template-columns:repeat(3,2360px);gap:240px 200px;align-items:start}
+.col{display:grid;grid-template-columns:repeat(12,160px);gap:56px 40px;align-content:start}
+.secao{grid-column:1/-1;border-top:2px solid var(--color-text);padding-top:28px;display:grid;grid-template-columns:120px 1fr;gap:0 24px}
+.secao .num{font-family:var(--font-mono);font-size:15px;letter-spacing:.12em;color:var(--color-brand-strong);padding-top:14px}
+.secao h2{font-size:64px;font-weight:500;letter-spacing:-.045em;line-height:1;margin-bottom:12px}
+.secao h2 em{font-style:normal;color:var(--color-brand-strong)}
+.secao p{font-size:18px;color:var(--color-muted);max-width:80ch}
+.frame{position:relative;grid-column:span 4}
+.frame.m{grid-column:span 6}.frame.l{grid-column:span 8}.frame.xl{grid-column:span 12}
+.frame-t{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--color-muted);margin:0 0 10px 4px}
+.frame-t i{font-style:normal;font-family:var(--font-mono);font-size:11px;font-weight:400;letter-spacing:.1em;color:var(--color-faint)}
+.frame-b{background:var(--color-surface);border-radius:var(--radius-lg);box-shadow:0 1px 3px rgba(40,22,34,.06),0 10px 30px -12px rgba(40,22,34,.16);padding:32px;cursor:auto;min-height:120px}
+.frame.noite .frame-b{background:var(--color-night);color:var(--color-night-text);transition:background var(--dur-2)}
+.sticky{position:absolute;right:-26px;top:-22px;width:200px;padding:16px 14px 20px;font-size:13px;font-weight:500;line-height:1.45;color:#2b2128;
+  transform:rotate(2.5deg);box-shadow:0 6px 14px rgba(40,22,34,.18);z-index:2;transition:transform var(--dur-2) var(--ease)}
+.sticky:hover{transform:rotate(0) scale(1.04)}
+.sticky b{display:block;font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;opacity:.7}
+.st-am{background:#fff3b0}.st-vi{background:var(--v-plum-100)}.st-ar{background:#efe6da}
+.obs{margin-top:20px;font-size:13px;color:var(--color-muted);max-width:80ch}
+.obs code,.frame-b code{font-family:var(--font-mono);font-size:12px}
+
+/* barras de ferramenta */
+.tb{position:fixed;z-index:20;display:flex;align-items:center;gap:4px;background:var(--color-surface);border-radius:10px;box-shadow:0 2px 10px rgba(40,22,34,.14);padding:6px}
+.tb button{font:500 13px var(--font-sans);color:var(--color-text);background:none;border:0;border-radius:6px;padding:7px 10px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:7px}
+.tb button:hover{background:var(--color-sunk)}
+.tb button:focus-visible{outline:2px solid var(--color-brand);outline-offset:1px}
+#tb-top{top:12px;left:12px;padding:6px 8px 6px 12px;gap:10px}
+/* a logo: símbolo + nome (Outfit 500). Tamanho pela font-size; cor pela color. */
+.lgx{display:inline-flex;align-items:center;gap:.24em;font-family:var(--font-logo);font-weight:500;letter-spacing:-.035em;line-height:1}
+.lgx svg{width:.95em;height:.95em;flex:none}
+#tb-top .lg{font-size:19px;color:var(--color-night)}
+#tb-top span.s{font-size:12px;color:var(--color-muted)}
+#tb-top .sep{width:1px;height:22px;background:var(--color-line)}
+#tb-top button i{width:10px;height:10px;border-radius:50%}
+#tb-top button.on{background:var(--color-text);color:#fff}
+#tb-zoom{bottom:16px;right:16px}
+#pct{min-width:48px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
+#tb-quadros{top:12px;right:12px;flex-direction:column;align-items:stretch;max-height:calc(100% - 100px);overflow:auto;width:210px;padding:8px}
+#tb-quadros h3{font:500 10.5px/1.2 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--color-faint);margin:14px 8px 6px}
+#tb-quadros h3:first-child{margin-top:4px}
+#tb-quadros button{font-size:12.5px;padding:6px 10px}
+#tb-quadros button.on{background:var(--color-brand-soft);color:var(--color-brand-strong)}
+#tb-dica{bottom:16px;left:16px;font-size:12px;color:var(--color-muted);padding:8px 12px}
+@media (max-width:760px){#tb-quadros,#tb-top span.s,#tb-dica{display:none}}
+
+/* ===================== conteúdo ===================== */
+.label{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-muted)}
+.mono{font-family:var(--font-mono)}
+h3.t{font-size:28px;font-weight:500;letter-spacing:-.035em;line-height:1.1;margin-bottom:8px}
+h3.t em{font-style:normal;color:var(--color-brand-strong)}
+p.l{font-size:16px;color:var(--color-muted);max-width:62ch}
+
+/* capa */
+.capa{position:relative;overflow:hidden;margin:-32px;padding:48px;min-height:520px;border-radius:var(--radius-lg);display:flex;flex-direction:column;justify-content:space-between;background:var(--color-night);color:var(--color-night-text);transition:background var(--dur-2)}
+.capa-glow{position:absolute;inset:0;pointer-events:none}
+.capa-glow i{position:absolute;border-radius:50%;filter:blur(70px);transition:background var(--dur-3)}
+.capa-glow i:nth-child(1){width:55%;height:80%;right:-10%;top:-20%;background:var(--v-dusk-1);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+.capa-glow i:nth-child(2){width:40%;height:60%;right:18%;top:30%;background:var(--v-dusk-2);opacity:.35;animation:drift 22s ease-in-out infinite alternate-reverse}
+.capa-glow i:nth-child(3){width:35%;height:50%;right:-4%;bottom:-20%;background:var(--v-dusk-3);opacity:.45;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-10%,8%) scale(1.1)}}
+.capa>*{position:relative}
+/* quadro da logo */
+.logo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.lt{position:relative;border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;gap:28px;min-height:230px;padding:44px 20px 24px;border:1px solid var(--color-line);background:#fff}
+.lt>.label{position:absolute;top:14px;left:16px;font-size:10px;color:var(--color-muted)}
+.lt.big{grid-column:span 2;grid-row:span 2;background:var(--color-night);border-color:transparent;color:#f6ecf3}
+.lt.big>.label{color:var(--color-night-muted)}
+.lt.vig{background:var(--color-brand);border-color:transparent;color:#fff}.lt.vig>.label{color:var(--v-plum-100)}
+.lt.soft{background:var(--color-brand-soft);border-color:transparent;color:var(--color-night)}.lt.soft>.label{color:var(--color-brand-strong)}
+.lt.stack .lgx{flex-direction:column;gap:.18em}
+.lt .sizes{display:flex;align-items:flex-end;gap:26px;color:var(--color-night)}
+.lt .sizes div{display:flex;flex-direction:column;align-items:center;gap:8px;font:400 10.5px var(--font-mono);color:var(--color-muted)}
+.lt .sizes svg{color:var(--color-night)}
+.app{width:84px;height:84px;border-radius:20px;display:grid;place-items:center}
+.app svg{width:46px;height:46px}
+.pw{display:flex;flex-direction:column;align-items:center;gap:12px}
+.pw .pl{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:600;letter-spacing:-.03em}
+.pw .pl i{width:24px;height:24px;border-radius:7px;background:var(--color-plan)}
+.pw .by{display:flex;align-items:center;gap:8px;font:400 10px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--color-muted)}
+.logo-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 28px;margin-top:18px}
+.capa .lg{font-size:34px;color:#f6ecf3}
+.capa .k{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;color:var(--color-night-brand);margin-bottom:14px}
+.capa h1{font-size:64px;font-weight:500;letter-spacing:-.045em;line-height:1.02;max-width:16ch}
+.capa h1 em{font-style:normal;color:var(--color-night-brand)}
+.capa p{font-size:16px;color:var(--color-night-muted);max-width:58ch;margin-top:18px}
+
+/* ideia */
+.ideia{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.ideia div{padding:22px;border-radius:var(--radius-lg);background:var(--color-paper);border:1px solid var(--color-line);transition:transform var(--dur-3) var(--ease),box-shadow var(--dur-2),background var(--dur-2)}
+.ideia div:hover{transform:translateY(-4px);box-shadow:var(--shadow-2);background:var(--color-brand-soft)}
+.ideia b{display:block;font-size:26px;font-weight:500;letter-spacing:-.035em;margin:10px 0 6px}
+.ideia p{font-size:14px;color:var(--color-muted)}
+
+/* referências */
+.refs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ref{background:var(--color-paper);border:1px solid var(--color-line);border-radius:var(--radius-lg);padding:18px;transition:transform var(--dur-2) var(--ease),box-shadow var(--dur-2),background var(--dur-2)}
+.ref:hover{transform:translateY(-3px);box-shadow:var(--shadow-2);background:#fff}
+.ref .sw{display:flex;gap:4px;margin-bottom:14px}
+.ref .sw i{height:28px;flex:1;border-radius:var(--radius-xs);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.ref b{display:block;font-size:15px;font-weight:600}
+.ref span{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-faint);margin:2px 0 8px}
+.ref p{font-size:13px;color:var(--color-text-2);line-height:1.45}
+.lessons{display:grid;gap:16px}
+.lessons li{border-top:1px solid var(--color-line);padding-top:14px}
+.lessons li:first-child{border-top:0;padding-top:0}
+.lessons .label{display:block;font-size:10.5px;color:var(--color-brand-strong);margin-bottom:6px}
+.lessons b{display:block;font-size:18px;font-weight:500;letter-spacing:-.02em;line-height:1.25;margin-bottom:4px}
+.lessons p{font-size:13.5px;color:var(--color-muted)}
+
+/* mapa de matiz */
+.hue-track{position:relative;height:220px;margin:10px 0 12px}
+.hue-bar{height:14px;border-radius:99px;background:linear-gradient(90deg,oklch(.68 .16 0),oklch(.68 .16 45),oklch(.78 .16 90),oklch(.7 .16 135),oklch(.68 .12 180),oklch(.62 .14 225),oklch(.55 .18 270),oklch(.55 .18 315),oklch(.68 .16 360))}
+.hue-axis{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10px;color:var(--color-faint);margin-top:6px}
+.zone{position:absolute;top:0;bottom:0;border-radius:var(--radius-md);background:repeating-linear-gradient(135deg,rgba(18,17,16,.05) 0 6px,transparent 6px 12px);border:1px dashed rgba(18,17,16,.16)}
+.zone em{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-style:normal;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-faint);white-space:nowrap}
+.dot{position:absolute;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform var(--dur-1)}
+.dot:hover{transform:scale(1.5);z-index:3}
+.dot::after{content:attr(data-n);position:absolute;bottom:150%;left:50%;transform:translateX(-50%);white-space:nowrap;font:500 11px var(--font-sans);background:var(--color-text);color:#fff;padding:3px 7px;border-radius:5px;opacity:0;pointer-events:none;transition:opacity var(--dur-1)}
+.dot:hover::after{opacity:1}
+.dot.vela{width:22px;height:22px;margin-left:-11px;border:3px solid #fff;box-shadow:0 0 0 2px var(--color-brand),0 6px 14px -4px rgba(0,0,0,.4)}
+.dot.vela::after,.dot.old::after{opacity:1}
+.dot.vela::after{background:var(--color-brand)}
+.dot.old{width:18px;height:18px;margin-left:-9px;background:transparent!important;border:2px dashed var(--color-muted);box-shadow:none}
+.dot.old::after{background:var(--color-sunk);color:var(--color-muted)}
+.hue-legend{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--color-muted);margin-top:14px}
+.hue-legend b{font-weight:600;color:var(--color-text)}
+.cmp{display:grid;gap:10px}
+.cmp div{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center;padding:12px;border-radius:var(--radius-md);background:var(--color-paper);border:1px solid var(--color-line)}
+.cmp i{height:56px;border-radius:10px}
+.cmp b{display:block;font-size:15px;font-weight:600}
+.cmp span{font-size:13px;color:var(--color-muted)}
+.cmp .win{background:var(--color-brand-soft);border-color:var(--color-brand-tint)}
+
+/* a cor */
+.sig{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
+.sig-main{position:relative;min-height:340px;border-radius:var(--radius-xl);background:var(--color-brand);color:#fff;padding:30px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:background var(--dur-2)}
+.sig-main::before{content:"";position:absolute;inset:0;background:radial-gradient(460px circle at var(--px,80%) var(--py,20%),rgba(255,255,255,.2),transparent 60%);pointer-events:none}
+.sig-main .label{color:rgba(255,255,255,.75)}
+.sig-main h4{font-size:76px;font-weight:500;letter-spacing:-.05em;line-height:.95}
+.sig-main p{max-width:40ch;color:rgba(255,255,255,.85);font-size:14px;margin-top:12px}
+.sig-main .hex{font-family:var(--font-mono);font-size:13px;letter-spacing:.06em}
+.sig-side{display:grid;grid-template-rows:1fr 1fr;gap:12px}
+.sig-night{border-radius:var(--radius-xl);background:var(--color-night);color:var(--color-night-text);padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:background var(--dur-2)}
+.sig-night .label{color:var(--color-night-muted)}
+.sig-night b{font-size:24px;font-weight:500;letter-spacing:-.035em;line-height:1.15}
+.sig-night b em{font-style:normal;color:var(--color-night-brand)}
+.sig-soft{border-radius:var(--radius-xl);background:var(--color-brand-soft);border:1px solid var(--color-brand-tint);padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+.sig-soft .label{color:var(--color-brand-strong)}
+.sig-soft p{font-size:15px;color:var(--color-text-2)}
+.ramp{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}
+.ramp div{height:120px;border-radius:var(--radius-md);padding:8px;display:flex;flex-direction:column;justify-content:flex-end;font-family:var(--font-mono);font-size:10.5px;line-height:1.35;transition:transform var(--dur-2) var(--ease)}
+.ramp div:hover{transform:translateY(-8px)}
+.ramp div b{font-weight:500}
+.ramp .key{outline:2px solid var(--color-text);outline-offset:2px}
+.prop{display:flex;height:48px;border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-hair)}
+.prop div{display:flex;align-items:center;padding:0 12px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;transition:flex var(--dur-3) var(--ease)}
+.prop div:hover{flex-grow:3!important}
+.subt{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--color-muted);margin:28px 0 12px}
+.subt:first-child{margin-top:0}
+
+/* paleta de apoio */
+.pal{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px}
+.chips{display:grid;gap:4px}
+.chip{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;padding:6px;border-radius:var(--radius-md);transition:background var(--dur-1)}
+.chip:hover{background:var(--color-paper)}
+.chip i{height:40px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)}
+.chip b{font-size:13px;font-weight:600;display:block}
+.chip span{font-family:var(--font-mono);font-size:11px;color:var(--color-muted)}
+
+/* frentes */
+.fronts{display:flex;gap:12px;height:400px}
+.front{position:relative;flex:1 1 0;min-width:0;border-radius:var(--radius-xl);padding:24px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:flex-grow var(--dur-3) var(--ease),box-shadow var(--dur-2)}
+.front::before{content:"";position:absolute;inset:0;background:var(--glass-ribs);opacity:.6;pointer-events:none}
+.front>*{position:relative}
+.fronts:hover .front{flex-grow:.8}
+.fronts .front:hover{flex-grow:1.8;box-shadow:var(--shadow-3)}
+.f1{background:var(--front-1);color:var(--front-1-ink)}
+.f2{background:var(--front-2);color:var(--front-2-ink)}
+.f3{background:var(--front-3);color:var(--front-3-ink)}
+.f3::before{opacity:.08}
+.front .n{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;opacity:.65}
+.front h4{font-size:34px;font-weight:500;letter-spacing:-.04em;margin:6px 0}
+.front p{font-size:14px;opacity:.75;max-width:300px}
+.front ul{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur-3) var(--ease)}
+.front ul>div{overflow:hidden;min-height:0}
+.front li{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:8px 0;border-top:1px solid rgba(127,127,127,.25);opacity:0;transform:translateY(6px);transition:opacity var(--dur-2),transform var(--dur-2) var(--ease)}
+.front:hover ul{grid-template-rows:1fr}
+.front:hover li{opacity:.85;transform:none;transition-delay:.15s}
+
+/* tipografia */
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.voice{border-radius:var(--radius-lg);background:var(--color-paper);border:1px solid var(--color-line);padding:22px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between}
+.voice .big{font-size:84px;line-height:1;letter-spacing:-.05em;font-weight:500}
+.voice.two .big{font-size:40px;letter-spacing:-.045em;line-height:1.04}
+.voice.two .big span{color:var(--color-brand-strong)}
+.voice.mo .big{font-family:var(--font-mono);font-size:60px;letter-spacing:-.04em;font-weight:400}
+.voice b{display:block;font-weight:600;font-size:14px;margin-bottom:2px}
+.voice p{font-size:13px;color:var(--color-muted)}
+.srow{display:grid;grid-template-columns:130px 1fr 190px;gap:20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--color-line);transition:background var(--dur-1)}
+.srow:hover{background:var(--color-paper)}
+.srow .label{font-size:10.5px}
+.srow code{color:var(--color-faint);text-align:right}
+.srow .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .s span.b{color:var(--color-brand-strong)}
+
+/* base */
+.sp{display:flex;align-items:center;gap:12px;font-family:var(--font-mono);font-size:12px;color:var(--color-muted);padding:4px 0}
+.sp i{display:block;height:12px;background:var(--color-brand-deco);border-radius:2px;transition:background var(--dur-1)}
+.sp:hover i{background:var(--color-brand)}
+.sp code{width:74px}
+.radii{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.radii div{height:92px;background:var(--color-sunk);border:1px solid var(--color-line-strong);display:flex;align-items:flex-end;padding:8px 10px;font-family:var(--font-mono);font-size:11px;color:var(--color-muted);transition:background var(--dur-1)}
+.radii div:hover{background:var(--color-brand-soft)}
+.shadows{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--color-bg);margin:-8px;padding:16px;border-radius:var(--radius-md)}
+.shadows div{height:84px;border-radius:var(--radius-md);background:#fff;display:flex;align-items:flex-end;padding:8px 10px;font-family:var(--font-mono);font-size:11px;color:var(--color-muted);transition:transform var(--dur-2) var(--ease)}
+.shadows div:hover{transform:translateY(-3px)}
+.shadows .g{background:var(--glass-bg);border:var(--glass-border)}
+
+/* componentes */
+.stack{display:flex;flex-direction:column;gap:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;height:var(--btn-h);padding:0 var(--btn-px);border-radius:var(--btn-radius);border:0;font:500 14px var(--font-sans);cursor:pointer;text-decoration:none;white-space:nowrap;transition:background var(--dur-1),box-shadow var(--dur-1)}
+.btn .arr{font-size:13px;transition:transform var(--dur-1)}
+.btn:hover .arr{transform:translate(2px,-2px)}
+.btn:focus-visible{outline:0;box-shadow:var(--shadow-focus)}
+.btn-primary{background:var(--btn-primary-bg);color:var(--btn-primary-fg)}
+.btn-primary:hover{background:var(--btn-primary-bg-hover)}
+.btn-dark{background:var(--btn-dark-bg);color:#fff}
+.btn-dark:hover{background:#000}
+.btn-line{background:transparent;color:var(--color-text);box-shadow:var(--btn-line)}
+.btn-line:hover{box-shadow:var(--btn-line-hover)}
+.btn-ui{height:var(--btn-h-ui);padding:0 14px;font-size:13px}
+.btn-night{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px var(--color-night-line)}
+.btn-night:hover{box-shadow:inset 0 0 0 1px #fff}
+.btn-white{background:#fff;color:var(--color-night)}
+.btn-white:hover{background:var(--color-brand-soft)}
+.night-strip{background:var(--color-night);border-radius:var(--radius-md);padding:16px;display:flex;gap:10px;transition:background var(--dur-2)}
+.note{font-size:12.5px;color:var(--color-muted)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.c-flat{background:#fff;border:1px solid var(--color-line);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow-1);transition:transform var(--dur-2) var(--ease),box-shadow var(--dur-2),border-color var(--dur-2)}
+.c-flat:hover{transform:translateY(-3px);border-color:var(--color-line-strong);box-shadow:var(--shadow-2)}
+.c-flat .label,.c-glass .label{font-size:10px}
+.c-flat strong,.c-glass strong{display:block;font-size:36px;font-weight:500;letter-spacing:-.05em;line-height:1;margin:16px 0 4px;font-variant-numeric:tabular-nums;transition:color var(--dur-2)}
+.c-flat p,.c-glass p{font-size:12px;color:var(--color-muted)}
+.glass-tray{position:relative;isolation:isolate;padding:10px;border-radius:var(--radius-xl);background:var(--glass-tray);overflow:hidden;--mx:50%;--my:50%}
+.glass-tray .gl{position:absolute;inset:0;z-index:-1}
+.glass-tray .gl i{position:absolute;border-radius:50%;filter:blur(50px)}
+.glass-tray .gl i:nth-child(1){width:50%;height:120%;left:-10%;top:10%;background:var(--v-dusk-1);opacity:.35}
+.glass-tray .gl i:nth-child(2){width:50%;height:120%;right:-10%;top:-30%;background:var(--v-dusk-3);opacity:.6}
+.glass-tray .gl b{position:absolute;width:260px;height:260px;left:var(--mx);top:var(--my);transform:translate(-50%,-50%);border-radius:50%;background:#fff;filter:blur(50px);opacity:0;transition:opacity var(--dur-2)}
+.glass-tray:hover .gl b{opacity:.6}
+.c-glass{position:relative;border-radius:var(--radius-lg);padding:20px;background:var(--glass-bg);border:var(--glass-border);box-shadow:var(--shadow-glass);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);overflow:hidden}
+.c-glass::before{content:"";position:absolute;inset:0;background:var(--glass-ribs);pointer-events:none}
+.c-glass>*{position:relative}
+.c-glass:hover strong{color:var(--color-brand-strong)}
+.ai{background:var(--ai-bg);border:var(--ai-border);border-radius:var(--radius-md);padding:12px 14px;font-size:13px;color:var(--color-text-2);line-height:1.45}
+.ai .label{display:flex;align-items:center;gap:7px;font-size:9.5px;color:var(--ai-label);margin-bottom:4px}
+.ai .label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--color-brand);box-shadow:0 0 0 3px var(--color-brand-tint);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px transparent}}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:var(--tag-fs);font-weight:var(--tag-fw);padding:var(--tag-pad);border-radius:var(--tag-radius);white-space:nowrap}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.tag.low{background:var(--risk-low-bg);color:var(--risk-low-ink)}
+.tag.med{background:var(--risk-med-bg);color:var(--risk-med-ink)}
+.tag.high{background:var(--risk-high-bg);color:var(--risk-high-ink)}
+.tag.low::before{background:var(--risk-low)}.tag.med::before{background:var(--risk-med)}.tag.high::before{background:var(--risk-high)}
+.tag.brand{background:var(--color-brand-soft);color:var(--color-brand-strong)}
+/* risco na nossa paleta */
+.rk-vs{display:grid;gap:10px}
+.rk-line{display:grid;grid-template-columns:170px 260px 1fr;gap:20px;align-items:center;padding:14px 16px;border-radius:var(--radius-md);background:var(--color-paper);border:1px solid var(--color-line)}
+.rk-line.on{background:var(--color-bg);border-color:var(--color-line-strong)}
+.rk-line .label{font-size:10.5px;color:var(--color-muted)}
+.rk-line p{font-size:13px;color:var(--color-muted)}
+.rk-dots{display:flex;align-items:center;gap:8px}
+.rk-dots i{width:44px;height:44px;border-radius:50%}
+.rk-dots b{margin-left:10px;padding-left:18px;border-left:1px solid var(--color-line-strong);display:flex;align-items:center;gap:8px;font:500 10.5px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--color-muted)}
+.rk-dots b::before{content:"";width:44px;height:44px;border-radius:50%;background:var(--color-brand)}
+.rk-states{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rk-st{border-radius:var(--radius-lg);border:1px solid var(--color-line);overflow:hidden;background:#fff;transition:transform var(--dur-2) var(--ease),box-shadow var(--dur-2)}
+.rk-st:hover{transform:translateY(-3px);box-shadow:var(--shadow-2)}
+.rk-sw{padding:18px 18px 16px;color:#fff;min-height:132px;display:flex;flex-direction:column;justify-content:space-between}
+.rk-sw .label{font-size:10px;color:inherit;opacity:.9}
+.rk-scale span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.rk-sw h4{font-size:30px;font-weight:500;letter-spacing:-.04em;line-height:1}
+.rk-sw code{font-family:var(--font-mono);font-size:11px;opacity:.85}
+.rk-st.high .rk-sw{background:var(--risk-high)}.rk-st.med .rk-sw{background:var(--risk-med);color:var(--color-text)}.rk-st.low .rk-sw{background:var(--risk-low);color:var(--color-text)}
+.rk-tones{display:grid;grid-template-columns:repeat(4,1fr)}
+.rk-tones span{height:46px;display:flex;align-items:flex-end;padding:6px 8px;font:400 10px/1.2 var(--font-mono);letter-spacing:.04em}
+.rk-st p{padding:14px 18px 18px;font-size:13px;color:var(--color-text-2)}
+.rk-st p b{display:block;font-weight:600;color:var(--color-text);margin-bottom:2px}
+.rk-ramp{position:relative;padding:34px 0 30px}
+.rk-ramp .bar{height:12px;border-radius:99px;background:var(--risk-ramp)}
+.rk-ramp .cut{position:absolute;top:26px;bottom:22px;width:0;border-left:1px dashed var(--color-line-strong)}
+.rk-ramp .cut span{position:absolute;bottom:-20px;left:-14px;font:400 10.5px var(--font-mono);color:var(--color-faint)}
+.rk-ramp .pin{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;font:500 11px var(--font-mono);color:var(--color-text-2);white-space:nowrap}
+.rk-ramp .pin::after{content:"";width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--color-text);margin-top:2px}
+.rk-scale{position:relative;height:14px;font:400 10.5px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--color-muted)}
+.rk-row{display:grid;grid-template-columns:34px 1fr auto auto;gap:12px;align-items:center;padding:12px 14px;border-radius:var(--radius-md);border:1px solid var(--color-line);background:#fff}
+.rk-row .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600;color:#fff;background:#b5654a}
+.rk-row .nm{font-size:14px;font-weight:600}.rk-row .why{font-size:12px;color:var(--color-muted)}
+.rk-rules{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;margin-top:4px}
+.rk-rules li{font-size:13px;color:var(--color-text-2);padding-left:16px;position:relative}
+.rk-rules li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--color-brand)}
+.rk-rules b{color:var(--color-text);font-weight:600}
+.rk-body{transition:filter var(--dur-3)}
+.rk-body.cinza{filter:grayscale(1)}
+.tag.brand::before,.tag.data::before{display:none}
+.tag.data{font-family:var(--font-mono);font-weight:400;font-size:10.5px;letter-spacing:.06em;border-radius:var(--radius-xs);background:var(--color-sunk);color:var(--color-text-2)}
+.sema{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.lights{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:99px;background:var(--color-night);transition:background var(--dur-2)}
+.lights i{width:36px;height:36px;border-radius:50%;background:#3a2a36;transition:background var(--dur-2),box-shadow var(--dur-2)}
+.lights[data-s="high"] i:nth-child(1){background:var(--risk-high-night);box-shadow:0 0 18px 2px color-mix(in oklab,var(--risk-high-night) 70%,transparent)}
+.lights[data-s="med"] i:nth-child(2){background:var(--risk-med-night);box-shadow:0 0 18px 2px color-mix(in oklab,var(--risk-med-night) 60%,transparent)}
+.lights[data-s="low"] i:nth-child(3){background:var(--risk-low-night);box-shadow:0 0 18px 2px color-mix(in oklab,var(--risk-low-night) 60%,transparent)}
+.risk-num{font-size:68px;font-weight:500;letter-spacing:-.055em;line-height:1;font-variant-numeric:tabular-nums;transition:color var(--dur-2)}
+.risk-bar{height:8px;border-radius:99px;background:var(--color-sunk);overflow:hidden;margin-top:12px}
+.risk-bar i{display:block;height:100%;border-radius:99px;transition:width var(--dur-3) var(--ease),background var(--dur-2)}
+.case-steps{display:flex;gap:6px;margin-top:18px}
+.case-steps button{flex:1;border:0;background:var(--color-sunk);border-radius:var(--radius-sm);padding:9px 10px;text-align:left;cursor:pointer;font:500 12.5px var(--font-sans);color:var(--color-text-2);transition:background var(--dur-1)}
+.case-steps button small{display:block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-faint)}
+.case-steps button.on{background:var(--color-text);color:#fff}
+.case-steps button.on small{color:var(--color-night-muted)}
+.screen{border-radius:var(--radius-lg);background:#fff;box-shadow:var(--shadow-3),0 0 0 1px rgba(18,17,16,.06);overflow:hidden;font-size:13.5px;line-height:1.4}
+.scr-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--color-line)}
+.plan{display:flex;align-items:center;gap:8px;font-weight:600}
+.plan b{width:22px;height:22px;border-radius:6px;background:var(--color-plan)}
+.plan small{font-weight:400;color:var(--color-faint);font-size:11.5px}
+.powered{display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-faint)}
+.powered i{width:7px;height:7px;border-radius:50%;background:var(--color-brand)}
+.scr-in{display:grid;grid-template-columns:190px 1fr}
+.scr-side{background:var(--color-sunk);border-right:1px solid var(--color-line);padding:14px 10px;display:flex;flex-direction:column;gap:2px}
+.scr-side span{font-size:13px;padding:8px 10px;border-radius:8px;color:var(--color-text-2)}
+.scr-side span.on{background:#fff;box-shadow:var(--shadow-1);font-weight:600;color:var(--color-text)}
+.scr-body{padding:18px 20px 10px}
+.scr-h{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.scr-h h5{font-size:30px;font-weight:500;letter-spacing:-.045em;line-height:1}
+.scr-h h5 span{color:var(--color-brand-strong)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.kpis div{border:1px solid var(--color-line);border-radius:var(--radius-md);padding:12px 14px}
+.kpis b{display:block;font-size:26px;font-weight:500;letter-spacing:-.05em;margin-top:6px;font-variant-numeric:tabular-nums}
+.prow{display:grid;grid-template-columns:34px 1fr auto auto;gap:12px;align-items:center;padding:10px 8px;margin:0 -8px;border-radius:var(--radius-md);border-top:1px solid var(--color-line);transition:background var(--dur-1)}
+.prow:hover{background:var(--color-paper)}
+.prow .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600;color:#fff}
+.prow .nm{font-weight:600}
+.prow .why{font-size:12px;color:var(--color-muted)}
+.prow .go{font-size:11px;font-weight:600;color:#fff;background:var(--color-text);border-radius:6px;padding:5px 9px;opacity:0;transition:opacity var(--dur-1)}
+.prow:hover .go{opacity:1}
+
+/* noite e aplicar */
+.nt h3.t{color:var(--color-night-text)}.nt h3.t em{color:var(--color-night-brand)}
+.nt p.l{color:var(--color-night-muted)}
+.nt .label{color:var(--color-night-muted)}
+.nt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0}
+.nt-grid div{height:86px;border-radius:var(--radius-md);padding:8px 10px;display:flex;flex-direction:column;justify-content:flex-end;font-family:var(--font-mono);font-size:10.5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+pre{font-family:var(--font-mono);font-size:12.5px;line-height:1.7;background:var(--color-night-2);color:var(--color-night-text);border-radius:var(--radius-lg);padding:20px;overflow:auto;transition:background var(--dur-2)}
+pre .c{color:var(--color-night-muted)}pre .k{color:var(--color-night-brand)}
+ol.passos{list-style:none;counter-reset:s;display:grid;gap:12px;margin-top:20px}
+ol.passos li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:14px;color:var(--color-text-2)}
+ol.passos li::before{content:counter(s,decimal-leading-zero);font-family:var(--font-mono);font-size:11px;color:var(--color-brand-strong);padding-top:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <mask id="vela-m" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48"><path fill="#fff" d="M24 2C33 12 41 22 41 31C41 40 33 46 24 46C15 46 7 40 7 31C7 22 15 12 24 2Z"/><path fill="none" stroke="#000" stroke-width="3.4" d="M24 -2C36 14 12 28 24 50"/></mask>
+  <symbol id="vela-s" viewBox="0 0 48 48"><path mask="url(#vela-m)" fill="currentColor" d="M24 2C33 12 41 22 41 31C41 40 33 46 24 46C15 46 7 40 7 31C7 22 15 12 24 2Z"/></symbol>
+</defs></svg>
+
+<div id="vp" aria-label="Board do design system da Vela: arraste para mover, use a roda do mouse ou os botões para aproximar">
+<div id="cv">
+
+<!-- ============ 01 MARCA ============ -->
+<div class="col"><div class="secao" id="sec-marca" data-nome="01 · Marca e discovery"><span class="num">01</span><div><h2>Marca e <em>discovery</em></h2><p>De onde vem o nome, o que olhamos e o que decidimos levar. 22 referências lidas direto do código e o mapa de cor de 29 marcas.</p></div></div>
+
+<section class="frame m" id="capa" data-nome="Capa"><header class="frame-t">Capa <i>v1 · 06/12/2026</i></header><div class="frame-b">
+  <div class="capa">
+    <div class="capa-glow" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="lg lgx"><svg aria-hidden="true"><use href="#vela-s"/></svg>vela</div>
+    <div><p class="k">DESIGN SYSTEM · VERSÃO 1 · SITE E PLATAFORMA</p><h1>A cor de quem fica acordado <em>por você.</em></h1>
+    <p>Uma cor própria, a Vigília. Duas fontes. Um arquivo de tokens para o site de vendas e para a plataforma do plano de saúde. Tudo em volta calmo para a cor aparecer.</p></div>
+  </div>
+</div><div class="sticky st-am"><b>Status · 06/12</b>Vigília aprovada pelo João. Site e plataforma ainda não usam os tokens.</div></section>
+
+<section class="frame m" id="ideia" data-nome="A ideia por trás do nome"><header class="frame-t">A ideia por trás do nome</header><div class="frame-b">
+  <h3 class="t">Vela vem de velar.<br><em>Vigiar à noite quem a gente ama.</em></h3>
+  <p class="l">A marca nasce dessa imagem: alguém acordado, uma luz pequena acesa, a família dormindo tranquila. É o que a IA faz com o idoso em casa.</p>
+  <div class="ideia">
+    <div><span class="label">Verbo</span><b>velar</b><p>Vigiar à noite. A IA escuta todo dia e percebe a piora dias antes.</p></div>
+    <div><span class="label">Objeto</span><b>a vela</b><p>Uma luz pequena no escuro. Presente, sem chamar atenção. Nunca alarme.</p></div>
+    <div><span class="label">Céu</span><b>a constelação</b><p>Vela só se vê do hemisfério sul. Uma empresa da América Latina para 2035.</p></div>
+  </div>
+</div></section>
+
+<section class="frame l" id="refs" data-nome="Referências do discovery"><header class="frame-t">Referências do discovery <i>lidas no Chrome, direto do CSS</i></header><div class="frame-b">
+  <div class="refs">
+    <div class="ref"><div class="sw"><i style="background:#8d0de3"></i><i style="background:#1e002f"></i><i style="background:#f3efe6"></i></div><b>Nubank</b><span>NuSans Display 600 · −1.4px</span><p>O "preto" deles é roxo (#1E002F). A cor é dona até do escuro.</p></div>
+    <div class="ref"><div class="sw"><i style="background:#f47d31"></i><i style="background:#0061ef"></i><i style="background:#f9f4f2"></i></div><b>Headspace</b><span>Apercu custom 700</span><p>Laranja no logo e na ilustração; o botão é azul. Marca não precisa ser a cor da interface.</p></div>
+    <div class="ref"><div class="sw"><i style="background:#4f50ff"></i><i style="background:#1f0d05"></i><i style="background:#f7f5eb"></i></div><b>Oscar</b><span>Display 400 · 120px</span><p>Plano de saúde com creme, tinta marrom e um azul elétrico só no botão.</p></div>
+    <div class="ref"><div class="sw"><i style="background:#ff4f40"></i><i style="background:#091723"></i><i style="background:#f2f8f3"></i></div><b>Monzo</b><span>Monzo Sans Display 800</span><p>Coral em bloco grande; marinho no lugar do preto; menta como fundo.</p></div>
+    <div class="ref"><div class="sw"><i style="background:#5266eb"></i><i style="background:#171721"></i><i style="background:#ededf3"></i></div><b>Mercury</b><span>Arcadia 480 · peso variável</span><p>Vidro fosco no botão e peso entre regular e médio. Calma vira confiança.</p></div>
+    <div class="ref"><div class="sw"><i style="background:#5e6ad2"></i><i style="background:#08090a"></i><i style="background:#8a8f98"></i></div><b>Linear</b><span>Inter Variable 510 · −1.4px</span><p>Quase monocromático. Título em 2 tons e cor só onde há ação.</p></div>
+    <div class="ref"><div class="sw"><i style="background:#fff04b"></i><i style="background:#333333"></i><i style="background:#fdfaee"></i></div><b>Zocdoc</b><span>Sharp Sans 400</span><p>Amarelo como fundo de seção inteira. É isso que faz a cor ser lembrada.</p></div>
+    <div class="ref"><div class="sw"><i style="background:#5c59f3"></i><i style="background:#282830"></i><i style="background:#fff3e5"></i></div><b>Alan</b><span>Alan Sans 500</span><p>Seguro saúde simpático sem perder a seriedade. Índigo e neutros quentes.</p></div>
+  </div>
+  <p class="obs">Também lidos: Abridge, KHAL, Sierra, Harvey, Asteras, Alchemy, Zivo, Kanastra (sites) e os sistemas publicados Vercel Geist, Stripe, Material 3, IBM Carbon, Apple HIG e GOV.UK.</p>
+</div></section>
+
+<section class="frame" id="licoes" data-nome="O que levamos"><header class="frame-t">O que levamos</header><div class="frame-b">
+  <ul class="lessons">
+    <li><span class="label">Nubank · Monzo</span><b>A cor dona tinge até o escuro.</b><p>Nossa noite é Vigília 950, não preto.</p></li>
+    <li><span class="label">Headspace · Apple HIG</span><b>Marca não é estado.</b><p>Vigília nunca diz risco. O semáforo nunca diz Vela.</p></li>
+    <li><span class="label">Zocdoc</span><b>Cor em bloco, não só em botão.</b><p>Uma área grande de Vigília por página.</p></li>
+    <li><span class="label">Linear · Geist</span><b>Interface quase sem cor.</b><p>Na plataforma, a cor aparece onde a IA fala.</p></li>
+    <li><span class="label">Linear · Abridge · KHAL</span><b>Título em dois tons.</b><p>Uma fonte só. O destaque é a cor da 2ª frase.</p></li>
+    <li><span class="label">Carbon · Geist</span><b>Escala curta, base 4.</b><p>11 tamanhos de texto; hoje são mais de 40.</p></li>
+  </ul>
+</div></section>
+
+<section class="frame xl" id="logo" data-nome="Logo"><header class="frame-t">Logo <i>símbolo + nome · a chama em duas metades</i></header><div class="frame-b">
+  <h3 class="t">Uma chama em duas metades.<br><em>Quem cuida e quem é cuidado.</em></h3>
+  <p class="l">A linha em S que divide a chama é o pulso que a Vela acompanha. O símbolo fica à esquerda do nome, com a altura do nome e a um quarto dessa altura de distância.</p>
+  <div class="logo-grid" style="margin-top:24px">
+    <div class="lt big"><span class="label">Horizontal · principal · na noite</span><span class="lgx" style="font-size:120px"><svg aria-hidden="true"><use href="#vela-s"/></svg>vela</span></div>
+    <div class="lt vig"><span class="label">Na Vigília · branco</span><span class="lgx" style="font-size:52px"><svg aria-hidden="true"><use href="#vela-s"/></svg>vela</span></div>
+    <div class="lt"><span class="label">No claro · noite</span><span class="lgx" style="font-size:52px;color:var(--color-night)"><svg aria-hidden="true"><use href="#vela-s"/></svg>vela</span></div>
+    <div class="lt soft stack"><span class="label">Empilhada</span><span class="lgx" style="font-size:48px"><svg aria-hidden="true"><use href="#vela-s"/></svg>vela</span></div>
+    <div class="lt"><span class="label">Só o símbolo · tamanhos</span><div class="sizes"><div><svg style="width:72px;height:72px" aria-hidden="true"><use href="#vela-s"/></svg>72</div><div><svg style="width:40px;height:40px" aria-hidden="true"><use href="#vela-s"/></svg>40</div><div><svg style="width:24px;height:24px" aria-hidden="true"><use href="#vela-s"/></svg>24</div><div><svg style="width:16px;height:16px" aria-hidden="true"><use href="#vela-s"/></svg>16 · mín.</div></div></div>
+    <div class="lt" style="grid-column:span 2"><span class="label">Ícone de app</span><div class="app" style="background:var(--color-brand);color:#fff"><svg style="width:46px;height:46px" aria-hidden="true"><use href="#vela-s"/></svg></div><div class="app" style="background:var(--color-night);color:#f6ecf3"><svg style="width:46px;height:46px" aria-hidden="true"><use href="#vela-s"/></svg></div><div class="app" style="background:var(--color-brand-soft);color:var(--color-brand)"><svg style="width:46px;height:46px" aria-hidden="true"><use href="#vela-s"/></svg></div></div>
+    <div class="lt" style="grid-column:span 2"><span class="label">White label · com o plano</span><div class="pw"><div class="pl"><i></i>Avena Saúde</div><div class="by">powered by <span class="lgx" style="font-size:17px;color:var(--color-night);letter-spacing:-.03em;text-transform:none"><svg aria-hidden="true"><use href="#vela-s"/></svg>vela</span></div></div></div>
+  </div>
+  <ul class="rk-rules logo-rules">
+    <li><b>Respiro:</b> metade da altura do símbolo em volta.</li>
+    <li><b>Mínimo:</b> símbolo com 16 px; logo inteira com 72 px de largura.</li>
+    <li><b>Nome:</b> sempre "vela" em caixa baixa, Outfit 500, −3,5%.</li>
+    <li><b>Cores:</b> só noite, claro, Vigília e branco.</li>
+    <li><b>Nunca</b> nas cores de risco, com o laranja antigo, com sombra ou degradê.</li>
+    <li><b>Arquivos:</b> <code>assets/ds/logo/vela-simbolo-*.svg</code>.</li>
+  </ul>
+</div><div class="sticky st-vi"><b>06/12 · Claude Design</b>Os 3 conceitos e as variações estão no canvas "Vela · Logo". Escolhida: a chama em duas metades.</div></section>
+
+<!-- ============ 02 COR ============ -->
+</div><div class="col"><div class="secao" id="sec-cor" data-nome="02 · Cor"><span class="num">02</span><div><h2>A nossa cor: <em>Vigília</em></h2><p>Ameixa profunda, como o céu logo depois do pôr do sol, quando a vigília começa. Livre na saúde brasileira e longe do semáforo.</p></div></div>
+
+<section class="frame l" id="mapa" data-nome="Onde está a nossa cor"><header class="frame-t">Onde está a nossa cor <i>matiz OKLCH · passe o mouse nos pontos</i></header><div class="frame-b">
+  <h3 class="t">O laranja já tem dono.<br><em>A ameixa, não.</em></h3>
+  <div class="hue-track" id="track"></div>
+  <div class="hue-bar"></div>
+  <div class="hue-axis"><span>0°</span><span>60°</span><span>120°</span><span>180°</span><span>240°</span><span>300°</span><span>360°</span></div>
+  <div class="hue-legend"><span><b>Linha de baixo</b> · saúde no Brasil</span><span><b>Meio</b> · marcas brasileiras com cor própria</span><span><b>Cima</b> · healthtech global</span><span><b>Listrado</b> · zona do semáforo</span></div>
+</div><div class="sticky st-vi"><b>Achado</b>O laranja de hoje (#E8713A) cai entre SulAmérica, Dasa, Sami, Itaú e Abridge, colado no "alerta".</div></section>
+
+<section class="frame" id="candidatas" data-nome="Três candidatas"><header class="frame-t">Três candidatas</header><div class="frame-b">
+  <div class="cmp">
+    <div class="win"><i style="background:#8e3889"></i><div><b>Vigília · ameixa ✓</b><span>Ninguém usa em saúde no Brasil. 53° longe do vermelho, ~20° longe de Nubank e Alice. Branco por cima: 6,8.</span></div></div>
+    <div><i style="background:#066c7e"></i><div><b>Petróleo</b><span>Livre, mas encosta no verde do semáforo e na cor do plano Avena.</span></div></div>
+    <div><i style="background:#e8713a"></i><div><b>Chama · laranja de hoje</b><span>Mercado lotado, colado no alerta. Branco por cima: 2,8, abaixo do mínimo de leitura.</span></div></div>
+  </div>
+  <p class="obs">Compare as três ao vivo no botão de cor da barra de cima.</p>
+</div></section>
+
+<section class="frame m" id="vigilia" data-nome="Vigília"><header class="frame-t">Vigília <i>assinatura, noite e fala da IA</i></header><div class="frame-b">
+  <div class="sig">
+    <div class="sig-main" id="sig"><span class="label" id="sig-lab">Vigília 600 · assinatura</span><div><h4 id="sig-name">Vigília</h4><p>Botão principal, um bloco grande por página, o ponto do logo e tudo o que a IA diz.</p></div><span class="hex" id="sig-hex">#8E3889 · oklch(.49 .155 330)</span></div>
+    <div class="sig-side">
+      <div class="sig-night"><span class="label">Noite · 950</span><b>O nosso preto <em>é ameixa.</em><br>CTA, rodapé, painel de caso.</b></div>
+      <div class="sig-soft"><span class="label">100 · a IA fala aqui</span><p>Fundo do resumo da IA e do "Vela sugere". Quem vê esse tom sabe que é a Vela falando.</p></div>
+    </div>
+  </div>
+</div><div class="sticky st-am"><b>Regra</b>Vigília nunca é estado de risco. Rubi, damasco e eucalipto (o semáforo) nunca são marca.</div></section>
+
+<section class="frame m" id="escala" data-nome="Escala e proporção"><header class="frame-t">Escala e proporção <i>contraste sobre o creme #F8F7F4</i></header><div class="frame-b">
+  <h4 class="subt">Escala de 11 tons · matiz fixa 330°</h4>
+  <div class="ramp" id="ramp"></div>
+  <p class="obs">Texto pequeno só do 600 para cima (AA ≥ 4,5). Do 400 para baixo: só decoração e fundo.</p>
+  <h4 class="subt">Proporção numa tela</h4>
+  <div class="prop">
+    <div style="flex:62;background:var(--color-bg);color:var(--color-muted)">Areia 62%</div>
+    <div style="flex:22;background:#fff;color:var(--color-muted)">Branco 22%</div>
+    <div style="flex:8;background:var(--color-text);color:#fff">Tinta 8%</div>
+    <div style="flex:6;background:var(--color-brand);color:#fff">Vigília 6%</div>
+    <div style="flex:2;background:var(--risk-high);color:#fff">Risco 2%</div>
+  </div>
+</div></section>
+
+<section class="frame m" id="apoio" data-nome="Paleta de apoio"><header class="frame-t">Paleta de apoio</header><div class="frame-b">
+  <div class="pal">
+    <div><h4 class="subt">Areia e tinta</h4><div class="chips">
+      <div class="chip"><i style="background:#f8f7f4"></i><div><b>Fundo</b><span>--color-bg · #F8F7F4</span></div></div>
+      <div class="chip"><i style="background:#fff"></i><div><b>Superfície</b><span>--color-surface · #FFF</span></div></div>
+      <div class="chip"><i style="background:#f3eee7"></i><div><b>Afundado</b><span>--color-sunk · #F3EEE7</span></div></div>
+      <div class="chip"><i style="background:#e4ded5"></i><div><b>Linha</b><span>--color-line · #E4DED5</span></div></div>
+      <div class="chip"><i style="background:#6c675f"></i><div><b>Apagado · 5,2</b><span>--color-muted · #6C675F</span></div></div>
+      <div class="chip"><i style="background:#121110"></i><div><b>Tinta · 17,6</b><span>--color-text · #121110</span></div></div>
+    </div></div>
+    <div><h4 class="subt">Semáforo da Vela</h4><div class="chips">
+      <div class="chip"><i style="background:var(--risk-high)"></i><div><b>Rubi · alto</b><span>#AE3A4E · --risk-high</span></div></div>
+      <div class="chip"><i style="background:var(--risk-med)"></i><div><b>Damasco · médio</b><span>#DB9062 · --risk-med</span></div></div>
+      <div class="chip"><i style="background:var(--risk-low)"></i><div><b>Eucalipto · baixo</b><span>#599386 · --risk-low</span></div></div>
+    </div><p class="obs">Detalhe no quadro "Risco na nossa paleta".</p></div>
+    <div><h4 class="subt">Crepúsculo</h4><div class="chips">
+      <div class="chip"><i style="background:var(--v-dusk-1)"></i><div><b>Ameixa</b><span>--v-dusk-1</span></div></div>
+      <div class="chip"><i style="background:var(--v-dusk-2)"></i><div><b>Rosa</b><span>--v-dusk-2</span></div></div>
+      <div class="chip"><i style="background:var(--v-dusk-3)"></i><div><b>Damasco</b><span>--v-dusk-3</span></div></div>
+    </div><p class="obs">Só brilho desfocado atrás do vidro. Nunca texto, nunca botão.</p></div>
+  </div>
+</div></section>
+
+<section class="frame m" id="frentes" data-nome="As 3 frentes"><header class="frame-t">As 3 frentes <i>passe o mouse</i></header><div class="frame-b">
+  <div class="fronts">
+    <div class="front f1"><span class="n">01 · Dados</span><div><h4>Perceber</h4><p>Ligação e WhatsApp com IA, família, relógio e celular, conta de luz.</p><ul><div><li>Vela Voz</li><li>Canal da Família</li><li>Sinais da Casa</li></div></ul></div></div>
+    <div class="front f2"><span class="n">02 · Inteligência</span><div><h4>Decidir</h4><p>Ontologia, o normal de cada um, risco em 30 dias com semáforo.</p><ul><div><li>Ontologia Vela</li><li>O Normal de Cada Um</li><li>Risco em 30 Dias</li></div></ul></div></div>
+    <div class="front f3"><span class="n">03 · Orquestração</span><div><h4>Agir</h4><p>A IA resolve, orquestra a rede do plano e chama o SAMU se for grave.</p><ul><div><li>Vela Resolve</li><li>Vela Orquestra</li><li>Pós-alta 30</li></div></ul></div></div>
+  </div>
+</div><div class="sticky st-ar"><b>Decisão</b>Nada de 3 cores novas. As frentes são a própria Vigília, do claro (ouvir) ao escuro (agir).</div></section>
+
+<section class="frame m" id="risco" data-nome="Risco na nossa paleta"><header class="frame-t">Risco na nossa paleta <i>o semáforo da Vela · risco de internação em 30 dias</i></header><div class="frame-b rk-body" id="rk">
+  <h4 class="subt">De onde vem: o crepúsculo da marca</h4>
+  <div class="rk-vs">
+    <div class="rk-line"><span class="label">Semáforo genérico</span><div class="rk-dots"><i style="background:#e5484d"></i><i style="background:#d99400"></i><i style="background:#16a34a"></i><b>Vigília</b></div><p>Cor padrão de app: saturada e fria. Briga com a Vigília e parece outro produto.</p></div>
+    <div class="rk-line"><span class="label">Crepúsculo da Vela</span><div class="rk-dots"><i style="background:var(--v-dusk-1)"></i><i style="background:var(--v-dusk-2)"></i><i style="background:var(--v-dusk-3)"></i><b>Vigília</b></div><p>A atmosfera da marca: ameixa, rosa e damasco. O semáforo sai daqui.</p></div>
+    <div class="rk-line on"><span class="label">Semáforo da Vela</span><div class="rk-dots"><i style="background:var(--risk-high)"></i><i style="background:var(--risk-med)"></i><i style="background:var(--risk-low)"></i><b>Vigília</b></div><p><b>Rubi</b> é o rosa escurecido, <b>damasco</b> é o damasco queimado e <b>eucalipto</b> é o contraponto frio, de pouca cor. Continua lendo como vermelho, amarelo e verde.</p></div>
+  </div>
+
+  <h4 class="subt">Os três estados · 4 tons cada</h4>
+  <div class="rk-states">
+    <div class="rk-st high"><div class="rk-sw"><span class="label">Alto · 40% ou mais</span><h4>Rubi</h4><code>#AE3A4E · oklch(.52 .15 14)</code></div>
+      <div class="rk-tones"><span style="background:var(--risk-high);color:#fff">sinal</span><span style="background:var(--risk-high-bg);color:var(--risk-high-ink)">fundo</span><span style="background:var(--risk-high-ink);color:#fff">texto</span><span style="background:var(--color-night);color:var(--risk-high-night)">noite</span></div>
+      <p><b>A Vela age hoje.</b>Liga para o idoso, avisa a família e abre o caso para a enfermeira.</p></div>
+    <div class="rk-st med"><div class="rk-sw"><span class="label">Médio · 20 a 39%</span><h4>Damasco</h4><code>#DB9062 · oklch(.72 .11 52)</code></div>
+      <div class="rk-tones"><span style="background:var(--risk-med);color:var(--color-text)">sinal</span><span style="background:var(--risk-med-bg);color:var(--risk-med-ink)">fundo</span><span style="background:var(--risk-med-ink);color:#fff">texto</span><span style="background:var(--color-night);color:var(--risk-med-night)">noite</span></div>
+      <p><b>A Vela fica de olho.</b>Liga mais vezes e acompanha remédio e sono até voltar ao normal dele.</p></div>
+    <div class="rk-st low"><div class="rk-sw"><span class="label">Baixo · abaixo de 20%</span><h4>Eucalipto</h4><code>#599386 · oklch(.62 .065 178)</code></div>
+      <div class="rk-tones"><span style="background:var(--risk-low);color:var(--color-text)">sinal</span><span style="background:var(--risk-low-bg);color:var(--risk-low-ink)">fundo</span><span style="background:var(--risk-low-ink);color:#fff">texto</span><span style="background:var(--color-night);color:var(--risk-low-night)">noite</span></div>
+      <p><b>O normal dele.</b>Rotina de sempre: a ligação diária e os sinais da casa.</p></div>
+  </div>
+
+  <h4 class="subt">Régua contínua · a semana da Maria</h4>
+  <div class="rk-ramp">
+    <div class="bar"></div>
+    <div class="cut" style="left:20%"><span>20%</span></div><div class="cut" style="left:40%"><span>40%</span></div>
+    <div class="pin" style="left:18%">Dom 18%</div><div class="pin" style="left:24%">Sex 24%</div><div class="pin" style="left:72%">Seg 72%</div>
+  </div>
+  <div class="rk-scale"><span style="left:10%">Eucalipto · baixo</span><span style="left:30%">Damasco · médio</span><span style="left:70%">Rubi · alto</span></div>
+
+  <h4 class="subt">Na tela · risco é o estado do idoso; Vigília é o que a Vela fez</h4>
+  <div class="rk-row"><span class="av">MS</span><div><div class="nm">Maria Souza, 79</div><div class="why">Tosse nova na ligação · comeu pouco</div></div><span class="tag high">Alto · 72%</span><span class="tag brand">Vela ligou · 07:05</span></div>
+
+  <h4 class="subt">Regras</h4>
+  <ul class="rk-rules">
+    <li><b>Continua vermelho, amarelo e verde.</b> Médico, enfermeira e família leem sem legenda. O tom é que vem da marca.</li>
+    <li><b>Sempre palavra e número.</b> "Alto · 72%", nunca só o ponto colorido.</li>
+    <li><b>Separa até sem cor.</b> Cada estado tem uma luminosidade (.52, .72, .62): em cinza ou para daltônico, os três continuam diferentes.</li>
+    <li><b>Vigília nunca é risco.</b> Etiqueta de risco mostra o idoso; pílula Vigília mostra a Vela agindo.</li>
+    <li><b>Fundo para etiqueta, sinal para ponto e barra.</b> Texto pequeno sempre no tom "texto" (AA ≥ 6,4).</li>
+    <li><b>Na noite, use o tom "noite".</b> É o mesmo estado, mais claro, para brilhar sobre a Vigília 950.</li>
+  </ul>
+  <div class="row" style="margin-top:22px"><button class="btn btn-line btn-ui" id="rk-cinza">Ver em cinza</button><span class="note">Teste de daltonismo: tira toda a cor do quadro.</span></div>
+</div><div class="sticky st-vi"><b>06/12 · João</b>Risco sem cor genérica de app: o semáforo puxado para a nossa paleta.</div></section>
+
+<!-- ============ 03 TIPOGRAFIA ============ -->
+</div><div class="col"><div class="secao" id="sec-tipo" data-nome="03 · Tipografia"><span class="num">03</span><div><h2>Duas fontes. <em>Um destaque.</em></h2><p>Inter para tudo o que se lê, JetBrains Mono para o que a máquina registra. O destaque de um título é a segunda frase em Vigília: mesma fonte, mesmo peso, sem itálico.</p></div></div>
+
+<section class="frame m" id="fontes" data-nome="Fontes"><header class="frame-t">Fontes <i>Google Fonts, grátis</i></header><div class="frame-b">
+  <div class="voices">
+    <div class="voice"><span class="label">Inter · 400/500/600</span><div class="big">Aa</div><div><b>Títulos, texto, interface</b><p>Títulos em 500, nunca 700. Eixo óptico: fica mais fechada sozinha nos títulos grandes.</p></div></div>
+    <div class="voice two"><span class="label">Destaque · dois tons</span><div class="big">Ela escuta.<br><span>Você dorme.</span></div><div><b>A 2ª frase em Vigília</b><p>O destaque é a cor, não um estilo novo.</p></div></div>
+    <div class="voice mo"><span class="label">JetBrains Mono</span><div class="big">07:05</div><div><b>Rótulos, horas, dados</b><p>Caixa-alta com +14% nos rótulos. Números tabulares.</p></div></div>
+  </div>
+</div><div class="sticky st-vi"><b>06/12 · João</b>Sem serifa itálica. Saiu a Instrument Serif; o destaque virou cor.</div></section>
+
+<section class="frame m" id="escala-tipo" data-nome="Escala de texto"><header class="frame-t">Escala de texto <i>11 · 12 · 13 · 14 · 16 · 18 · 22 · 28 · 36 · 48 · 64</i></header><div class="frame-b">
+  <h4 class="subt">Site · expressivo</h4>
+  <div class="srow"><span class="label">Display · h1</span><span class="s" style="font-size:60px;font-weight:500;letter-spacing:-.045em;line-height:1">A Vela <span class="b">escuta.</span></span><code>42–68 · 500 · −4,5%</code></div>
+  <div class="srow"><span class="label">h2</span><span class="s" style="font-size:44px;font-weight:500;letter-spacing:-.04em;line-height:1.05">Menos internação.</span><code>34–52 · 500 · −4%</code></div>
+  <div class="srow"><span class="label">h3</span><span class="s" style="font-size:22px;font-weight:500;letter-spacing:-.03em">Escuta o que ninguém ouve.</span><code>22 · 500 · −3%</code></div>
+  <div class="srow"><span class="label">Lead · corpo</span><span class="s" style="font-size:16px">Percebe a piora dias antes e resolve com a sua rede.</span><code>18 · 16 · 400</code></div>
+  <div class="srow"><span class="label">Rótulo</span><span class="s label" style="font-size:11.5px">Cuidado em casa · para planos de saúde</span><code>mono 11,5 · +14%</code></div>
+  <h4 class="subt">Plataforma · produtivo</h4>
+  <div class="srow"><span class="label">Tela · KPI</span><span class="s" style="font-size:36px;font-weight:500;letter-spacing:-.045em">Bom dia, <span class="b">Helena.</span></span><code>36 · 500 · −4,5%</code></div>
+  <div class="srow"><span class="label">Caixa</span><span class="s" style="font-size:18px;font-weight:500;letter-spacing:-.035em">Quem precisa de você hoje</span><code>18 · 500 · −3,5%</code></div>
+  <div class="srow"><span class="label">Interface</span><span class="s" style="font-size:14px">Maria Souza, 79 · tosse nova, comeu pouco</span><code>14 · 400 · 1,45</code></div>
+  <div class="srow"><span class="label">Apoio · rótulo</span><span class="s" style="font-size:12px;color:var(--color-muted)">Atualizado há 4 min · <span class="label" style="font-size:10.5px">Risco em 30 dias</span></span><code>12 / mono 10,5</code></div>
+</div></section>
+
+<!-- ============ 04 BASE ============ -->
+</div><div class="col"><div class="secao" id="sec-base" data-nome="04 · Espaço, raio e sombra"><span class="num">04</span><div><h2>Base 4. <em>Sombra longa e fraca.</em></h2><p>A hierarquia vem da superfície (areia, branco, vidro), não da sombra. O relevo vem do vidro canelado.</p></div></div>
+
+<section class="frame" id="espaco" data-nome="Espaço"><header class="frame-t">Espaço <i>base 4</i></header><div class="frame-b">
+  <div class="sp"><code>space-1</code><i style="width:4px"></i>4</div><div class="sp"><code>space-2</code><i style="width:8px"></i>8</div><div class="sp"><code>space-3</code><i style="width:12px"></i>12</div><div class="sp"><code>space-4</code><i style="width:16px"></i>16</div><div class="sp"><code>space-5</code><i style="width:20px"></i>20</div><div class="sp"><code>space-6</code><i style="width:24px"></i>24</div><div class="sp"><code>space-8</code><i style="width:32px"></i>32</div><div class="sp"><code>space-12</code><i style="width:48px"></i>48</div><div class="sp"><code>space-16</code><i style="width:64px"></i>64</div><div class="sp"><code>space-24</code><i style="width:96px"></i>96</div><div class="sp"><code>space-30</code><i style="width:120px"></i>120 · seção</div>
+</div></section>
+
+<section class="frame" id="raio" data-nome="Raio"><header class="frame-t">Raio</header><div class="frame-b">
+  <div class="radii"><div style="border-radius:4px">4 · etiqueta</div><div style="border-radius:6px">6 · botão</div><div style="border-radius:10px">10 · interno</div><div style="border-radius:14px">14 · card</div><div style="border-radius:20px">20 · vidro</div><div style="border-radius:46px">pílula · risco</div></div>
+</div></section>
+
+<section class="frame" id="sombra" data-nome="Sombra"><header class="frame-t">Sombra</header><div class="frame-b">
+  <div class="shadows"><div style="box-shadow:var(--shadow-hair)">hair · borda</div><div style="box-shadow:var(--shadow-1)">1 · card</div><div style="box-shadow:var(--shadow-2)">2 · hover</div><div style="box-shadow:var(--shadow-3)">3 · tela</div><div class="g" style="box-shadow:var(--shadow-glass);grid-column:1/-1">vidro · relevo interno e queda longa</div></div>
+</div></section>
+
+<!-- ============ 05 COMPONENTES ============ -->
+</div><div class="col"><div class="secao" id="sec-comp" data-nome="05 · Componentes"><span class="num">05</span><div><h2>Componentes. <em>Algo acontece no hover.</em></h2><p>Botões, cards, etiquetas de risco, semáforo e tela de produto. Valem para o site e para a plataforma.</p></div></div>
+
+<section class="frame" id="botoes" data-nome="Botões"><header class="frame-t">Botões</header><div class="frame-b"><div class="stack">
+  <div class="row"><a class="btn btn-primary" href="#">Agendar um piloto <span class="arr">↗</span></a><a class="btn btn-line" href="#">Como cobramos</a></div>
+  <div class="row"><a class="btn btn-dark" href="#">Ver a plataforma <span class="arr">↗</span></a></div>
+  <div class="row"><a class="btn btn-primary btn-ui" href="#">Aprovar plano</a><a class="btn btn-line btn-ui" href="#">Ver ficha</a><span class="note">36px na plataforma</span></div>
+  <div class="night-strip"><a class="btn btn-white" href="#">Agendar um piloto <span class="arr">↗</span></a><a class="btn btn-night" href="#">Falar com a gente</a></div>
+  <p class="note">Um cheio e no máximo um contornado por bloco. Seta ↗ só quando leva a outro lugar.</p>
+</div></div></section>
+
+<section class="frame" id="cards" data-nome="Cards e bloco da IA"><header class="frame-t">Cards e bloco da IA</header><div class="frame-b"><div class="stack">
+  <div class="cards">
+    <div class="c-flat"><span class="label">Internações · 90 dias</span><strong>−12%</strong><p>contra o grupo de comparação</p></div>
+    <div class="glass-tray" id="tray"><div class="gl"><i></i><i></i><b></b></div><div class="c-glass"><span class="label">Vidro · site</span><strong>3,0%</strong><p>taxa de internação</p></div></div>
+  </div>
+  <div class="ai"><span class="label">Vela · resumo da IA</span>Maria comeu pouco ontem e apareceu uma tosse nova na ligação. Sugiro telemedicina hoje e exame em casa.</div>
+  <p class="note">Card plano: branco e linha, sobe no hover. Vidro: brilho que segue o mouse. IA: sempre em Vigília 100.</p>
+</div></div></section>
+
+<section class="frame" id="etiquetas" data-nome="Etiquetas"><header class="frame-t">Etiquetas</header><div class="frame-b"><div class="stack">
+  <div class="row"><span class="tag high">Alto · 72%</span><span class="tag med">Médio · 31%</span><span class="tag low">Baixo · 18%</span></div>
+  <div class="row"><span class="tag brand">Vela sugere</span><span class="tag brand">Pós-alta 30</span></div>
+  <div class="row"><span class="tag data">WhatsApp · 07:05</span><span class="tag data">Ligação IA</span><span class="tag data">Conta de luz</span></div>
+  <p class="note">Risco: pílula com ponto, palavra e número. Marca: pílula Vigília, sem ponto. Dado: mono, raio 4.</p>
+</div></div></section>
+
+<section class="frame" id="semaforo" data-nome="Semáforo"><header class="frame-t">Semáforo <i>o caso da Maria · clique nos dias</i></header><div class="frame-b">
+  <div class="sema">
+    <div class="lights" id="lights" data-s="low"><i></i><i></i><i></i></div>
+    <div><div class="risk-num" id="rnum">18%</div><div class="label" id="rlab" style="margin-top:6px">Risco em 30 dias · baixo</div><div class="risk-bar"><i id="rbar"></i></div></div>
+  </div>
+  <div class="case-steps" id="steps">
+    <button class="on" data-v="18" data-s="low"><small>Domingo</small>O normal dela</button>
+    <button data-v="72" data-s="high"><small>Segunda</small>Tosse nova</button>
+    <button data-v="24" data-s="med"><small>Sexta</small>Resolvido</button>
+  </div>
+</div></section>
+
+<section class="frame l" id="tela" data-nome="Tela de produto"><header class="frame-t">Tela de produto <i>white label · passe o mouse nas linhas</i></header><div class="frame-b">
+  <div class="screen">
+    <div class="scr-top"><div class="plan"><b></b>Avena Saúde <small>Cuidado em Casa</small></div><div class="powered"><i></i>powered by Vela</div></div>
+    <div class="scr-in">
+      <div class="scr-side"><span class="on">Hoje</span><span>Pacientes</span><span>Resultados</span><span>Especialista</span></div>
+      <div class="scr-body">
+        <div class="scr-h"><h5>Bom dia, <span>Helena.</span></h5><span class="label" style="font-size:10px">Atualizado há 4 min</span></div>
+        <div class="kpis"><div><span class="label" style="font-size:10px">Em acompanhamento</span><b>1.248</b></div><div><span class="label" style="font-size:10px">Pioraram hoje</span><b>3</b></div><div><span class="label" style="font-size:10px">Resolvidos em casa · 30d</span><b>41</b></div></div>
+        <div class="ai" style="margin-bottom:12px"><span class="label">Vela · hoje</span>3 idosos pioraram desde ontem. A Maria é a prioridade: o risco foi de 18% para 72%.</div>
+        <div class="prow"><span class="av" style="background:#b5654a">MS</span><div><div class="nm">Maria Souza, 79</div><div class="why">Tosse nova na ligação · comeu pouco</div></div><span class="tag high">Alto · 72%</span><span class="go">Abrir caso ↗</span></div>
+        <div class="prow"><span class="av" style="background:#5a6f8f">JA</span><div><div class="nm">José Almeida, 83</div><div class="why">Pressão subiu 3 dias seguidos</div></div><span class="tag med">Médio · 33%</span><span class="go">Abrir caso ↗</span></div>
+        <div class="prow"><span class="av" style="background:#4f7d6a">LP</span><div><div class="nm">Lourdes Pereira, 76</div><div class="why">Pós-alta, dia 12 de 30 · estável</div></div><span class="tag low">Baixo · 16%</span><span class="go">Abrir caso ↗</span></div>
+      </div>
+    </div>
+  </div>
+</div><div class="sticky st-am"><b>White label</b>A cor do plano (petróleo) só no logo dele. Vigília marca onde a Vela fala. Semáforo só no risco.</div></section>
+
+<!-- ============ 06 NOITE E APLICAÇÃO ============ -->
+</div><div class="col"><div class="secao" id="sec-noite" data-nome="06 · Noite e aplicação"><span class="num">06</span><div><h2>Noite e <em>como aplicar</em></h2><p>As seções escuras do site e os painéis de caso usam a noite ameixa. Um arquivo de tokens serve aos dois produtos.</p></div></div>
+
+<section class="frame m noite nt" id="noite" data-nome="Noite"><header class="frame-t">Noite <i>CTA, rodapé, painel de caso</i></header><div class="frame-b">
+  <span class="label">Vigília 950 · fundo escuro</span>
+  <h3 class="t" style="margin-top:14px">Terça, 07:05.<br><em>A Vela percebeu antes.</em></h3>
+  <p class="l">O escuro da Vela não é preto: é a ameixa quase apagada. Texto em #F1E9EE, apoio em #A3929F (6,4) e destaque em Vigília 300.</p>
+  <div class="nt-grid">
+    <div style="background:var(--v-plum-950);color:#f1e9ee">950 · fundo</div>
+    <div style="background:var(--v-night-900);color:#f1e9ee">900 · superfície</div>
+    <div style="background:var(--v-night-800);color:#f1e9ee">800 · linha</div>
+    <div style="background:var(--v-plum-300);color:#250324">300 · destaque</div>
+  </div>
+  <div class="row"><a class="btn btn-white" href="#">Agendar um piloto <span class="arr">↗</span></a><a class="btn btn-night" href="#">Ver a plataforma</a></div>
+</div></section>
+
+<section class="frame m" id="aplicar" data-nome="Como aplicar"><header class="frame-t">Como aplicar <i>assets/ds/tokens.css</i></header><div class="frame-b">
+<pre><span class="c">&lt;!-- 1. antes do css de cada produto --&gt;</span>
+&lt;link rel="stylesheet" href="<span class="k">/assets/ds/tokens.css</span>"&gt;
+<span class="c">/* 2. apagar o :root de site.css e app.css */</span>
+<span class="c">/* 3. usar o papel, não o valor */</span>
+.btn-primary { background:<span class="k">var(--color-brand)</span> }
+.tag.high    { color:<span class="k">var(--risk-high-ink)</span> }
+h2 em        { font-style:normal; color:<span class="k">var(--type-emph-color)</span> }</pre>
+  <ol class="passos">
+    <li><span>Carregar <code>tokens.css</code> antes de <code>site.css</code> e de <code>app.css</code>. A camada de compatibilidade mantém os nomes antigos (<code>--accent</code>, <code>--dark</code>, <code>--high</code>…).</span></li>
+    <li><span>Trocar o laranja fixo (<code>#e8713a</code>, <code>rgba(232,113,58,…)</code>, <code>#f1b98f</code>, <code>#fff7f1</code>) por <code>--color-brand*</code> e <code>--v-dusk-*</code>.</span></li>
+    <li><span>Trocar as cores soltas (<code>#6b4bb8</code>, <code>#4b4fa6</code>, <code>#b9a8ff</code>) por Vigília.</span></li>
+    <li><span>Todo risco sai do vermelho, amarelo e verde fixos (<code>#e5484d</code>, <code>#d99400</code>, <code>#16a34a</code>, <code>#ff7a7d</code>, <code>#62d78f</code>…) e passa a usar <code>--risk-*</code>, <code>-bg</code>, <code>-ink</code>, <code>-night</code> e <code>--risk-ramp</code>.</span></li>
+    <li><span>Tirar a Instrument Serif: <code>em</code> dos títulos sem itálico e na cor <code>--type-emph-color</code>.</span></li>
+  </ol>
+</div><div class="sticky st-vi"><b>Próximo passo</b>Cor aprovada. As sessões do site e da plataforma aplicam os tokens, começando pelo semáforo.</div></section>
+</div>
+
+</div>
+</div>
+
+<div class="tb" id="tb-top">
+  <span class="lg lgx"><svg aria-hidden="true"><use href="#vela-s"/></svg>vela</span><span class="s">Design System v1 · 06/12/2026</span>
+  <span class="sep"></span>
+  <button class="on" data-b=""><i style="background:#8e3889"></i>Vigília</button>
+  <button data-b="petroleo"><i style="background:#066c7e"></i>Petróleo</button>
+  <button data-b="chama"><i style="background:#e8713a"></i>Chama</button>
+</div>
+<div class="tb" id="tb-quadros" aria-label="Quadros"></div>
+<div class="tb" id="tb-dica">Arraste para mover · roda do mouse para aproximar</div>
+<div class="tb" id="tb-zoom"><button id="z-menos" aria-label="Afastar">−</button><span id="pct">100%</span><button id="z-mais" aria-label="Aproximar">+</button><button id="z-tudo">Ver tudo</button></div>
+
+<script>
+// ---------- board: mover, aproximar, enquadrar ----------
+(() => {
+  const vp = document.getElementById('vp'), cv = document.getElementById('cv'), pct = document.getElementById('pct');
+  let x = 0, y = 0, z = 1;
+  vp.addEventListener('scroll', () => { vp.scrollTop = 0; vp.scrollLeft = 0; }); // o navegador rola até a âncora do #; o board não rola
+  const aplicar = () => { vp.scrollTop = 0; vp.scrollLeft = 0; cv.style.transform = `translate(${x}px,${y}px) scale(${z})`; pct.textContent = Math.round(z*100) + '%';
+    let g = 24*z; while (g < 14) g *= 2; vp.style.backgroundSize = `${g}px ${g}px`; vp.style.backgroundPosition = `${x}px ${y}px`; };
+  const zoomEm = (nz, cx, cy) => { nz = Math.min(2.5, Math.max(0.08, nz)); x = cx - (cx - x) * nz / z; y = cy - (cy - y) * nz / z; z = nz; aplicar(); };
+  const lista = document.getElementById('tb-quadros');
+  const enquadrar = (el, folga = 60) => {
+    const lado = lista.offsetWidth ? lista.offsetWidth + 24 : 0; // a lista é fixed: offsetParent é sempre null
+    const W = vp.clientWidth - lado, H = vp.clientHeight - 60;
+    let r = { x: 0, y: 0, w: cv.offsetWidth, h: cv.offsetHeight };
+    if (el) { const a = el.getBoundingClientRect(), c = cv.getBoundingClientRect(); r = { x: (a.left - c.left) / z, y: (a.top - c.top) / z, w: a.width / z, h: a.height / z }; }
+    z = Math.min(1.6, (W - folga*2) / r.w, (H - folga*2) / r.h); x = (W - r.w*z)/2 - r.x*z; y = 60 + (H - r.h*z)/2 - r.y*z; aplicar();
+    lista.querySelectorAll('button').forEach(b => b.classList.toggle('on', !!el && b.dataset.id === el.id)); };
+  vp.addEventListener('wheel', e => { e.preventDefault();
+    if (e.ctrlKey || e.metaKey || (Math.abs(e.deltaY) > 40 && !e.shiftKey && e.deltaMode !== 0) || (!e.deltaX && Math.abs(e.deltaY) >= 50)) zoomEm(z * Math.exp(-e.deltaY * 0.0022), e.clientX, e.clientY);
+    else { x -= e.deltaX; y -= e.deltaY; aplicar(); } }, { passive: false });
+  const ptrs = new Map(); let ultimo = null, dist0 = 0, z0 = 1;
+  vp.addEventListener('pointerdown', e => {
+    if (e.target.closest('.frame-b a, .frame-b button')) return;
+    vp.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, e); ultimo = e; vp.classList.add('arrastando');
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; dist0 = Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY); z0 = z; } });
+  vp.addEventListener('pointermove', e => { if (!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId, e);
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY);
+      zoomEm(z0 * d / dist0, (a.clientX+b.clientX)/2, (a.clientY+b.clientY)/2); return; }
+    x += e.clientX - ultimo.clientX; y += e.clientY - ultimo.clientY; ultimo = e; aplicar(); });
+  const solta = e => { ptrs.delete(e.pointerId); if (!ptrs.size) vp.classList.remove('arrastando'); ultimo = [...ptrs.values()][0] || null; };
+  vp.addEventListener('pointerup', solta); vp.addEventListener('pointercancel', solta);
+  const centro = () => [vp.clientWidth/2, vp.clientHeight/2];
+  document.getElementById('z-mais').onclick = () => zoomEm(z*1.25, ...centro());
+  document.getElementById('z-menos').onclick = () => zoomEm(z/1.25, ...centro());
+  document.getElementById('z-tudo').onclick = () => { enquadrar(null); try { history.replaceState(null, '', location.pathname); } catch (_) {} };
+  document.querySelectorAll('.frame, .secao').forEach(f => {
+    if (f.classList.contains('secao')) { const t = document.createElement('h3'); t.textContent = f.dataset.nome; lista.appendChild(t); return; }
+    const b = document.createElement('button'); b.textContent = f.dataset.nome; b.dataset.id = f.id;
+    b.onclick = () => { enquadrar(f); try { history.replaceState(null, '', '#' + f.id); } catch (_) {} }; lista.appendChild(b); });
+  document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+  const inicio = () => { const alvo = location.hash && document.getElementById(location.hash.slice(1)); enquadrar(alvo || null, 40); };
+  addEventListener('resize', inicio); addEventListener('hashchange', inicio);
+  inicio(); requestAnimationFrame(inicio); addEventListener('load', inicio);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(inicio));
+})();
+
+// ---------- mapa de matiz (OKLCH h; cores lidas de site ou manual em 06/12/2026) ----------
+const B=[["Unimed","#00995D","br",157],["Bradesco Saúde","#CC092F","br",22],["SulAmérica","#F05223","br",36],["Amil","#151389","br",270],["Hapvida","#0435AC","br",263],["Prevent Senior","#003057","br",249],["Alice","#BE0380","br",349],["Sami","#FF5751","br",26],["Dasa","#FF4F33","br",32],["Fleury","#ED0F69","br",7],["Rede D'Or","#003DA5","br",261],["Sírio-Libanês","#0047BA","br",261],["Docway","#6AD420","br",136],["Vittude","#FF7708","br",49],["Memed","#4B3CC7","br",280],["Nubank","#820AD1","own",304],["Vivo","#660099","own",308],["Itaú","#EC7000","own",50],["Mercado Livre","#FFE600","own",101],["iFood","#EA1D2C","own",26],["PicPay","#21C25E","own",150],["Magalu","#0086FF","own",255],["Abridge","#FF5832","gl",34],["Headspace","#F47D31","gl",49],["Oscar","#4F50FF","gl",274],["Alan","#5C59F3","gl",277],["Calm","#555BE4","gl",275],["One Medical","#068466","gl",169],["Function","#B05A36","gl",42]];
+const track=document.getElementById('track'),rowY={br:160,own:104,gl:48},used={};
+[[23,"vermelho · alto"],[76,"amarelo · médio"],[149,"verde · baixo"]].forEach(([h,n])=>{const z=document.createElement('div');z.className='zone';z.style.left=((h-18)/360*100)+'%';z.style.width=(36/360*100)+'%';z.innerHTML='<em>'+n+'</em>';track.appendChild(z)});
+B.forEach(([n,hex,g,h])=>{const k=g+Math.round(h/7);used[k]=(used[k]||0)+1;const d=document.createElement('span');d.className='dot';d.dataset.n=n+' · '+hex;d.style.left=(h/360*100)+'%';d.style.top=(rowY[g]-(used[k]-1)*18)+'px';d.style.background=hex;track.appendChild(d)});
+const old=document.createElement('span');old.className='dot old';old.dataset.n='Vela hoje · laranja';old.style.left=(44/360*100)+'%';old.style.top='6px';track.appendChild(old);
+const vela=document.createElement('span');vela.className='dot vela';vela.dataset.n='Vela · Vigília';vela.style.left=(330/360*100)+'%';vela.style.top='6px';vela.style.background='var(--color-brand)';track.appendChild(vela);
+
+// ---------- escala e troca de cor ----------
+const R={'':[['50','#fef3fd','1.0'],['100','#fce6f9','1.1'],['200','#f6cdf1','1.3'],['300','#eaaae3','1.7'],['400','#cf7bc8','2.7'],['500','#ab53a5','4.3'],['600','#8e3889','6.4'],['700','#72246e','8.9'],['800','#551552','12.1'],['900','#3a0a38','15.3'],['950','#250324','17.6']],
+petroleo:[['50','#f0f9fb','1.0'],['100','#e1f1f6','1.1'],['200','#c3e3eb','1.3'],['300','#98cdda','1.6'],['400','#61abbd','2.4'],['500','#318799','3.9'],['600','#066c7e','5.7'],['700','#005462','8.0'],['800','#003d48','11.1'],['900','#002830','14.6'],['950','#01171d','17.2']],
+chama:[['50','#fef4f0','1.0'],['100','#fee9e0','1.1'],['200','#fed1be','1.3'],['300','#ffab88','1.7'],['400','#e8713a','2.8'],['500','#c6510d','4.3'],['600','#9f3d02','6.2'],['700','#7d2e01','8.7'],['800','#5c2000','11.8'],['900','#3f1300','15.0'],['950','#270900','17.4']]};
+const NAME={'':['Vigília','#8E3889 · oklch(.49 .155 330)','600'],petroleo:['Petróleo','#066C7E · oklch(.49 .085 215)','600'],chama:['Chama','#E8713A · a cor de hoje','400']};
+function ramp(b){const el=document.getElementById('ramp');el.innerHTML='';R[b].forEach(([k,h,c])=>{const d=document.createElement('div');d.style.background=h;d.style.color=+k>=500?'#fff':'#121110';if(k===NAME[b][2])d.className='key';d.innerHTML='<b>'+k+'</b>'+h.toUpperCase()+'<br>'+c;el.appendChild(d)});
+  document.getElementById('sig-hex').textContent=NAME[b][1];document.getElementById('sig-name').textContent=NAME[b][0];document.getElementById('sig-lab').textContent=NAME[b][0]+' '+NAME[b][2]+' · assinatura'}
+ramp('');
+document.querySelectorAll('#tb-top button').forEach(bt=>bt.onclick=()=>{document.querySelectorAll('#tb-top button').forEach(x=>x.classList.toggle('on',x===bt));const b=bt.dataset.b;if(b)document.documentElement.dataset.brand=b;else delete document.documentElement.dataset.brand;ramp(b)});
+
+// ---------- brilho que segue o mouse (corrige o zoom do board) ----------
+const segue=(id,px,py)=>document.getElementById(id).addEventListener('pointermove',e=>{const el=e.currentTarget,r=el.getBoundingClientRect(),k=el.offsetWidth/r.width;el.style.setProperty(px,(e.clientX-r.left)*k+'px');el.style.setProperty(py,(e.clientY-r.top)*k+'px')});
+segue('sig','--px','--py');segue('tray','--mx','--my');
+
+// ---------- semáforo ----------
+const lab={low:'baixo',med:'médio',high:'alto'},col={low:'var(--risk-low)',med:'var(--risk-med)',high:'var(--risk-high)'},ink={low:'var(--risk-low-ink)',med:'var(--risk-med-ink)',high:'var(--risk-high-ink)'};
+function setRisk(v,s){document.getElementById('lights').dataset.s=s;const n=document.getElementById('rnum');n.textContent=v+'%';n.style.color=ink[s];document.getElementById('rlab').textContent='Risco em 30 dias · '+lab[s];const b=document.getElementById('rbar');b.style.width=v+'%';b.style.background=col[s]}
+setRisk(18,'low');
+document.getElementById('rk-cinza').onclick=e=>{const on=document.getElementById('rk').classList.toggle('cinza');e.currentTarget.textContent=on?'Voltar a cor':'Ver em cinza'};
+document.querySelectorAll('#steps button').forEach(bt=>{const go=()=>{document.querySelectorAll('#steps button').forEach(x=>x.classList.toggle('on',x===bt));setRisk(+bt.dataset.v,bt.dataset.s)};bt.onclick=go;bt.onmouseenter=go});
+</script>
+</body>
+</html>

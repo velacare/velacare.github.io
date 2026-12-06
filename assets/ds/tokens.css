@@ -1,0 +1,235 @@
+/* ==========================================================================
+   Vela Design System · tokens v1 · 06/12/2026
+   Um arquivo para o site e para a plataforma. Três camadas:
+     1. primitivos  (--v-*)      valores crus; ninguém usa direto na tela
+     2. semânticos  (--color-*, --type-*, --space-*, ...)  o papel de cada valor
+     3. componentes (--btn-*, --card-*, --glass-*, --tag-*)
+     4. compat      nomes que site.css e app.css já usam (troca sem quebrar)
+   Regra de ouro: Vigília é a Vela. Semáforo é risco. Um nunca faz o papel do outro.
+   ========================================================================== */
+
+/* Fontes: só duas. Inter com eixo óptico (vira "Display" sozinha nos tamanhos grandes)
+   e JetBrains Mono em rótulos e dados. Sem serifa e sem itálico: o destaque de um título
+   é a segunda frase em Vigília (var(--type-emph-color)).
+   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"> */
+
+:root{
+  /* ---------------------------------------------------------------- 1. PRIMITIVOS */
+
+  /* Vigília: a cor da Vela. Ameixa profunda, OKLCH h=330.
+     Livre na saúde brasileira; 20° longe do violeta Nubank/Vivo (h≈305) e do magenta Alice (h≈349);
+     53° longe do vermelho do semáforo. Números = contraste sobre o creme #f8f7f4. */
+  --v-plum-50:#fef3fd;   /* 1.0 */
+  --v-plum-100:#fce6f9;  /* 1.1 */
+  --v-plum-200:#f6cdf1;  /* 1.3 */
+  --v-plum-300:#eaaae3;  /* 1.7 */
+  --v-plum-400:#cf7bc8;  /* 2.7  só decoração */
+  --v-plum-500:#ab53a5;  /* 4.3  texto grande */
+  --v-plum-600:#8e3889;  /* 6.4  ASSINATURA · branco por cima 6.8 */
+  --v-plum-700:#72246e;  /* 8.9  texto e links */
+  --v-plum-800:#551552;  /* 12.1 */
+  --v-plum-900:#3a0a38;  /* 15.3 */
+  --v-plum-950:#250324;  /* 17.6 NOITE · fundo das seções escuras */
+
+  /* Areia: os neutros quentes (os mesmos do site de hoje) */
+  --v-sand-0:#ffffff;
+  --v-sand-25:#fcfbf9;   /* papel */
+  --v-sand-50:#f8f7f4;   /* fundo */
+  --v-sand-100:#f3eee7;  /* superfície afundada */
+  --v-sand-200:#ebe4da;
+  --v-sand-300:#e4ded5;  /* linha */
+  --v-sand-400:#d6cfc4;  /* linha forte */
+  --v-sand-500:#9b958b;  /* 2.8 só rótulo grande/decorativo */
+  --v-sand-600:#6c675f;  /* 5.2 texto apagado */
+  --v-sand-700:#3b3833;  /* texto 2 */
+  --v-sand-900:#121110;  /* tinta 17.6 */
+
+  /* Noite: neutros do modo escuro, tingidos de Vigília */
+  --v-night-950:#1a0f19;
+  --v-night-900:#241722;
+  --v-night-800:#33232f;  /* linha no escuro */
+  --v-night-500:#a3929f;  /* texto apagado no escuro */
+  --v-night-100:#f1e9ee;  /* texto no escuro */
+
+  /* Semáforo da Vela: vermelho, amarelo e verde que nascem do crepúsculo da marca.
+     Rubi é o rosa (dusk-2) escurecido, damasco é o damasco (dusk-3) queimado, eucalipto é o
+     contraponto frio, com pouco croma para não brigar com a Vigília.
+     Luminosidade diferente por estado (alto .52, baixo .62, médio .72): os três se separam até em
+     cinza ou para daltônico. 4 tons por estado: sinal (ponto, barra), fundo (etiqueta),
+     texto (sobre o fundo e o creme), noite (sobre a Vigília 950). Contraste do texto: no fundo / no creme. */
+  --v-rubi-500:#ae3a4e;      --v-rubi-50:#ffe7e9;      --v-rubi-700:#883642;      --v-rubi-300:#ff9aa5;      /* alto  · oklch(.52 .15 14)   · texto 6,7 / 7,4 */
+  --v-damasco-500:#db9062;   --v-damasco-50:#ffebdc;   --v-damasco-700:#794727;   --v-damasco-300:#eead86;   /* médio · oklch(.72 .11 52)   · texto 6,6 / 7,1 */
+  --v-eucalipto-500:#599386; --v-eucalipto-50:#e3f5f0; --v-eucalipto-700:#355e55; --v-eucalipto-300:#98cabe; /* baixo · oklch(.62 .065 178) · texto 6,4 / 6,8 */
+
+  /* Crepúsculo: só atmosfera (brilhos atrás do vidro). Nunca texto, nunca botão. */
+  --v-dusk-1:#cf7bc8;  /* ameixa */
+  --v-dusk-2:#f2acba;  /* rosa */
+  --v-dusk-3:#fed1be;  /* damasco: a chama que sobrou do laranja */
+
+  /* Tipo */
+  --v-font-sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --v-font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+
+  /* --------------------------------------------------------------- 2. SEMÂNTICOS */
+
+  /* cor da marca */
+  --color-brand:var(--v-plum-600);         /* blocos, botão principal, a marca */
+  --color-brand-strong:var(--v-plum-700);  /* texto, link, hover */
+  --color-brand-soft:var(--v-plum-100);    /* fundo de "a IA fala aqui" */
+  --color-brand-tint:var(--v-plum-200);    /* borda do soft, etiqueta */
+  --color-brand-deco:var(--v-plum-400);    /* ponto, linha, gráfico */
+  --color-on-brand:#ffffff;
+
+  /* superfícies e texto (claro) */
+  --color-bg:var(--v-sand-50);
+  --color-paper:var(--v-sand-25);
+  --color-surface:var(--v-sand-0);
+  --color-sunk:var(--v-sand-100);
+  --color-sunk-2:var(--v-sand-200);
+  --color-line:var(--v-sand-300);
+  --color-line-strong:var(--v-sand-400);
+  --color-text:var(--v-sand-900);
+  --color-text-2:var(--v-sand-700);
+  --color-muted:var(--v-sand-600);
+  --color-faint:var(--v-sand-500);
+
+  /* noite (seções escuras, CTA, rodapé, painel de caso) */
+  --color-night:var(--v-plum-950);
+  --color-night-2:var(--v-night-900);
+  --color-night-line:var(--v-night-800);
+  --color-night-text:var(--v-night-100);
+  --color-night-muted:var(--v-night-500);
+  --color-night-brand:var(--v-plum-300);   /* palavra de destaque sobre a noite */
+
+  /* risco (semáforo da Vela). Estado sempre com palavra ou número junto: nunca só a cor.
+     A Vigília nunca é risco: é a Vela agindo ("Vela ligou", "Vela sugere"). */
+  --risk-low:var(--v-eucalipto-500); --risk-low-bg:var(--v-eucalipto-50); --risk-low-ink:var(--v-eucalipto-700); --risk-low-night:var(--v-eucalipto-300);
+  --risk-med:var(--v-damasco-500);    --risk-med-bg:var(--v-damasco-50);    --risk-med-ink:var(--v-damasco-700);    --risk-med-night:var(--v-damasco-300);
+  --risk-high:var(--v-rubi-500); --risk-high-bg:var(--v-rubi-50); --risk-high-ink:var(--v-rubi-700); --risk-high-night:var(--v-rubi-300);
+  /* régua contínua de risco (0 → 100%): barra de 30 dias, gráfico de evolução */
+  --risk-ramp:linear-gradient(90deg,var(--v-eucalipto-500) 0 12%,var(--v-damasco-500) 30%,var(--v-rubi-500) 50% 100%); /* cortes da plataforma: 20% e 40% */
+
+  /* as 3 frentes: escala da própria Vigília, do claro (ouvir) ao escuro (agir) */
+  --front-1:var(--v-plum-100);  --front-1-ink:var(--v-plum-900);  /* 01 Perceber */
+  --front-2:linear-gradient(160deg,var(--v-plum-200),var(--v-dusk-2) 70%,var(--v-dusk-3)); --front-2-ink:var(--v-plum-950); /* 02 Decidir */
+  --front-3:var(--v-plum-950);  --front-3-ink:var(--v-night-100); /* 03 Agir */
+  --front-1-dot:var(--v-plum-300); --front-2-dot:var(--v-plum-500); --front-3-dot:var(--v-plum-800);
+
+  /* plano white label: só no logo do plano, nunca na interface */
+  --color-plan:#173f4d;
+
+  /* tipografia: famílias */
+  --font-sans:var(--v-font-sans);
+  --font-mono:var(--v-font-mono);     /* a voz da máquina: rótulos, horas, números de dado */
+  --font-logo:"Outfit",var(--v-font-sans);  /* só o nome "vela" na logo; nunca em texto corrido */
+  /* destaque: a 2ª frase do título em Vigília, mesma fonte, mesmo peso, sem itálico */
+  --type-emph-color:var(--color-brand-strong);
+  --type-emph-color-night:var(--color-night-brand);
+
+  /* tipografia: escala única (px) */
+  --fs-11:11px; --fs-12:12px; --fs-13:13px; --fs-14:14px; --fs-16:16px; --fs-18:18px;
+  --fs-22:22px; --fs-28:28px; --fs-36:36px; --fs-48:48px; --fs-64:64px;
+
+  /* tipografia: papéis do site (expressivo) */
+  --type-display:clamp(42px,5vw,68px);      /* h1 */
+  --type-h2:clamp(34px,3.8vw,52px);
+  --type-h3:var(--fs-22);
+  --type-lead:var(--fs-18);
+  --type-body:var(--fs-16);
+  --type-small:var(--fs-14);
+  --type-label:11.5px;                       /* mono caixa-alta */
+  /* tipografia: papéis da plataforma (produtivo, denso) */
+  --type-page:var(--fs-36);                  /* título da tela */
+  --type-section:var(--fs-18);               /* título de caixa */
+  --type-ui:var(--fs-14);                    /* texto de interface */
+  --type-ui-small:var(--fs-12);
+  --type-ui-label:10.5px;                    /* mono caixa-alta */
+  --type-kpi:var(--fs-36);
+
+  --lh-tight:1.02; --lh-title:1.15; --lh-ui:1.45; --lh-body:1.55;
+  --ls-display:-.045em; --ls-h2:-.04em; --ls-h3:-.03em; --ls-kpi:-.05em; --ls-label:.14em;
+  --fw-regular:400; --fw-medium:500; --fw-semibold:600;   /* títulos: 500. Nunca 700. */
+
+  /* espaço: base 4 */
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px; --space-6:24px;
+  --space-8:32px; --space-10:40px; --space-12:48px; --space-16:64px; --space-24:96px; --space-30:120px;
+  --section-y:var(--space-30); --page-x:var(--space-8); --page-max:1200px;
+
+  /* raio */
+  --radius-xs:4px;   /* etiqueta, chip de dado */
+  --radius-sm:6px;   /* botão, campo */
+  --radius-md:10px;  /* card interno, linha selecionada */
+  --radius-lg:14px;  /* card, tela de produto */
+  --radius-xl:20px;  /* bandeja de vidro, seção-cartão */
+  --radius-pill:999px;
+
+  /* sombra: quente, longa e fraca. Hierarquia vem primeiro da superfície. */
+  --shadow-hair:0 0 0 1px var(--color-line);
+  --shadow-1:0 1px 2px rgba(40,22,34,.05);
+  --shadow-2:0 1px 2px rgba(40,22,34,.05),0 12px 32px -14px rgba(40,22,34,.22);
+  --shadow-3:0 2px 6px rgba(40,22,34,.05),0 30px 70px -24px rgba(40,22,34,.32);
+  --shadow-glass:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(90,40,70,.06),0 1px 2px rgba(60,30,50,.06),0 22px 44px -28px rgba(60,30,50,.45);
+  --shadow-glass-up:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(90,40,70,.08),0 2px 4px rgba(60,30,50,.08),0 34px 60px -30px rgba(60,30,50,.55);
+  --shadow-focus:0 0 0 3px rgba(142,56,137,.28);
+
+  /* movimento */
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --dur-1:.2s;  /* cor, borda */
+  --dur-2:.4s;  /* brilho, opacidade */
+  --dur-3:.7s;  /* abrir camada, crescer coluna */
+
+  /* -------------------------------------------------------------- 3. COMPONENTES */
+  --btn-h:42px; --btn-h-lg:50px; --btn-h-ui:36px; --btn-px:18px; --btn-radius:var(--radius-sm);
+  --btn-primary-bg:var(--color-brand); --btn-primary-bg-hover:var(--color-brand-strong); --btn-primary-fg:var(--color-on-brand);
+  --btn-dark-bg:var(--color-text); --btn-dark-fg:#fff;
+  --btn-line:inset 0 0 0 1px var(--color-line-strong); --btn-line-hover:inset 0 0 0 1px var(--color-text);
+
+  --card-bg:var(--color-surface); --card-radius:var(--radius-lg); --card-pad:var(--space-6); --card-shadow:var(--shadow-1); --card-border:1px solid var(--color-line);
+
+  --glass-bg:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.26));
+  --glass-bg-on:linear-gradient(180deg,rgba(255,255,255,.84),rgba(255,255,255,.5));
+  --glass-border:1px solid rgba(255,255,255,.78);
+  --glass-blur:blur(16px) saturate(1.25);
+  --glass-ribs:repeating-linear-gradient(90deg,rgba(255,255,255,.34) 0 1px,rgba(255,255,255,0) 1px 7px,rgba(90,40,70,.05) 7px 8px,rgba(255,255,255,0) 8px 9px);
+  --glass-tray:linear-gradient(180deg,#f1e9ec,#eadfe3);
+
+  --tag-radius:var(--radius-pill); --tag-fs:11px; --tag-fw:600; --tag-pad:2px 8px;
+  --ai-bg:var(--color-brand-soft); --ai-border:1px solid var(--color-brand-tint); --ai-label:var(--color-brand-strong);
+
+  /* ------------------------------------------------------------------- 4. COMPAT
+     Os nomes que assets/site/site.css e platform/assets/app.css já usam.
+     Basta carregar este arquivo antes deles e apagar o :root de cada um. */
+  --bg:var(--color-bg); --paper:var(--color-paper); --sand:var(--color-sunk); --sand-2:var(--color-sunk-2);
+  --side:var(--color-sunk); --card:var(--color-surface); --hover:#f6f2ec;
+  --ink:var(--color-text); --ink-2:var(--color-text-2); --muted:var(--color-muted); --faint:var(--color-faint);
+  --line:var(--color-line); --line-2:var(--color-line-strong); --hair:var(--color-line); --hair-2:var(--color-line-strong);
+  --brand:var(--color-text); --accent:var(--color-brand); --acc-text:var(--color-brand-strong); --vela:var(--color-brand-strong); --cmp:#8f897f;
+  --dark:var(--color-night); --dark-2:var(--color-night-2); --dark-line:var(--color-night-line); --dark-muted:var(--color-night-muted);
+  --high:var(--risk-high); --med:var(--risk-med); --medium:var(--risk-med); --low:var(--risk-low);
+  --high-bg:var(--risk-high-bg); --medium-bg:var(--risk-med-bg); --low-bg:var(--risk-low-bg);
+  --high-ink:var(--risk-high-ink); --medium-ink:var(--risk-med-ink); --low-ink:var(--risk-low-ink);
+  --plan:var(--color-plan);
+  --sans:var(--font-sans); --mono:var(--font-mono);
+  --serif:"Instrument Serif",Georgia,serif; /* LEGADO: sai. Trocar <em> serifado por var(--type-emph-color) */
+  --sh:var(--shadow-2); --sh-lg:var(--shadow-3); --sh-3:0 10px 28px -12px rgba(60,30,50,.22);
+  --r:var(--radius-lg);
+}
+
+/* Alternativas de cor da marca, para comparar (data-brand no <html>).
+   A decisão é Vigília; estas existem só para a escolha final do João. */
+[data-brand="petroleo"]{
+  --color-brand:#066c7e; --color-brand-strong:#005462; --color-brand-soft:#e1f1f6; --color-brand-tint:#c3e3eb; --color-brand-deco:#61abbd;
+  --color-night:#01171d; --color-night-2:#0b2228; --color-night-line:#1d353b; --color-night-brand:#98cdda;
+  --front-1:#e1f1f6; --front-1-ink:#002830; --front-2:linear-gradient(160deg,#c3e3eb,#d9ecdf 70%,#f3ead6); --front-2-ink:#01171d; --front-3:#01171d;
+  --front-1-dot:#98cdda; --front-2-dot:#318799; --front-3-dot:#003d48;
+  --v-dusk-1:#61abbd; --v-dusk-2:#98cdda; --v-dusk-3:#f3ead6;
+  --glass-tray:linear-gradient(180deg,#e7eeee,#dde7e7); --shadow-focus:0 0 0 3px rgba(6,108,126,.28);
+}
+[data-brand="chama"]{
+  --color-brand:#e8713a; --color-brand-strong:#c8622f; --color-brand-soft:#fff3ec; --color-brand-tint:#fed1be; --color-brand-deco:#ea7b49;
+  --color-night:#0f0e0d; --color-night-2:#1a1917; --color-night-line:#2b2926; --color-night-brand:#e9a27a;
+  --front-1:#ede4d8; --front-1-ink:#121110; --front-2:linear-gradient(165deg,#f7dcc8,#efb48f 60%,#e8915f); --front-2-ink:#121110; --front-3:#141312;
+  --front-1-dot:#d6cfc4; --front-2-dot:#e8713a; --front-3-dot:#3b3833;
+  --v-dusk-1:#e8713a; --v-dusk-2:#f1b98f; --v-dusk-3:#d99a74;
+  --glass-tray:linear-gradient(180deg,#efe7dc,#e9dfd2); --shadow-focus:0 0 0 3px rgba(232,113,58,.28);
+}

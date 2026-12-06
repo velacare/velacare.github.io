@@ -3,6 +3,9 @@ modelo-de-negocio.md
 vela-solucao.html
 _rascunhos/
 
+# Configuração local do Claude
+.claude/
+
 # Sistema
 .DS_Store
 Thumbs.db
