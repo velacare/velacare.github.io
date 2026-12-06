@@ -37,7 +37,7 @@
   };
   var VIEWS = {
     vela: { name: 'Vela', who: 'Central da operação · todos os planos', brand: ['Vela', 'Central da operação'], user: ['RV', 'Rafaela Vidal', 'Operação Vela'], href: '#/vela',
-      nav: [['#/vela', 'Central da operação', 'vela', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>']] },
+      nav: [['#/vela', 'Central da operação', 'vela', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'], ['#/vela/acoes', 'Ações', 'acoes', '<svg viewBox="0 0 24 24"><path d="M4 7h11"/><path d="m12 4 3 3-3 3"/><path d="M20 17H9"/><path d="m12 14-3 3 3 3"/></svg>']] },
     plano: { name: 'Plano de saúde', who: 'Gestão da carteira · Carla Mendes', brand: ['Avena Saúde', 'Cuidado em Casa'], user: ['CM', D.user.name, D.user.role], href: '#/' },
     medico: { name: 'Médico da família', who: 'Dra. Helena Prado · rede Avena', brand: ['Dra. Helena Prado', 'Médica de família · rede Avena'], user: ['HP', 'Dra. Helena Prado', 'Médica de família'], href: '#/medico/maria-souza',
       nav: [['#/medico/maria-souza', 'Consulta de hoje · Maria', 'medico', '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>']] },
@@ -79,6 +79,23 @@
   });
   document.addEventListener('mousedown', function (e) { if (viewMenu && !viewMenu.contains(e.target) && !e.target.closest('#view-btn')) closeViewMenu(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeViewMenu(); });
+
+  /* modo noturno: fica salvo no navegador */
+  function setThemeLabel() {
+    var dark = document.documentElement.dataset.theme === 'dark';
+    document.getElementById('theme-lbl').textContent = dark ? 'Modo claro' : 'Modo noturno';
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (b) { b.setAttribute('aria-label', dark ? 'Modo claro' : 'Modo noturno'); });
+  }
+  document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      var dark = document.documentElement.dataset.theme !== 'dark';
+      if (dark) document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
+      try { localStorage.setItem('vela-theme', dark ? 'dark' : 'light'); } catch (er) {}
+      setThemeLabel();
+    });
+  });
+  setThemeLabel();
 
   document.querySelectorAll('[data-soon]').forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); toast(a.dataset.soon + ': fora desta demonstração.'); });
@@ -315,8 +332,8 @@
     if (h.indexOf('#/vela') !== 0) applyView(pv && canOpen(pv.id) ? mv[1] : 'plano');
     if (h.indexOf('#/vela') === 0) {
       applyView('vela');
-      document.body.dataset.page = 'vela';
-      VelaCentral.render(app, toast);
+      if (h.indexOf('#/vela/acoes') === 0) { document.body.dataset.page = 'acoes'; setNav('acoes'); VelaAcoes.render(app, toast, 'vela'); }
+      else { document.body.dataset.page = 'vela'; setNav('vela'); VelaCentral.render(app, toast); }
       window.scrollTo(0, 0);
     } else if (pv && canOpen(pv.id)) {
       document.body.dataset.page = mv[1];
@@ -324,8 +341,13 @@
       window.scrollTo(0, 0);
     } else if (p && canOpen(p.id)) {
       document.body.dataset.page = 'paciente';
-      setNav(lastPage === 'inicio' ? 'inicio' : 'pacientes');
-      VelaPatient.render(app, p, D, toast, lastPage === 'inicio' ? ['#/', 'Home'] : ['#/pacientes', 'Pacientes']);
+      setNav(lastPage === 'inicio' ? 'inicio' : lastPage === 'acoes' ? 'acoes' : 'pacientes');
+      VelaPatient.render(app, p, D, toast, lastPage === 'inicio' ? ['#/', 'Home'] : lastPage === 'acoes' ? ['#/acoes', 'Ações'] : ['#/pacientes', 'Pacientes']);
+    } else if (h.indexOf('#/acoes') === 0) {
+      document.body.dataset.page = lastPage = 'acoes';
+      setNav('acoes');
+      VelaAcoes.render(app, toast, 'plano');
+      window.scrollTo(0, 0);
     } else if (h.indexOf('#/resultados') === 0) {
       document.body.dataset.page = lastPage = 'resultados';
       setNav('resultados');

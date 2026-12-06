@@ -1,0 +1,152 @@
+/* Plataforma Vela (demo): modo noturno. Liga com html[data-theme="dark"] (botão da lua; fica salvo no navegador).
+   1. troca os tokens do design system pelos tons da noite (assets/ds/tokens.css: --v-night-*, Vigília clara);
+   2. corrige as superfícies que estavam escritas em branco direto no CSS;
+   3. o relatório A4 e os celulares da família continuam claros: são papel e aparelho, não a tela da plataforma. */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --color-bg:#1a0f19; --color-paper:#1e121c; --color-surface:#241722; --color-sunk:#2a1b27; --color-sunk-2:#33232f;
+  --color-line:#33232f; --color-line-strong:#47343f;
+  --color-text:#f1e9ee; --color-text-2:#d5c7cf; --color-muted:#a3929f; --color-faint:#806f7c;
+  --color-brand-soft:#371433; --color-brand-tint:#5a2154; --color-brand-strong:#eaaae3; --color-brand-deco:#cf7bc8;
+  --color-night:#3a0a38;
+  --type-emph-color:#eaaae3;
+  --risk-high-bg:#3d1a22; --risk-med-bg:#3b2818; --risk-low-bg:#16302a;
+  --risk-high-ink:#ff9aa5; --risk-med-ink:#eead86; --risk-low-ink:#98cabe;
+  --shadow-1:0 1px 2px rgba(0,0,0,.35);
+  --shadow-2:0 1px 2px rgba(0,0,0,.3),0 12px 32px -14px rgba(0,0,0,.6);
+  --shadow-3:0 2px 6px rgba(0,0,0,.3),0 30px 70px -24px rgba(0,0,0,.7);
+  --glass-tray:linear-gradient(180deg,#2a1b27,#22151f);
+  /* nomes antigos (COMPAT): precisam ser repetidos aqui para pegar os valores novos */
+  --bg:var(--color-bg); --paper:var(--color-paper); --sand:var(--color-sunk); --sand-2:var(--color-sunk-2);
+  --side:var(--color-sunk); --card:var(--color-surface); --hover:#2e1f2b;
+  --ink:var(--color-text); --ink-2:var(--color-text-2); --muted:var(--color-muted); --faint:var(--color-faint);
+  --line:var(--color-line); --line-2:var(--color-line-strong); --hair:var(--color-line); --hair-2:var(--color-line-strong);
+  --brand:var(--color-text); --acc-text:var(--color-brand-strong); --vela:var(--color-brand-strong);
+  --dark:var(--color-night);
+  --high-bg:var(--risk-high-bg); --medium-bg:var(--risk-med-bg); --low-bg:var(--risk-low-bg);
+  --high-ink:var(--risk-high-ink); --medium-ink:var(--risk-med-ink); --low-ink:var(--risk-low-ink);
+  --sh:var(--shadow-2); --sh-lg:var(--shadow-3); --sh-3:0 10px 28px -12px rgba(0,0,0,.6);
+  --ai-bg:var(--color-brand-soft);
+}
+html[data-theme="dark"] body{transition:background-color .3s}
+
+/* ---------- logo da Vela: claro sobre a noite ---------- */
+[data-theme="dark"] svg.vs,[data-theme="dark"] svg.vl{color:#f6ecf3}
+
+/* ---------- superfícies brancas viram cartão escuro ---------- */
+/* :where não soma especificidade: o que já tinha estado próprio (.btn.dark, .chip-t.on, .vmenu a.on .vm-i) continua valendo */
+[data-theme="dark"] :where(.box,.pc,.tbl-wrap,.strip,.empty,.hx-c,.menu,.cp-panel,.btn,.toggle,.search,.chip,.initials,.pv-btn,.vm-i,.chip-t,.ac-card){background:var(--card)}
+[data-theme="dark"] .pv-rule .pv-btn,[data-theme="dark"] .cp-sug button,[data-theme="dark"] .q.bot .say,[data-theme="dark"] .pv-steps .dot{background:var(--card)}
+[data-theme="dark"] .btn:not(.dark):hover,[data-theme="dark"] .pv-back:hover,[data-theme="dark"] .tr-c:hover,[data-theme="dark"] .up-i:hover{background:var(--hover)}
+[data-theme="dark"] .vmenu a:hover,[data-theme="dark"] .filters .search:focus-within,[data-theme="dark"] .dr-after textarea:focus{background:var(--hover)}
+[data-theme="dark"] :is(.cv-filt button.on,.toggle button.on){background:var(--color-sunk-2);box-shadow:none}
+[data-theme="dark"] .tip{background:rgba(36,23,34,.96);border-color:var(--line)}
+[data-theme="dark"] .menu button.on .ck{box-shadow:inset 0 0 0 3px var(--card)}
+
+[data-theme="dark"] .btn.dark:hover{background:#fff}
+
+/* tons de areia escritos à mão */
+[data-theme="dark"] :is(.tags span,.pv-risk,.pv-signals .n,.src-tag,.pv-chip-live,.pv-rule,.ol-tags span,.nm,.src-kpis div,.q .say,.person .av,.consents div,.doc,.tl-filter button,.tl-type,.tbl th,.tbl.in th,.pv-photo,.pv-conclusion){background:var(--sand)}
+[data-theme="dark"] :is(.rbar,.mini .bar,.sv-bar,.k-wh,.k-band,.adh){background:var(--sand-2)}
+[data-theme="dark"] .pv-steps li::before,[data-theme="dark"] .timeline li::before{background:var(--sand-2)}
+[data-theme="dark"] .pv-limit{background:var(--color-brand-soft)}
+[data-theme="dark"] .bubble{background:#1f3529;color:var(--ink)}
+[data-theme="dark"] .tbl tbody tr:hover td{background:var(--hover)}
+[data-theme="dark"] .tl-dot{box-shadow:0 0 0 4px var(--card)}
+[data-theme="dark"] .pv-tabs{background:rgba(26,15,25,.86)}
+[data-theme="dark"] .hx-c.hot{border-color:#5a2a33;background:linear-gradient(180deg,var(--card) 0%,var(--card) 55%,var(--high-bg) 100%)}
+
+/* traços de gráfico (SVG): grade, faixa e borda dos pontos */
+[data-theme="dark"] :is(.pv-ring .trk,.fc .g,.lc .g){stroke:var(--line)}
+[data-theme="dark"] :is(.fc .rng,.pv-chart .band,.tr-svg .tb){fill:var(--sand-2)}
+[data-theme="dark"] .pv-chart .end{fill:var(--card)}
+[data-theme="dark"] :is(.lc .dt,.tr-svg .te){stroke:var(--card)}
+[data-theme="dark"] svg [stroke="#fff"]{stroke:var(--card)}
+[data-theme="dark"] svg [stroke="#f1f0ec"]{stroke:var(--sand-2)}
+[data-theme="dark"] svg [stroke="#72246e"]{stroke:#eaaae3}
+[data-theme="dark"] svg [fill="#72246e"]{fill:#eaaae3}
+[data-theme="dark"] svg [stroke="#6c675f"]{stroke:#a3929f}
+[data-theme="dark"] svg [fill="#6c675f"]{fill:#a3929f}
+
+/* o que era tinta escura com texto branco: agora tinta clara com texto escuro */
+[data-theme="dark"] :is(.btn.dark,.toast,.cp-new,.cp-m.me,.kc-row.ask b,.pv-btn.primary,.tl-filter button.on,.filters .chip.set,.filters .chip.set .x,.vsw a.on,.chip-t.on){color:var(--color-bg)}
+[data-theme="dark"] .filters .chip.set .lbl{color:rgba(26,15,25,.6)}
+[data-theme="dark"] .cp-in button svg,[data-theme="dark"] .vmenu a.on .vm-i svg{stroke:var(--color-bg)}
+[data-theme="dark"] .vmenu a.on .vm-i svg.vm-vs{color:var(--color-bg)}
+[data-theme="dark"] .pv-steps li.done .dot::after{border-color:var(--color-bg)}
+
+/* ---------- vidro (barra lateral, colunas, filtros, cartões) ---------- */
+[data-theme="dark"] .side::before,[data-theme="dark"] .cp-side::before{opacity:.06}
+[data-theme="dark"] :is(.side-nav a:hover,.side-foot a:hover,.cp-li:hover){background:rgba(255,255,255,.05)}
+[data-theme="dark"] :is(.side-nav a.on,.cp-li.on){background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 18px -12px rgba(0,0,0,.7)}
+[data-theme="dark"] :is(.kp,.strip,.dr-head){background:var(--glass-tray)}
+[data-theme="dark"] :is(.kc,.strip>div){background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border-color:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+[data-theme="dark"] .kc::before,[data-theme="dark"] .strip>div::before,[data-theme="dark"] .stl::before,[data-theme="dark"] .dr-head::before{opacity:.08}
+html[data-theme="dark"] .kc.on .kc-sheen,html[data-theme="dark"] .stl.on .kc-sheen{opacity:.14}
+[data-theme="dark"] .kp.has-on .kc.on,[data-theme="dark"] .strip>div:hover{background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 24px 44px -26px rgba(0,0,0,.8)}
+[data-theme="dark"] .strip>div+div{border-left-color:rgba(255,255,255,.07)}
+[data-theme="dark"] :is(.stl,.flow>div){background:linear-gradient(180deg,#2a1b27,#241722);border-color:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+[data-theme="dark"] .sta.has-on .stl.on{background:linear-gradient(180deg,#33232f,#2a1b27);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 44px -26px rgba(0,0,0,.8)}
+[data-theme="dark"] .flow>div:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 18px 30px -20px rgba(0,0,0,.8)}
+[data-theme="dark"] :is(.filters,.vsw,.fam-kpi,.cp-bar.wide,.side-view,.vmenu){background:linear-gradient(180deg,rgba(42,27,39,.92),rgba(36,23,34,.85));border-color:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 20px 40px -24px rgba(0,0,0,.8)}
+[data-theme="dark"] .vmenu{background:#241722}
+[data-theme="dark"] .side-view:hover{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.05))}
+[data-theme="dark"] .vsw a:hover{background:rgba(255,255,255,.06)}
+[data-theme="dark"] .seg-ind{background:linear-gradient(180deg,#3a2a36,#33232f);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 20px -14px rgba(0,0,0,.8)}
+[data-theme="dark"] .pcx{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border-color:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.3)}
+[data-theme="dark"] .pcx:hover,[data-theme="dark"] .pcx:focus-visible{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 40px 60px -30px rgba(0,0,0,.85)}
+[data-theme="dark"] .dr-risk{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border-color:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 44px -28px rgba(0,0,0,.8)}
+[data-theme="dark"] .dr-id .tags span{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+[data-theme="dark"] body.vm-open .side{box-shadow:18px 0 44px -24px rgba(0,0,0,.8)}
+
+/* família: o fundo escurece, os celulares ficam como são */
+[data-theme="dark"] body[data-view="familia"]{background:linear-gradient(180deg,#1e121c 0%,#1a0f19 100%)}
+
+/* Ações e central da Vela */
+[data-theme="dark"] .ac-col.now{background:rgba(142,56,137,.14);border-color:rgba(234,170,227,.16)}
+[data-theme="dark"] .ac-empty{border-color:rgba(234,170,227,.22)}
+[data-theme="dark"] .ac-card.sig{box-shadow:0 0 0 3px rgba(234,170,227,.12)}
+[data-theme="dark"] .ac-col.exc .ac-card{border-left-color:var(--color-brand-deco)}
+[data-theme="dark"] .cv-tag.exc{background:#4a1446;color:#f6ecf3}
+[data-theme="dark"] .cv-qi.urg{border-color:#7a3443}
+
+/* ---------- ilhas claras: relatório A4 e celulares da família ---------- */
+[data-theme="dark"] :is(.rp-page,.phone){
+  color-scheme:light;
+  --color-bg:var(--v-sand-50); --color-paper:var(--v-sand-25); --color-surface:#fff; --color-sunk:var(--v-sand-100); --color-sunk-2:var(--v-sand-200);
+  --color-line:var(--v-sand-300); --color-line-strong:var(--v-sand-400);
+  --color-text:var(--v-sand-900); --color-text-2:var(--v-sand-700); --color-muted:var(--v-sand-600); --color-faint:var(--v-sand-500);
+  --color-brand-soft:var(--v-plum-100); --color-brand-tint:var(--v-plum-200); --color-brand-strong:var(--v-plum-700); --color-brand-deco:var(--v-plum-400);
+  --color-night:var(--v-plum-950); --type-emph-color:var(--v-plum-700);
+  --risk-high-bg:var(--v-rubi-50); --risk-med-bg:var(--v-damasco-50); --risk-low-bg:var(--v-eucalipto-50);
+  --risk-high-ink:var(--v-rubi-700); --risk-med-ink:var(--v-damasco-700); --risk-low-ink:var(--v-eucalipto-700);
+  --bg:var(--color-bg); --paper:var(--color-paper); --sand:var(--color-sunk); --sand-2:var(--color-sunk-2); --card:#fff; --hover:#f6f2ec;
+  --ink:var(--color-text); --ink-2:var(--color-text-2); --muted:var(--color-muted); --faint:var(--color-faint);
+  --line:var(--color-line); --line-2:var(--color-line-strong); --acc-text:var(--color-brand-strong);
+  --high-bg:var(--risk-high-bg); --medium-bg:var(--risk-med-bg); --low-bg:var(--risk-low-bg);
+  --high-ink:var(--risk-high-ink); --medium-ink:var(--risk-med-ink); --low-ink:var(--risk-low-ink);
+}
+[data-theme="dark"] .phone{color:var(--ink)}
+[data-theme="dark"] .rp-page svg.vl,[data-theme="dark"] .rp-page svg.vs{color:var(--v-plum-950)}
+[data-theme="dark"] :is(.rp-page,.phone) svg [stroke="#72246e"]{stroke:#72246e}
+[data-theme="dark"] :is(.rp-page,.phone) svg [fill="#72246e"]{fill:#72246e}
+[data-theme="dark"] :is(.rp-page,.phone) svg [stroke="#6c675f"]{stroke:#6c675f}
+[data-theme="dark"] :is(.rp-page,.phone) svg [stroke="#fff"]{stroke:#fff}
+[data-theme="dark"] .phone :is(.box,.btn,.chip,.q.bot .say){background:#fff}
+
+/* ---------- botão do modo noturno ---------- */
+.theme-btn .t-sun{display:none}
+[data-theme="dark"] .theme-btn .t-sun{display:block}
+[data-theme="dark"] .theme-btn .t-moon{display:none}
+.theme-m{display:none}
+
+/* ---------- celular ---------- */
+@media (max-width:760px){
+  .theme-m{display:grid;place-items:center;margin-left:auto;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);cursor:pointer}
+  .theme-m svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  [data-theme="dark"] .side-brand{background:rgba(26,15,25,.86)}
+  [data-theme="dark"] .side,[data-theme="dark"] .side:hover,[data-theme="dark"] body.vm-open .side{background:rgba(36,23,34,.97);box-shadow:0 -10px 30px -20px rgba(0,0,0,.8)}
+}
+[data-theme="dark"] .filters .search{background:rgba(255,255,255,.05)}
+[data-theme="dark"] .filters .search:focus-within{background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px var(--line-2)}
+[data-theme="dark"] .search input{color:var(--ink)}

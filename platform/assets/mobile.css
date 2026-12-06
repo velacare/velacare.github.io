@@ -101,6 +101,15 @@
   .cv-evh{flex-wrap:wrap;row-gap:0}
   .cv-filt{overflow-x:auto;max-width:100%}
 
+  /* ações: o quadro rola para o lado, uma coluna por vez */
+  .ac-board{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:8px -16px 0;padding:0 16px 6px;scrollbar-width:none}
+  .ac-board::-webkit-scrollbar{display:none}
+  .ac-col{flex:0 0 82%;scroll-snap-align:start}
+  .ac-named{height:46px}
+  .ac-days{gap:2px;height:64px}
+  .ac-axis span:nth-child(2){display:none}
+  .ac-pf{width:100%;overflow-x:auto}
+
   /* relatório */
   .rp-overlay{padding:0}
   .rp-page{margin:0!important;border-radius:0!important;padding:22px 18px!important}
