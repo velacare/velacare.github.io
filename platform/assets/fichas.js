@@ -636,7 +636,7 @@
       { t: 'qua', text: 'Próxima ligação de rotina' },
       { t: 'mar', text: 'Lembrete da vacina da gripe' }
     ],
-    rule: { name: 'Regra de cuidado da Avena · DPOC', text: 'Bombinha de alívio 3 vezes acima do normal ou oxigênio abaixo de 92% → teleconsulta no mesmo dia.' },
+    rule: { name: 'Regra de cuidado da Avena · DPOC', text: 'Bombinha de alívio 3 vezes acima do normal + oxigênio abaixo de 92% → teleconsulta no mesmo dia.' },
     outlook: [
       { title: 'Fragilidade nos próximos 6 a 12 meses', tone: 'medium', value: 'Estável', text: 'Força e marcha sem mudança em 6 meses.', tags: ['Caminhada diária'] },
       { title: 'Contexto da região', tone: 'medium', value: 'Ar seco esta semana', text: 'Umidade baixa na Zona Oeste até sexta.', tags: ['Lembrete de água'] }

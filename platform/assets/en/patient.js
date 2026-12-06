@@ -73,7 +73,7 @@ window.VelaPatient = (function () {
         { name: 'Home (power usage)', premise: true, freq: 'Continuous · only for seniors who live alone', status: 'Updated at 09:00',
           kpis: [['Got up', '06:10'], ['Her usual', '06:40'], ['Up at night', '6 times']],
           note: 'Her electric shower shows when she showers: 4 times this week (her usual: 7)' },
-        { name: 'Pharmacy and plan', freq: 'Refills and plan usage', status: 'Updated today',
+        { name: 'Pharmacy and health plan', freq: 'Refills and plan usage', status: 'Updated today',
           kpis: [['Furosemide', '9 days overdue'], ['New purchase', 'Ibuprofen'], ['Last visit', 'Nov 14']],
           note: 'Pharmacy and Avena plan data' }
       ],
