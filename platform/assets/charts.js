@@ -70,7 +70,7 @@ window.VelaCharts = (function () {
 
   /* previsão diária: colunas com intervalo e faixa da onda de calor */
   function forecast(box) {
-    var F = VelaKPI.forecast, W = box.clientWidth, H = 250, pl = 30, pr = 78, pt = 26, pb = 30, max = 3.9, n = F.v.length;
+    var F = VelaKPI.forecast, W = box.clientWidth, nar = W < 520, H = 250, pl = 30, pr = nar ? 58 : 78, pt = 26, pb = 30, max = 3.9, n = F.v.length;
     var slot = (W - pl - pr) / n, bw = Math.min(22, slot * 0.46);
     function cx(i) { return pl + slot * i + slot / 2; }
     function y(v) { return pt + (H - pt - pb) * (1 - v / max); }
@@ -91,9 +91,9 @@ window.VelaCharts = (function () {
       s += '<rect class="rng" x="' + (x - bw / 2 - 4) + '" y="' + y(hi(v)) + '" width="' + (bw + 8) + '" height="' + (y(lo(v)) - y(hi(v))) + '" rx="' + ((bw + 8) / 2) + '"/>';
       s += '<path class="col' + (hot ? ' hot' : '') + (v > F.normal ? ' over' : '') + '" d="M' + (x - bw / 2) + ' ' + base + 'V' + (top + rr) + 'Q' + (x - bw / 2) + ' ' + top + ' ' + (x - bw / 2 + rr) + ' ' + top +
         'H' + (x + bw / 2 - rr) + 'Q' + (x + bw / 2) + ' ' + top + ' ' + (x + bw / 2) + ' ' + (top + rr) + 'V' + base + 'Z"/>';
-      s += '<text x="' + x + '" y="' + (y(hi(v)) - 5) + '" class="fcv' + (hot ? ' hot' : '') + '" text-anchor="middle">' + num(v, 1) + '</text>';
+      if (!nar || hot || i % 3 === 0) s += '<text x="' + x + '" y="' + (y(hi(v)) - 5) + '" class="fcv' + (hot ? ' hot' : '') + '" text-anchor="middle">' + num(v, 1) + '</text>';
       var parts = F.days[i].split(' ');
-      s += '<text x="' + x + '" y="' + (H - 15) + '" class="ax' + (i === 0 ? ' t' : '') + '" text-anchor="middle">' + (i === 0 ? 'amanhã' : parts[0]) + '</text>' +
+      if (!nar || i % 2 === 0) s += '<text x="' + x + '" y="' + (H - 15) + '" class="ax' + (i === 0 ? ' t' : '') + '" text-anchor="middle">' + (i === 0 && !nar ? 'amanhã' : parts[0]) + '</text>' +
         '<text x="' + x + '" y="' + (H - 3) + '" class="ax d" text-anchor="middle">' + parts[1] + '</text>';
       s += '<rect class="hit" data-i="' + i + '" x="' + (pl + slot * i) + '" y="0" width="' + slot + '" height="' + H + '"/>';
     });

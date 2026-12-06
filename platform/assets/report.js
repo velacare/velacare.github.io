@@ -23,8 +23,8 @@ window.VelaReport = (function () {
       '<button class="btn" id="rp-close" aria-label="Fechar">✕</button></div></div>' +
 
       '<article class="rp-page">' +
-      '<header class="rp-h"><div class="rp-brand"><div class="plan-mark"><svg viewBox="0 0 32 32"><path d="M16 5C10.5 10.5 9.5 18 16 27C22.5 18 21.5 10.5 16 5Z" fill="#fff"/></svg></div>' +
-      '<div><b>Avena Saúde</b><span>Cuidado em Casa · powered by Vela</span></div></div>' +
+      '<header class="rp-h"><div class="rp-brand"><div class="plan-mark pm-empty"></div>' +
+      '<div><b>Seu plano de saúde</b><span class="rp-pw">Cuidado em Casa · powered by <svg class="vl" viewBox="0 0 1361.9 418.8" role="img" aria-label="Vela"><use href="#vela-logo"/></svg></span></div></div>' +
       '<div class="rp-when"><b>Relatório mensal</b><span>' + M.name.charAt(0).toUpperCase() + M.name.slice(1) + '</span></div></header>' +
 
       '<h1>A carteira de idosos em <em>uma página</em></h1>' +

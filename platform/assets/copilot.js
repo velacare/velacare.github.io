@@ -3,7 +3,7 @@
    Na demonstração, as respostas vêm de regras sobre os dados fictícios, não de um modelo de linguagem. */
 window.VelaCopilot = (function () {
   var api = {};
-  var LEAF = '<svg viewBox="0 0 32 32"><path d="M16 5C10.5 10.5 9.5 18 16 27C22.5 18 21.5 10.5 16 5Z" fill="#fff"/></svg>';
+  var LEAF = '<svg class="vs" viewBox="0 0 432.7 432.7" aria-hidden="true"><use href="#vela-s"/></svg>';
 
   function answers(D) {
     var K = VelaKPI, R = K.risk, F = K.forecast, Rz = K.results, P = K.portfolio;
@@ -12,7 +12,7 @@ window.VelaCopilot = (function () {
         a: 'Hoje a Vela liga todo dia para eles, marca teleconsulta em até 24 h e avisa a família. Com a rede da Avena dá para ir além:<ol>' +
           '<li><b>Visita de enfermagem em casa</b> para os 11 com remédio em falta, em até 48 h.</li>' +
           '<li><b>Entrega automática de remédio</b> quando a retirada atrasar 2 dias, sem esperar a ligação.</li>' +
-          '<li><b>Cardiologista em 7 dias</b> para os 9 com insuficiência cardíaca e rotina mudando.</li></ol>Quer que eu monte essas regras para a aprovação do médico do plano?' },
+          '<li><b>Cardiologista em 7 dias</b> para os 9 com insuficiência cardíaca e rotina mudando.</li></ol>Quer que eu monte essas regras de cuidado?' },
       { k: ['melhor dos ' + R.medium], q: 'Como podemos cuidar melhor dos ' + R.medium + ' idosos de risco médio?',
         a: 'É a faixa onde mais gente sobe para o risco alto. Três ideias com a rede da Avena:<ol>' +
           '<li><b>Revisão de remédios por farmacêutico</b> para os 33 com remédio atrasado.</li>' +
@@ -49,7 +49,7 @@ window.VelaCopilot = (function () {
   function mount(root, D) {
     var A = answers(D);
     function find(q) { return A.filter(function (x) { return x.q === q; })[0]; }
-    var GREET = 'Olá, Carla. Pergunte sobre risco, previsão, pacientes ou resultados da carteira.';
+    var GREET = 'Olá! Pergunte sobre risco, previsão, pacientes ou resultados da carteira.';
     var chats = [
       { id: 1, title: 'Carteira hoje', when: 'agora', msgs: [] },
       { id: 2, title: 'Onda de calor amanhã', when: '08:12', msgs: [['me', 'O que a Vela vai fazer na onda de calor?'], ['bot', find('O que a Vela vai fazer na onda de calor?').a]] },

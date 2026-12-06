@@ -4,8 +4,6 @@
   var app = document.getElementById('app');
   var toastEl = document.getElementById('toast');
 
-  document.getElementById('user-name').textContent = D.user.name;
-  document.getElementById('user-role').textContent = D.user.role;
   document.getElementById('nav-count').textContent = D.totals.followed.toLocaleString('pt-BR');
 
   /* ---------- utilidades ---------- */
@@ -32,13 +30,17 @@
   var ICON = {
     plano: '<svg viewBox="0 0 24 24"><path d="M4 19.5h16"/><path d="M6.5 16V11M11 16V6.5M15.5 16v-4M20 16V8.5"/></svg>',
     medico: '<svg viewBox="0 0 24 24"><path d="M6 3.5v5a4 4 0 0 0 8 0v-5"/><path d="M10 12.5v2.5a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg>',
+    vela: '<svg viewBox="0 0 432.7 432.7" class="vm-vs"><use href="#vela-s"/></svg>',
     familia: '<svg viewBox="0 0 24 24"><circle cx="8" cy="7.5" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M2.8 19.5c.6-3.4 2.6-5.3 5.2-5.3s4.6 1.9 5.2 5.3M13.6 19.5c.5-2.6 1.8-4 3.4-4s2.9 1.4 3.4 4"/></svg>'
   };
+  var USER_IC = '<svg viewBox="0 0 24 24" class="ui-ic"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1-3.6 3.7-5.5 7-5.5s6 1.9 7 5.5"/></svg>';
   var VIEWS = {
-    plano: { name: 'Plano de saúde', who: 'Gestão da carteira · Carla Mendes', brand: ['Avena Saúde', 'Cuidado em Casa'], user: ['CM', D.user.name, D.user.role], href: '#/' },
-    medico: { name: 'Médico da família', who: 'Dra. Helena Prado · rede Avena', brand: ['Dra. Helena Prado', 'Médica de família · rede Avena'], user: ['HP', 'Dra. Helena Prado', 'Médica de família'], href: '#/medico/maria-souza',
+    vela: { name: 'Vela', who: 'Central da operação · todos os planos', brand: ['Vela', 'Central da operação'], user: ['RV', 'Rafaela Vidal', 'Operação Vela'], href: '#/vela',
+      nav: [['#/vela', 'Central da operação', 'vela', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'], ['#/vela/acoes', 'Ações', 'acoes', '<svg viewBox="0 0 24 24"><path d="M4 7h11"/><path d="m12 4 3 3-3 3"/><path d="M20 17H9"/><path d="m12 14-3 3 3 3"/></svg>']] },
+    plano: { name: 'Plano de saúde', who: 'Gestão da carteira · equipe do plano', brand: ['Seu plano de saúde', 'Cuidado em Casa'], user: [USER_IC, D.user.name, D.user.role], href: '#/' },
+    medico: { name: 'Médico da família', who: 'Médico da família · rede do plano', brand: ['Médico da família', 'Rede do plano'], mark: ICON.medico, user: [USER_IC, 'Médico da família', 'Rede do plano'], href: '#/medico/maria-souza',
       nav: [['#/medico/maria-souza', 'Consulta de hoje · Maria', 'medico', '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>']] },
-    familia: { name: 'Família', who: 'Ana, filha da Maria · sem login', brand: ['Família Souza', 'Acompanhando a Maria'], user: ['AS', 'Ana Souza', 'Filha da Maria'], href: '#/familia/maria-souza',
+    familia: { name: 'Família', who: 'Ana, filha da Maria · sem login', brand: ['Família Souza', 'Acompanhando a Maria'], mark: '<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg>', user: ['AS', 'Ana Souza', 'Filha da Maria'], href: '#/familia/maria-souza',
       nav: [['#/familia/maria-souza', 'Como está a mãe', 'familia', '<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg>']] }
   };
   var curView = '';
@@ -46,10 +48,14 @@
     document.body.dataset.view = v;
     if (v === curView) return; curView = v;
     var V = VIEWS[v];
-    document.querySelector('.plan-name').textContent = V.brand[0];
+    var pm = document.querySelector('.plan-mark');
+    pm.innerHTML = v === 'vela' ? '<svg viewBox="0 0 432.7 432.7" class="vs"><use href="#vela-s"/></svg>' : (V.mark || '');
+    pm.classList.toggle('pm-empty', v === 'plano');
+    if (v === 'vela') document.querySelector('.plan-name').innerHTML = '<svg class="vl" viewBox="0 0 1361.9 418.8" role="img" aria-label="Vela"><use href="#vela-logo"/></svg>';
+    else document.querySelector('.plan-name').textContent = V.brand[0];
     document.querySelector('.plan-sub').textContent = V.brand[1];
     document.getElementById('view-name').textContent = V.name;
-    document.getElementById('user-ini').textContent = V.user[0];
+    document.getElementById('user-ini').innerHTML = V.user[0];
     document.getElementById('user-name').textContent = V.user[1];
     document.getElementById('user-role').textContent = V.user[2];
     document.getElementById('nav').innerHTML = V.nav ? V.nav.map(function (n) {
@@ -66,12 +72,29 @@
     viewMenu.className = 'vmenu';
     viewMenu.innerHTML = '<div class="vmenu-t">Ver a plataforma como</div>' + Object.keys(VIEWS).map(function (k) {
       return '<a href="' + VIEWS[k].href + '" class="' + (k === curView ? 'on' : '') + '"><span class="vm-i">' + ICON[k] + '</span><span><b>' + VIEWS[k].name + '</b><small>' + VIEWS[k].who + '</small></span></a>';
-    }).join('') + '<div class="vmenu-f">Demonstração: as três visões mostram a mesma idosa, a Maria Souza.</div>';
+    }).join('') + '<div class="vmenu-f">Demonstração: plano, médico e família mostram a mesma idosa, a Maria Souza. A Vela vê todos os planos.</div>';
     document.body.appendChild(viewMenu); document.body.classList.add('vm-open');
     viewMenu.addEventListener('click', function (ev) { if (ev.target.closest('a')) closeViewMenu(); });
   });
   document.addEventListener('mousedown', function (e) { if (viewMenu && !viewMenu.contains(e.target) && !e.target.closest('#view-btn')) closeViewMenu(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeViewMenu(); });
+
+  /* modo noturno: fica salvo no navegador */
+  function setThemeLabel() {
+    var dark = document.documentElement.dataset.theme === 'dark';
+    var lbl = document.getElementById('theme-lbl'); if (lbl) lbl.textContent = dark ? 'Modo claro' : 'Modo noturno';
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (b) { b.setAttribute('aria-label', dark ? 'Modo claro' : 'Modo noturno'); });
+  }
+  document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      var dark = document.documentElement.dataset.theme !== 'dark';
+      if (dark) document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
+      try { localStorage.setItem('vela-theme', dark ? 'dark' : 'light'); } catch (er) {}
+      setThemeLabel();
+    });
+  });
+  setThemeLabel();
 
   document.querySelectorAll('[data-soon]').forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); toast(a.dataset.soon + ': fora desta demonstração.'); });
@@ -133,7 +156,7 @@
       '<div class="pcx-in"><img src="assets/fotos/' + p.id + '.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pcx-ini">' + initials(p.name) + '</span>' +
       '<span class="pcx-shade"></span>' +
       '<div class="pcx-top"><span class="pcx-st st-' + p.status + '"><i></i>' + D.statuses[p.status] + '</span>' +
-      '<span class="pcx-risk"><b>' + p.risk + '%</b><small>' + (p.delta >= 3 ? '↑ era ' + p.prev + '%' : p.delta <= -3 ? '↓ era ' + p.prev + '%' : 'estável') + '</small></span></div>' +
+      '<span class="pcx-risk"><b><em>' + BAND[band(p.risk)] + ' ·</em> ' + p.risk + '%</b><small>' + (p.delta >= 3 ? '↑ era ' + p.prev + '%' : p.delta <= -3 ? '↓ era ' + p.prev + '%' : 'estável') + '</small></span></div>' +
       '<div class="pcx-info"><div class="pcx-name">' + esc(p.name) + '</div><div class="pcx-meta">' + meta(p) + '</div>' +
       '<div class="pcx-bar"><span style="width:' + p.risk + '%"></span></div>' +
       '<div class="pcx-more"><div><div class="pcx-facts"><span><i class="rdot rd-' + r[1] + '"></i>Rotina ' + r[0].toLowerCase() + '</span><span>Contato ' + p.checkins + ' de 7 dias</span></div>' +
@@ -150,7 +173,7 @@
       '<td class="r">' + p.age + '</td>' +
       '<td>' + esc(p.hood) + '<span class="mut"> · ' + D.regions[p.region].replace('Zona ', '') + '</span></td>' +
       '<td class="mut">' + p.conds.map(function (c) { return D.condShort[c]; }).join(', ') + '</td>' +
-      '<td><span class="mini"><b>' + p.risk + '%</b><span class="bar"><i style="width:' + p.risk + '%;background:' + BCOL[b] + '"></i></span></span></td>' +
+      '<td><span class="mini"><b>' + BAND[b] + ' · ' + p.risk + '%</b><span class="bar"><i style="width:' + p.risk + '%;background:' + BCOL[b] + '"></i></span></span></td>' +
       '<td>' + trend(p).replace('class="tr', 'style="margin:0" class="tr') + '</td>' +
       '<td>' + status(p) + '</td>' +
       '<td><span class="st"><i class="rdot rd-' + r[1] + '"></i>' + r[0] + '</span></td>' +
@@ -305,15 +328,25 @@
     var was = document.body.dataset.page;
     var mv = h.match(/^#\/(familia|medico)\/([\w-]+)/);
     var pv = mv && D.patients.filter(function (x) { return x.id === mv[2]; })[0];
-    applyView(pv && canOpen(pv.id) ? mv[1] : 'plano');
-    if (pv && canOpen(pv.id)) {
+    if (h.indexOf('#/vela') !== 0) applyView(pv && canOpen(pv.id) ? mv[1] : 'plano');
+    if (h.indexOf('#/vela') === 0) {
+      applyView('vela');
+      if (h.indexOf('#/vela/acoes') === 0) { document.body.dataset.page = 'acoes'; setNav('acoes'); VelaAcoes.render(app, toast, 'vela'); }
+      else { document.body.dataset.page = 'vela'; setNav('vela'); VelaCentral.render(app, toast); }
+      window.scrollTo(0, 0);
+    } else if (pv && canOpen(pv.id)) {
       document.body.dataset.page = mv[1];
       VelaViews[mv[1] === 'familia' ? 'family' : 'doctor'](app, pv, VelaPatient.detail(pv.id), toast);
       window.scrollTo(0, 0);
     } else if (p && canOpen(p.id)) {
       document.body.dataset.page = 'paciente';
-      setNav(lastPage === 'inicio' ? 'inicio' : 'pacientes');
-      VelaPatient.render(app, p, D, toast, lastPage === 'inicio' ? ['#/', 'Home'] : ['#/pacientes', 'Pacientes']);
+      setNav(lastPage === 'inicio' ? 'inicio' : lastPage === 'acoes' ? 'acoes' : 'pacientes');
+      VelaPatient.render(app, p, D, toast, lastPage === 'inicio' ? ['#/', 'Home'] : lastPage === 'acoes' ? ['#/acoes', 'Ações'] : ['#/pacientes', 'Pacientes']);
+    } else if (h.indexOf('#/acoes') === 0) {
+      document.body.dataset.page = lastPage = 'acoes';
+      setNav('acoes');
+      VelaAcoes.render(app, toast, 'plano');
+      window.scrollTo(0, 0);
     } else if (h.indexOf('#/resultados') === 0) {
       document.body.dataset.page = lastPage = 'resultados';
       setNav('resultados');

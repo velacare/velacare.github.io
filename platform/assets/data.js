@@ -134,7 +134,7 @@
   window.VELA = {
     plan: { name: 'Avena Saúde', product: 'Cuidado em Casa' },
     today: { label: 'qua, 5 dez 2035', day: 5, month: 11, year: 2035 },
-    user: { name: 'Carla Mendes', role: 'Coordenadora de cuidado · enfermeira' },
+    user: { name: 'Funcionária do plano', role: 'Gestão da carteira' },
     // Carteira inteira. Os cards mostram a primeira página (16 pacientes); todas as telas batem com estes totais.
     totals: { followed: 1312, green: 1141, amber: 139, red: 32, perPage: 16, segments: { post: 64, alone: 402, moved: 46 } },
     city: 'São Paulo',

@@ -1,0 +1,116 @@
+/* Plataforma Vela (demo): versão de celular. Os mesmos arquivos e os mesmos dados; abaixo de 760 px a tela se reorganiza.
+   - a barra lateral vira barra de abas embaixo, e a marca do plano sobe para uma barra fixa no topo;
+   - as colunas viram uma pilha;
+   - tabelas rolam para o lado;
+   - o Especialista e o menu de visões abrem como folha de baixo para cima. */
+@media (max-width:760px){
+  html{-webkit-text-size-adjust:100%}
+  body{overflow-x:hidden}
+
+  /* ---------- topo: marca do plano ---------- */
+  .side-brand{position:fixed;top:0;left:0;right:0;z-index:31;height:56px;padding:0 16px;gap:10px;
+    background:rgba(248,247,244,.86);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border-bottom:1px solid var(--line)}
+  .side-brand .lbl{opacity:1!important}
+  .plan-mark{width:30px;height:30px;border-radius:8px}
+
+  /* ---------- embaixo: abas ---------- */
+  .side,.side:hover,body.vm-open .side{top:auto;bottom:0;left:0;right:0;width:auto;height:calc(64px + env(safe-area-inset-bottom));flex-direction:row;align-items:stretch;
+    padding:6px 8px env(safe-area-inset-bottom);border-right:0;border-top:1px solid var(--line);box-shadow:0 -10px 30px -20px rgba(60,30,50,.35);
+    background:rgba(243,238,231,.97);-webkit-backdrop-filter:none;backdrop-filter:none;transform:none;filter:none}
+  .side::before{display:none}
+  .side-foot,.side-sec{display:none}
+  .side-nav{flex-direction:row;flex:1;gap:4px}
+  .side-nav a{flex:1;height:auto;flex-direction:column;justify-content:center;gap:3px;padding:4px 2px;font-size:10.5px}
+  .side-nav a .lbl{opacity:1!important;font-size:10.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .side-nav a .count{display:none}
+  .side-nav svg{width:20px;height:20px}
+  .side-view{order:2;width:auto;height:auto;margin:0;flex:0 0 64px;flex-direction:column;justify-content:center;gap:3px;padding:4px 2px;background:none!important;box-shadow:none!important}
+  .side-view .lbl{opacity:1!important;align-items:center}
+  .side-view .lbl small{display:none}
+  .side-view .lbl b{font-size:10.5px;font-weight:500;color:var(--ink-2);max-width:60px;overflow:hidden;text-overflow:ellipsis}
+  .side-view .vcv{display:none}
+  .vmenu{left:8px;right:8px;top:auto;bottom:calc(74px + env(safe-area-inset-bottom));width:auto}
+
+  /* ---------- página ---------- */
+  .main-col{margin-left:0}
+  main,body[data-view="familia"] main{padding:76px 16px 100px!important;max-width:none}
+  .demo-note{padding:0 16px calc(84px + env(safe-area-inset-bottom))}
+  .ph{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:18px}
+  .ph h1,body .ph h1{font-size:28px;line-height:1.08}
+  .ph p{font-size:13.5px}
+  .ph-act{width:100%;flex-wrap:wrap}
+  .eb{font-size:9.5px}
+  .box{padding:16px}
+  .box-h{flex-direction:column;align-items:flex-start;gap:10px}
+  .box h2{font-size:17px}
+
+  /* colunas de vidro: pilha, a de cima já aberta */
+  .kp,.kp.five{flex-direction:column;min-height:0;padding:8px;gap:8px}
+  .kc{flex:none!important;width:auto!important;min-height:0}
+  .kc-v{padding-top:12px}
+  .kc-v strong,.kp.five .kc-v strong{font-size:34px}
+  .kp-glow{display:none}
+
+  /* grades viram uma coluna */
+  .hm-row,.hm-3,.rs-row,.rs-3,.cv-row,.cv-3,.dr-row,.dr-3,.rp-2,.pv-grid,.pv-grid.cols-2,.pv-grid.cols-3-1{grid-template-columns:minmax(0,1fr)!important}
+  .hx,.hx.five,.strip,.fc-stats,.rp-kpis{grid-template-columns:1fr 1fr}
+  .tr-grid{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:1fr;gap:6px}
+  .flow>i,.flow>span:empty{display:none}
+
+  /* tabelas rolam para o lado */
+  .tbl{min-width:620px}
+  .box:has(.tbl),.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+  /* pacientes */
+  .tools .segs,.filters{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  .tools .segs::-webkit-scrollbar,.filters::-webkit-scrollbar{display:none}
+  .seg,.segs button,.segs a{white-space:nowrap}
+  .grid{grid-template-columns:1fr!important;gap:12px}
+  .pcx-in{aspect-ratio:5/4}
+  .pcx-more{display:none}
+
+  /* ficha do idoso */
+  .pv-hero{grid-template-columns:1fr;gap:14px;padding:16px}
+
+  .pv-tabs{top:56px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px}
+  .pv-tabs button{white-space:nowrap;flex:0 0 auto}
+
+  /* médico */
+  .dr-bar>*:last-child:not(.fm-logo){display:none}
+  .dr-bar-t{font-size:9.5px}
+  .dr-head{grid-template-columns:1fr;gap:14px;padding:16px}
+  .dr-id h1{font-size:30px}
+
+  /* família: um celular embaixo do outro */
+  .fam-kpi{width:100%}
+  .fam-kpi div{padding:10px 12px;flex:1}
+  .fam-kpi b{font-size:15px}
+  .fam-stage{flex-direction:column;align-items:center;gap:36px;padding:10px 0 20px}
+  .fam-stage:before{width:100%}
+  .ph-cap:nth-child(2){margin-top:0}
+  .phone{width:min(340px,calc(100vw - 32px))}
+
+  /* Especialista: botão acima das abas, conversa em tela cheia */
+  .cp{right:14px;bottom:calc(78px + env(safe-area-inset-bottom))}
+  .cp-panel{position:fixed;left:8px;right:8px;top:64px;bottom:calc(74px + env(safe-area-inset-bottom));width:auto;height:auto}
+  .cp-side{display:none}
+  .cp.open .cp-bar{display:none}
+
+  /* central da Vela */
+  .cv-evh{flex-wrap:wrap;row-gap:0}
+  .cv-filt{overflow-x:auto;max-width:100%}
+
+  /* ações: o quadro rola para o lado, uma coluna por vez */
+  .ac-board{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:8px -16px 0;padding:0 16px 6px;scrollbar-width:none}
+  .ac-board::-webkit-scrollbar{display:none}
+  .ac-col{flex:0 0 82%;scroll-snap-align:start}
+  .ac-named{height:46px}
+  .ac-days{gap:2px;height:64px}
+  .ac-axis span:nth-child(2){display:none}
+  .ac-pf{width:100%;overflow-x:auto}
+
+  /* relatório */
+  .rp-overlay{padding:0}
+  .rp-page{margin:0!important;border-radius:0!important;padding:22px 18px!important}
+}

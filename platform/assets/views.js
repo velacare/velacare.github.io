@@ -47,7 +47,7 @@ window.VelaViews = (function () {
     /* ---------- WhatsApp ---------- */
     var wa =
       '<div class="phone wa"><div class="ph-notch"></div><div class="ph-screen">' + SB +
-      '<div class="wa-top"><span class="wa-back">‹</span><span class="wa-av"><i></i></span><div class="wa-who"><b>Vela · cuidado da Maria</b><small id="wa-st">online</small></div>' +
+      '<div class="wa-top"><span class="wa-back">‹</span><span class="wa-av"><svg class="vs" viewBox="0 0 432.7 432.7" aria-hidden="true"><use href="#vela-s"/></svg></span><div class="wa-who"><b>Vela · cuidado da Maria</b><small id="wa-st">online</small></div>' +
       '<span class="wa-ic">' + IC.video + '</span></div>' +
       '<div class="wa-body" id="wa-body">' +
       '<div class="wa-day">Domingo</div>' +
@@ -68,7 +68,7 @@ window.VelaViews = (function () {
     /* ---------- app da família ---------- */
     var app2 =
       '<div class="phone fa"><div class="ph-notch"></div><div class="ph-screen" id="fa-screen">' + SB +
-      '<div class="fa-top"><span class="fa-logo"><i></i>Vela <small>Família</small></span><span class="fa-bell">' + IC.bell + '<i></i></span></div>' +
+      '<div class="fa-top"><span class="fa-logo"><svg class="vl" viewBox="0 0 1361.9 418.8" role="img" aria-label="Vela"><use href="#vela-logo"/></svg><small>Família</small></span><span class="fa-bell">' + IC.bell + '<i></i></span></div>' +
 
       '<div class="fa-hero"><img src="assets/fotos/' + p.id + '.jpg" alt=""><span class="fa-shade"></span>' +
       '<span class="fa-pill"><i></i>Precisa de atenção</span>' +
@@ -211,14 +211,14 @@ window.VelaViews = (function () {
 
     app.innerHTML =
       '<div class="dr">' +
-      '<div class="dr-bar"><span class="fm-logo"><i></i>Vela</span><span class="dr-bar-t">Resumo clínico para a consulta</span>' +
-      '<span class="dr-who"><span class="initials">HP</span><span><b>Dra. Helena Prado</b><small>Médica de família · rede Avena</small></span></span></div>' +
+      '<div class="dr-bar"><span class="fm-logo"><svg class="vl" viewBox="0 0 1361.9 418.8" role="img" aria-label="Vela"><use href="#vela-logo"/></svg></span><span class="dr-bar-t">Resumo clínico para a consulta</span>' +
+      '<span class="dr-who"><span class="initials"><svg viewBox="0 0 24 24" class="ui-ic"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1-3.6 3.7-5.5 7-5.5s6 1.9 7 5.5"/></svg></span><span><b>Médico da família</b><small>Rede do plano</small></span></span></div>' +
 
       '<header class="dr-head">' + photo(p.id, 'dr-av') +
       '<div class="dr-id"><span class="eb">Teleconsulta hoje às 14h30 · pedida pela Vela às 07:45</span><h1>Maria <em>Souza</em></h1>' +
       '<p>79 anos · feminino · Mooca, São Paulo · mora sozinha · filha Ana é o contato autorizado</p>' +
       '<div class="tags"><span>Insuficiência cardíaca (FEVE 38%)</span><span>Diabetes tipo 2</span><span>Hipertensão</span><span>Sem alergias conhecidas</span></div></div>' +
-      '<div class="dr-risk"><span class="mono">Risco de internação · 30 dias</span><strong>72%</strong><small>era 18% há 7 dias</small>' +
+      '<div class="dr-risk"><span class="mono">Risco de internação · 30 dias</span><strong><em>Alto ·</em> 72%</strong><small>era 18% há 7 dias</small>' +
       '<button class="btn dark" id="join"><svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="12.5" height="11" rx="2"/><path d="M15.5 10.5l5-3v9l-5-3z"/></svg>Entrar na teleconsulta</button></div>' +
       '</header>' +
 

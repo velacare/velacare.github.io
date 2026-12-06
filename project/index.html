@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vela · O projeto</title>
+<meta name="description" content="Vela, uma empresa de 2035: o problema, o público, a solução, por que 2035, o produto, o modelo de negócio, o mercado e as avenidas de crescimento.">
+<link rel="icon" href="../assets/ds/logo/vela-simbolo-vigilia.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/ds/tokens.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+html{font-optical-sizing:auto}
+body{background:var(--color-bg);color:var(--color-text);font-family:var(--font-sans);font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+
+/* atmosfera */
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.glow i{position:absolute;border-radius:50%;filter:blur(100px);transition:transform 1.2s var(--ease)}
+.glow i:nth-child(1){width:620px;height:620px;background:var(--v-dusk-1);top:-220px;right:-160px;opacity:.22;transform:translate(calc(var(--gx,0)*-60px),0)}
+.glow i:nth-child(2){width:560px;height:560px;background:var(--v-dusk-2);bottom:-260px;left:-200px;opacity:.26;transform:translate(calc(var(--gx,0)*80px),0)}
+.glow i:nth-child(3){width:420px;height:420px;background:var(--v-dusk-3);top:30%;right:18%;opacity:.28;transform:translate(calc(var(--gx,0)*-120px),0)}
+
+/* palco 16:9 que escala para a tela */
+.stage{position:absolute;left:50%;top:50%;width:1440px;height:810px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center;z-index:1}
+.slide{position:absolute;inset:0;padding:70px 76px 86px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(48px);transition:opacity .55s var(--ease),transform .7s var(--ease),visibility 0s linear .7s}
+.slide.back{transform:translateX(-48px)}
+.slide.cur{opacity:1;visibility:visible;transform:none;transition:opacity .55s var(--ease),transform .7s var(--ease),visibility 0s}
+.slide.night{background:var(--color-night);color:var(--color-night-text)}
+
+/* moldura fixa */
+.chrome{position:absolute;left:0;right:0;z-index:5;display:flex;align-items:center;padding:0 76px;pointer-events:none}
+.chrome a,.chrome button{pointer-events:auto}
+.chrome.t{top:0;height:62px}
+.chrome.b{bottom:0;height:76px;gap:20px}
+.chrome .logo{transition:opacity var(--dur-2)}
+.chrome .logo img{height:24px;display:block}
+body.nologo .chrome .logo{opacity:0;pointer-events:none}
+.chrome .sec{margin-left:auto;font-family:var(--font-mono);font-size:12.5px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--color-muted)}
+.chrome .home{margin-left:24px;font-family:var(--font-mono);font-size:12.5px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--color-muted);text-decoration:none}
+.chrome .home:hover{color:var(--color-brand-strong)}
+.dots{display:flex;gap:6px;align-items:center}
+.dots button{width:9px;height:9px;border-radius:9px;border:none;background:var(--color-line-strong);cursor:pointer;transition:width var(--dur-2) var(--ease),background var(--dur-2)}
+.dots button:hover{background:var(--v-plum-400)}
+.dots button.act{width:28px;background:var(--color-brand)}
+.count{font-family:var(--font-mono);font-size:14px;color:var(--color-muted);min-width:70px}
+.count b{color:var(--color-text);font-weight:500}
+.navb{margin-left:auto;display:flex;gap:8px}
+.navb button{width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px var(--color-line-strong),var(--shadow-1);color:var(--color-text);cursor:pointer;display:grid;place-items:center;transition:background var(--dur-1),box-shadow var(--dur-1),transform var(--dur-1)}
+.navb button:hover{background:var(--color-brand);color:#fff;box-shadow:none}
+.navb button:active{transform:scale(.94)}
+.navb button:disabled{opacity:.35;pointer-events:none}
+.navb svg{width:19px;height:19px}
+body.dark .chrome .sec,body.dark .count,body.dark .chrome .home{color:var(--color-night-muted)}
+body.dark .count b{color:#fff}
+body.dark .dots button{background:var(--color-night-line)}
+body.dark .dots button.act{background:var(--v-plum-300)}
+body.dark .navb button{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px var(--color-night-line)}
+body.dark .navb button:hover{background:var(--color-brand)}
+.chrome .logo .l2{display:none}
+body.dark .chrome .logo .l1{display:none}
+body.dark .chrome .logo .l2{display:block}
+.prog{position:absolute;left:0;top:0;height:3px;background:var(--color-brand);z-index:6;transition:width .6s var(--ease)}
+
+/* tipografia de slide */
+.label{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--color-brand-strong);margin-bottom:12px}
+.label b{font-weight:500;color:var(--color-muted)}
+.label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--color-brand)}
+h1{font-size:72px;font-weight:500;line-height:1.02;letter-spacing:var(--ls-display)}
+h2{font-size:46px;font-weight:500;line-height:1.06;letter-spacing:var(--ls-h2)}
+h1 span,h2 span{color:var(--type-emph-color)}
+h3{font-size:23px;font-weight:500;letter-spacing:var(--ls-h3);line-height:var(--lh-title)}
+.lead{font-size:19px;line-height:1.45;color:var(--color-text-2);max-width:50ch}
+.sub{font-size:16px;color:var(--color-muted)}
+.src{margin-top:10px;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.02em;color:var(--color-faint)}
+.sh{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:end;margin-bottom:24px}
+.sh h2{max-width:22ch}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.k{font-family:var(--font-mono);font-size:12.5px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--color-muted)}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:var(--radius-pill);white-space:nowrap}
+.chip.today{background:var(--color-sunk);color:var(--color-text-2);box-shadow:inset 0 0 0 1px var(--color-line-strong)}
+.chip.prev{background:#fff;color:var(--color-brand-strong);box-shadow:inset 0 0 0 1px var(--v-plum-300)}
+.chip.prem{background:var(--color-brand-soft);color:var(--color-brand-strong);box-shadow:inset 0 0 0 1px var(--color-brand-tint)}
+.chip.prem::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--color-brand)}
+.chip.meta{background:var(--color-night);color:#fff}
+.risk{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;padding:4px 11px;border-radius:var(--radius-pill);white-space:nowrap}
+.risk::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.risk.hi{background:var(--risk-high-bg);color:var(--risk-high-ink)}
+.risk.md{background:var(--risk-med-bg);color:var(--risk-med-ink)}
+.risk.lo{background:var(--risk-low-bg);color:var(--risk-low-ink)}
+
+/* vidro */
+.glass{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--radius-xl);background:var(--glass-bg);border:var(--glass-border);box-shadow:var(--shadow-glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:transform var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease),background var(--dur-2) var(--ease)}
+.glass::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--glass-ribs);opacity:.45;pointer-events:none}
+.glass::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(207,123,200,.26),transparent 60%);transition:opacity var(--dur-2) var(--ease)}
+.glass.lift:hover{transform:translateY(-4px);background:var(--glass-bg-on);box-shadow:var(--shadow-glass-up)}
+.glass:hover::after{opacity:1}
+.darkbox{border-radius:var(--radius-xl);background:var(--color-night);color:var(--color-night-text)}
+
+.btn{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 24px;border-radius:var(--btn-radius);font-size:17px;font-weight:500;text-decoration:none;transition:background var(--dur-1),box-shadow var(--dur-1)}
+.btn svg{width:17px;height:17px;transition:transform var(--dur-2) var(--ease)}
+.btn:hover svg{transform:translate(2px,-2px)}
+.btn.pri{background:var(--btn-primary-bg);color:#fff}
+.btn.pri:hover{background:var(--btn-primary-bg-hover)}
+.btn.line{box-shadow:var(--btn-line);color:var(--color-text);background:rgba(255,255,255,.5)}
+.btn.line:hover{box-shadow:var(--btn-line-hover)}
+
+/* entrada dos elementos a cada slide */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.slide.cur .rv{opacity:1;transform:none;transition-delay:.15s}
+.slide.cur .rv.d1{transition-delay:.25s}.slide.cur .rv.d2{transition-delay:.35s}.slide.cur .rv.d3{transition-delay:.45s}.slide.cur .rv.d4{transition-delay:.55s}
+/* blocos que entram um a um, a cada clique */
+.frag{opacity:.0;transform:translateY(22px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.frag.on{opacity:1;transform:none}
+
+/* ---------- 1 CAPA */
+.cv{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative}
+.cv-logos{display:flex;align-items:center;gap:28px}
+.cv-logos .vl{height:52px;display:block}
+.cv-logos .x{width:1px;height:46px;background:var(--color-line-strong)}
+.norte{display:flex;align-items:center;min-height:52px}
+.norte img{height:52px;display:block}
+.norte .nt{display:flex;flex-direction:column;line-height:1.1;font-family:var(--font-mono);font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--color-text-2)}
+.norte .nt b{font-family:var(--font-sans);font-weight:500;font-size:26px;letter-spacing:-.02em;text-transform:none;color:var(--color-text)}
+.norte.ok .nt{display:none}
+.cv h1{margin-top:70px;font-size:96px}
+.cv .lead{margin-top:26px;font-size:23px;max-width:40ch}
+.cv-meta{margin-top:auto;display:flex;gap:28px;font-family:var(--font-mono);font-size:13px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--color-muted)}
+.cv-mark{position:absolute;right:30px;top:46%;width:300px;transform:translateY(-50%);opacity:.9}
+
+/* ---------- 2 SUMÁRIO */
+.toc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;flex:1;min-height:0;align-content:center}
+.toc button{text-align:left;border:none;cursor:pointer;padding:24px 24px 22px;min-height:178px;display:flex;flex-direction:column;background:var(--glass-bg)}
+.toc .n{font-family:var(--font-mono);font-size:15px;color:var(--color-brand-strong);letter-spacing:.06em}
+.toc h3{margin-top:auto;font-size:26px}
+.toc p{margin-top:6px;font-size:16px;line-height:1.35;color:var(--color-muted)}
+.toc button:hover .n{color:var(--color-brand)}
+
+/* ---------- 3 PROBLEMA: cadeia */
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.ch{position:relative;padding:22px 22px 18px;display:flex;flex-direction:column;overflow:visible}
+.ch:not(:last-child)::after{content:"→";position:absolute;right:-26px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--color-brand)}
+.ch .n{margin-top:10px;font-size:52px;font-weight:500;letter-spacing:var(--ls-kpi);line-height:1;white-space:nowrap}
+.ch .n small{font-size:.42em;letter-spacing:-.02em;color:var(--color-muted)}
+.ch p{margin-top:12px;font-size:17px;line-height:1.4;color:var(--color-text-2)}
+.ch .src{margin-top:auto;padding-top:12px;font-size:11.5px;line-height:1.4;color:var(--color-faint)}
+.mini{display:flex;align-items:flex-end;gap:4px;height:46px;margin-top:12px}
+.mini i{flex:1;background:var(--v-plum-200);border-radius:3px 3px 1px 1px;height:0;transition:height .9s var(--ease)}
+.mini i:first-child{background:var(--v-plum-400)}.mini i:last-child{background:var(--color-brand)}
+.mini-l{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11.5px;color:var(--color-muted);margin-top:4px}
+.concl{margin-top:22px;padding:20px 28px;display:flex;gap:22px;align-items:center}
+.concl .k{color:var(--color-night-brand);flex:none}
+.concl p{font-size:21px;line-height:1.35;color:#fff}
+.concl p span{color:var(--color-night-muted)}
+
+/* ---------- 4 PROBLEMA: semana */
+.wk{padding:20px 24px 18px}
+.wk-h{display:flex;justify-content:space-between;align-items:baseline}
+.wk-g{margin-top:14px;display:grid;grid-template-columns:150px repeat(7,1fr);gap:7px;align-items:stretch}
+.wk-g .rl{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--color-muted);display:flex;align-items:center}
+.wk-g .d{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--color-muted);text-align:center}
+.wk-g .sig{min-height:104px;border-radius:var(--radius-md);border:1px dashed var(--color-line-strong);background:rgba(255,255,255,.55);padding:10px;font-size:16px;line-height:1.25;color:var(--color-text-2);display:flex;flex-direction:column;justify-content:flex-end;opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.wk-g .sig small{display:block;font-family:var(--font-mono);font-size:11px;color:var(--color-faint);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
+.wk-g .pl{height:42px;border-radius:var(--radius-md);background:var(--color-sunk);display:grid;place-items:center;font-family:var(--font-mono);font-size:12.5px;color:var(--color-faint)}
+.wk-g .sig.bill{border:none;background:var(--risk-high-bg);color:var(--risk-high-ink);font-weight:500}
+.wk-g .sig.bill small{color:var(--risk-high-ink)}
+.wk-g .pl.bill{background:var(--risk-high);color:#fff;font-weight:500}
+.why3{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.why3>div{padding:16px 20px}
+.why3 b{display:block;font-weight:500;font-size:19px}
+.why3 b em{font-style:normal;font-family:var(--font-mono);font-size:13px;color:var(--color-brand-strong);margin-right:8px}
+.why3 p{margin-top:4px;font-size:16px;line-height:1.38;color:var(--color-text-2)}
+
+/* ---------- 5 PÚBLICO */
+.aud{display:grid;grid-template-columns:1fr 1.45fr;gap:18px}
+.funnel{padding:24px;display:flex;flex-direction:column;gap:10px}
+.fl{border-radius:var(--radius-md);padding:14px 18px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.fl .v{font-size:30px;font-weight:500;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.fl .t{font-size:16px;opacity:.9;text-align:right;line-height:1.25}
+.fl.a{background:var(--color-sunk)}
+.fl.b{background:var(--v-plum-100);margin-right:5%}
+.fl.c{background:var(--v-plum-200);margin-right:10%}
+.fl.d{background:var(--color-brand);color:#fff;margin-right:15%}
+.funnel .src{margin-top:4px}
+.roles{display:flex;flex-direction:column;gap:12px}
+.role{padding:16px 22px;display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start}
+.role .k{color:var(--color-brand-strong);padding-top:5px;line-height:1.35}
+.role h3{font-size:21px}
+.role p{margin-top:3px;font-size:16.5px;line-height:1.4;color:var(--color-text-2)}
+.role.main{background:var(--color-night);color:var(--color-night-text);border:none}
+.role.main::before{opacity:.05}
+.role.main .k{color:var(--color-night-brand)}
+.role.main h3{color:#fff}
+.role.main p{color:var(--color-night-muted)}
+
+/* ---------- 6 SOLUÇÃO */
+.sol{display:grid;grid-template-columns:1fr 70px 1.25fr 70px 1fr;align-items:stretch}
+.side{padding:22px 24px}
+.side h3{margin-top:6px;font-size:24px}
+.side ul{margin-top:12px;list-style:none;display:grid;gap:7px}
+.side li{display:flex;gap:10px;font-size:16.5px;line-height:1.35;color:var(--color-text-2)}
+.side li::before{content:"";flex:none;margin-top:8px;width:7px;height:7px;border-radius:50%;background:var(--color-line-strong)}
+.side li.y::before{background:var(--color-brand)}
+.side li.n::before{background:var(--risk-high)}
+.arw{position:relative}
+.arw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.flow{fill:none;stroke:var(--color-brand);stroke-width:1.8;stroke-dasharray:4 8;animation:dash 1.6s linear infinite}
+.flow.r{animation-direction:reverse}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.vela-c{padding:22px 26px;background:var(--color-night);color:var(--color-night-text);border-radius:var(--radius-xl);box-shadow:var(--shadow-3);position:relative}
+.vela-c .top{display:flex;align-items:center;gap:12px}
+.vela-c .top img{width:30px}
+.vela-c .top .k{color:var(--color-night-brand)}
+.vela-c ol{margin-top:14px;list-style:none;display:grid;gap:12px;counter-reset:s}
+.vela-c li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px;font-size:16.5px;line-height:1.38;color:var(--color-night-muted)}
+.vela-c li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--color-brand);color:#fff;font-family:var(--font-mono);font-size:13px;display:grid;place-items:center}
+.vela-c li b{color:#fff;font-weight:500}
+.prop{margin-top:18px;padding:18px 28px;border-radius:var(--radius-xl);background:var(--color-brand-soft);border:var(--ai-border);display:flex;gap:28px;align-items:center}
+.prop q{display:block;font-size:22px;line-height:1.3;letter-spacing:-.02em;font-weight:500;quotes:none;flex:1}
+.prop q span{color:var(--color-brand-strong)}
+.rules{display:flex;flex-wrap:wrap;gap:7px;max-width:520px;justify-content:flex-end}
+.rules span{font-size:14.5px;padding:5px 12px;border-radius:var(--radius-pill);background:rgba(255,255,255,.75);color:var(--color-text-2);box-shadow:inset 0 0 0 1px var(--color-brand-tint)}
+
+/* ---------- 7 POR QUE 2035 */
+.why{display:grid;gap:7px}
+.wrow{display:grid;grid-template-columns:190px 1fr 1fr;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-surface);box-shadow:var(--shadow-hair);transition:box-shadow var(--dur-2) var(--ease)}
+.wrow:hover{box-shadow:0 0 0 1px var(--color-brand-tint),var(--shadow-2)}
+.wrow>div{padding:9px 16px}
+.wrow .kk{font-weight:500;font-size:17px;display:flex;flex-direction:column;gap:1px;background:var(--color-paper);justify-content:center;line-height:1.2}
+.wrow .kk small{font-family:var(--font-mono);font-size:11px;color:var(--color-faint);font-weight:400;letter-spacing:.03em}
+.wrow .c{font-size:15.5px;line-height:1.33;color:var(--color-text-2);display:flex;gap:12px;align-items:center}
+.wrow .c .chip{flex:none;min-width:92px;justify-content:center}
+.wrow .c.f{background:linear-gradient(90deg,rgba(252,230,249,0),rgba(252,230,249,.6))}
+.whyhead{display:grid;grid-template-columns:190px 1fr 1fr;padding:0 0 8px}
+.whyhead span{padding:0 16px;font-family:var(--font-mono);font-size:12.5px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--color-muted)}
+
+/* ---------- 8 LINHA DO TEMPO */
+.tl2{display:grid;grid-template-columns:120px repeat(6,1fr);gap:12px;row-gap:0}
+.tl2 .rl{font-family:var(--font-mono);font-size:12.5px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--color-muted);padding-top:16px}
+.tl2 .it{padding:14px 14px 12px;border-radius:var(--radius-md);font-size:15.5px;line-height:1.36;color:var(--color-text-2);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.tl2 .w{background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px var(--color-line)}
+.tl2 .v{background:var(--color-brand-soft);box-shadow:inset 0 0 0 1px var(--color-brand-tint);color:var(--v-plum-900)}
+.tl2 .yr{position:relative;padding:20px 0 16px;font-size:34px;font-weight:500;letter-spacing:-.04em;color:var(--color-brand-strong)}
+.tl2 .yr::before{content:"";position:absolute;left:0;top:42px;width:12px;height:12px;border-radius:50%;background:var(--color-bg);box-shadow:inset 0 0 0 2px var(--color-brand);transform:translate(-28px,0)}
+.tl2 .axis{grid-column:2/-1;height:2px;background:var(--color-line);position:relative;margin-top:-1px}
+.tl2 .axis::after{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--color-brand);transition:width 2s var(--ease) .3s}
+.slide.cur .tl2 .axis::after{width:100%}
+.legend2{margin-top:18px;display:flex;gap:18px;align-items:center;font-size:15px;color:var(--color-muted)}
+.legend2 span{display:inline-flex;gap:8px;align-items:center}
+
+/* ---------- 9 ONTOLOGIA (slide inteiro na noite) */
+.slide.onto-s{padding:68px 64px 80px}
+.onto-s::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(760px 420px at 50% 52%,rgba(142,56,137,.42),transparent 70%),radial-gradient(500px 300px at 92% 100%,rgba(242,172,186,.12),transparent 70%)}
+.onto-s{isolation:isolate}
+.ohead{display:flex;justify-content:space-between;align-items:flex-start;gap:32px}
+.ohead .label{color:var(--color-night-brand);margin-bottom:8px}
+.ohead .label::before{background:var(--v-plum-300)}
+.ohead .label b{color:var(--color-night-muted)}
+.ohead h2{color:#fff;font-size:38px}
+.ohead h2 span{color:var(--type-emph-color-night)}
+.ohead .def{margin-top:8px;font-size:16.5px;color:var(--color-night-muted);max-width:60ch}
+.ocap{min-height:96px;max-width:50ch;font-size:17px;line-height:1.4;color:var(--color-night-text);padding:14px 18px;border-radius:var(--radius-lg);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--color-night-line);flex:none}
+.ocap b{color:var(--v-plum-300);font-weight:500;display:block;font-family:var(--font-mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+#onto{display:block;flex:1;min-height:0;width:100%;margin-top:6px}
+#onto text{font-family:var(--font-sans)}
+#onto .mono{font-family:var(--font-mono)}
+#onto .path{fill:none;stroke:rgba(241,233,238,.14);stroke-width:1.3}
+#onto .path.hot{stroke:rgba(234,170,227,.6)}
+#onto .node rect{fill:rgba(255,255,255,.05);stroke:rgba(241,233,238,.2)}
+#onto .node.hot rect{fill:rgba(207,123,200,.18);stroke:rgba(234,170,227,.75)}
+#onto .node text{fill:var(--color-night-text);font-size:17.5px}
+#onto .node .s{fill:var(--color-night-muted);font-size:12px;font-family:var(--font-mono);letter-spacing:.04em}
+#onto .edge{stroke:rgba(234,170,227,.22);stroke-width:1}
+#onto .edge.hot{stroke:rgba(234,170,227,.85)}
+#onto .on circle{fill:var(--v-plum-900);stroke:rgba(234,170,227,.45);stroke-width:1;transition:fill .3s,stroke .3s}
+#onto .on.hot circle{fill:var(--v-plum-600);stroke:#fff}
+#onto .on text{fill:var(--color-night-text);font-family:var(--font-mono);letter-spacing:.02em}
+#onto .loopline{fill:none;stroke:rgba(234,170,227,.32);stroke-width:1.3;stroke-dasharray:3 6}
+.steps{display:flex;gap:8px;align-items:center}
+.steps button{font-family:var(--font-mono);font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;padding:10px 18px;border-radius:var(--radius-pill);border:1px solid var(--color-night-line);background:transparent;color:var(--color-night-muted);cursor:pointer;transition:all var(--dur-1)}
+.steps button:hover{color:#fff;border-color:var(--v-plum-400)}
+.steps button.act{background:var(--color-brand);border-color:var(--color-brand);color:#fff}
+.steps .h{margin-left:auto;font-size:15px;color:var(--color-night-muted)}
+
+/* ---------- 10 CAMADAS */
+.layers{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
+.layer{flex:1;border-radius:var(--radius-xl);padding:16px 22px;display:grid;grid-template-columns:290px 1fr;gap:22px;align-items:center;position:relative}
+.layer.empty{box-shadow:inset 0 0 0 1.5px var(--color-line-strong)}
+.layer.l1{background:var(--front-1);color:var(--front-1-ink)}
+.layer.l2{background:var(--front-2);color:var(--front-2-ink)}
+.layer.l3{background:var(--front-3);color:var(--front-3-ink)}
+.layer .n{font-family:var(--font-mono);font-size:12.5px;letter-spacing:var(--ls-label);text-transform:uppercase;opacity:.75}
+.layer h3{margin-top:4px;font-size:27px}
+.layer .what{margin-top:4px;font-size:16px;line-height:1.35;opacity:.85}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mods>div{padding:12px 14px;border-radius:var(--radius-md);background:rgba(255,255,255,.5);height:100%}
+.layer.l3 .mods>div{background:rgba(255,255,255,.07)}
+.mods b{display:block;font-weight:500;font-size:17.5px}
+.mods span{display:block;margin-top:3px;font-size:15px;line-height:1.36;opacity:.85}
+.slot{position:absolute;inset:0;border-radius:var(--radius-xl);box-shadow:inset 0 0 0 1.5px var(--color-line);pointer-events:none}
+
+/* ---------- 11 CASO */
+.case{padding:18px 24px}
+.ct{display:grid;grid-template-columns:118px 1fr 1.45fr 150px;column-gap:18px}
+.ct>div{padding:7px 0;border-top:1px solid var(--color-line);font-size:15.5px;line-height:1.38;color:var(--color-text-2)}
+.ct .hd{border-top:none;padding-top:0;font-family:var(--font-mono);font-size:12px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--color-muted)}
+.ct .w{font-family:var(--font-mono);font-size:14px;color:var(--color-brand-strong)}
+.ct b{font-weight:500;color:var(--color-text)}
+.ct .rk{display:flex;align-items:flex-start}
+.outc{margin-top:8px;display:grid;grid-template-columns:1.3fr 1fr auto;gap:28px;align-items:center;padding-top:10px;border-top:1px solid var(--color-line-strong)}
+.cost .r{display:grid;grid-template-columns:110px 1fr 120px;gap:12px;align-items:center;font-size:15px;color:var(--color-text-2);margin-top:6px}
+.cost .bar{height:14px;border-radius:7px;background:var(--color-sunk);overflow:hidden}
+.cost .bar i{display:block;height:100%;border-radius:7px;width:0;transition:width 1.2s var(--ease) .5s}
+.slide.cur .cost .bar i{width:var(--w)}
+.cost .r b{font-family:var(--font-mono);font-weight:500;color:var(--color-text);text-align:right}
+.learn{font-size:16px;line-height:1.4;color:var(--color-text-2)}
+.learn b{font-weight:500;color:var(--color-text)}
+
+/* ---------- 12 MODELO */
+.payer{padding:14px 22px;display:flex;gap:18px;align-items:center;margin-bottom:16px}
+.payer .k{color:var(--color-night-brand);flex:none}
+.payer p{font-size:17px;color:var(--color-night-muted)}
+.payer p b{color:#fff;font-weight:500}
+.eq{display:grid;grid-template-columns:1fr 46px 1fr 46px 1fr;align-items:stretch}
+.op{display:grid;place-items:center;font-size:34px;font-weight:500;color:var(--color-brand)}
+.rule{padding:20px 22px;display:flex;flex-direction:column}
+.rule .k{color:var(--color-brand-strong)}
+.rule .v{margin-top:8px;font-size:40px;font-weight:500;letter-spacing:-.04em;line-height:1.05}
+.rule .v small{font-size:16px;letter-spacing:0;color:var(--color-muted);font-weight:400}
+.rule p{margin-top:8px;font-size:16.5px;line-height:1.4;color:var(--color-text-2)}
+.rule .ex{margin-top:auto;padding-top:12px;border-top:1px dashed var(--color-line-strong);font-family:var(--font-mono);font-size:13.5px;line-height:1.45;color:var(--color-text-2)}
+.rule .ex em{font-style:normal;color:var(--color-muted);display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.tiers{margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tiers div{display:flex;flex-direction:column;font-size:14px;line-height:1.2;padding:7px 10px;border-radius:var(--radius-sm);background:var(--color-brand-soft);color:var(--color-brand-strong)}
+.tiers div:nth-child(2){background:var(--v-plum-200)}
+.tiers div:nth-child(3){background:var(--v-plum-300);color:var(--v-plum-900)}
+.tiers b{font-family:var(--font-mono);font-weight:500;font-size:22px}
+.res{margin-top:16px;display:flex;gap:16px;align-items:center}
+.res .bar{flex:1;height:44px;border-radius:var(--radius-md);overflow:hidden;display:flex;font-size:15px}
+.res .bar i{display:flex;align-items:center;padding:0 14px;font-style:normal;color:#fff;white-space:nowrap}
+.res .pil{flex:none;max-width:420px;font-size:15px;line-height:1.38;color:var(--color-muted)}
+.res .pil b{color:var(--color-text-2);font-weight:500}
+
+/* ---------- 13 SIMULADOR */
+.sim{padding:22px 32px;display:grid;grid-template-columns:.9fr 1.2fr;gap:44px;flex:1;min-height:0}
+.sim h3{font-size:22px}
+.sim .pct{margin-top:14px;display:flex;align-items:baseline;gap:14px}
+.sim .pct output{font-size:100px;font-weight:500;letter-spacing:var(--ls-kpi);line-height:1;color:var(--color-brand-strong)}
+.sim .pct span{font-size:17px;color:var(--color-muted);max-width:17ch;line-height:1.35}
+.range{position:relative;margin-top:34px}
+.range .band{position:absolute;top:50%;height:28px;transform:translateY(-50%);left:calc(3/8*100%);width:calc(1.5/8*100%);border-radius:6px;background:var(--color-brand-soft);box-shadow:inset 0 0 0 1px var(--color-brand-tint)}
+.range .band::after{content:"esperado: 3–4,5%";position:absolute;top:-24px;left:0;white-space:nowrap;font-family:var(--font-mono);font-size:12.5px;color:var(--color-brand-strong);letter-spacing:.04em;text-transform:uppercase}
+.range .trig{position:absolute;top:50%;height:28px;transform:translate(-50%,-50%);left:25%;width:2px;background:var(--color-text)}
+.range .trig::after{content:"gatilho 2%";position:absolute;top:32px;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:var(--font-mono);font-size:12.5px;color:var(--color-muted);letter-spacing:.04em;text-transform:uppercase}
+input[type=range]{position:relative;width:100%;-webkit-appearance:none;appearance:none;background:transparent;height:34px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:var(--color-line-strong)}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:var(--color-line-strong)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-13px;border-radius:50%;background:#fff;border:2px solid var(--color-brand);box-shadow:var(--shadow-2)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--color-brand);box-shadow:var(--shadow-2)}
+input[type=range]:focus-visible{outline:none}
+.ticks{display:flex;justify-content:space-between;margin-top:30px;font-family:var(--font-mono);font-size:13px;color:var(--color-faint)}
+.sizes{margin-top:22px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.sizes .sub{font-size:16px}
+.sizes button{font-size:16px;padding:7px 14px;border-radius:var(--radius-pill);border:none;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px var(--color-line-strong);color:var(--color-text-2);cursor:pointer}
+.sizes button.act{background:var(--color-text);color:#fff;box-shadow:none}
+.sim .assume{margin-top:18px;font-size:15.5px;line-height:1.42;color:var(--color-muted)}
+.sim .assume b{color:var(--color-text-2);font-weight:500}
+.out{display:flex;flex-direction:column}
+.out .row{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--color-line);font-size:18px;color:var(--color-text-2)}
+.out .row small{grid-column:1;font-family:var(--font-mono);font-size:13px;color:var(--color-muted);margin-top:1px}
+.out .row b{grid-row:1/3;grid-column:2;align-self:center;font-family:var(--font-mono);font-weight:500;color:var(--color-text);font-size:19px}
+.out .row.tot{border-bottom:none}
+.out .row.tot span{font-weight:500;color:var(--color-text)}
+.out .row.tot b{font-size:32px;color:var(--color-brand-strong)}
+.out .row.tot b.neg{color:var(--risk-high-ink)}
+.stack{margin-top:4px;height:30px;border-radius:var(--radius-md);background:var(--color-sunk);display:flex;overflow:hidden}
+.stack i{display:block;height:100%;transition:width .45s var(--ease)}
+.stack .fx{background:var(--color-text-2)}
+.stack .sf{background:var(--v-plum-400)}
+.stack .pl{background:var(--color-brand)}
+.legend{margin-top:7px;display:flex;gap:16px;font-size:14.5px;color:var(--color-muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.note{margin-top:10px;font-size:16px;line-height:1.35;padding:9px 14px;border-radius:var(--radius-md);background:var(--color-sunk);color:var(--color-text-2)}
+.note.hl{background:var(--color-brand-soft);color:var(--color-brand-strong)}
+.big2{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big2 div{padding:10px 16px;border-radius:var(--radius-md);background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px var(--color-line)}
+.big2 small{display:block;font-size:15px;color:var(--color-muted)}
+.big2 b{display:block;margin-top:2px;font-size:30px;font-weight:500;letter-spacing:-.03em}
+
+/* ---------- 14 MEDIÇÃO */
+.meas{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.mp{padding:22px 26px}
+.mp h3{font-size:22px}
+.mp h3 em{font-style:normal;font-family:var(--font-mono);font-size:14px;color:var(--color-brand-strong);margin-right:10px}
+.grp{margin-top:16px;display:grid;gap:12px}
+.grp .r{display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:center}
+.grp .r .t{font-size:16px;line-height:1.25;color:var(--color-text-2)}
+.grp .r .t b{display:block;font-weight:500;color:var(--color-text);font-size:17px}
+.grp .bar{position:relative;height:34px;border-radius:8px;background:transparent}
+.grp .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;width:0;transition:width 1.2s var(--ease) .4s;display:flex;align-items:center;justify-content:flex-end;padding-right:12px;font-style:normal;font-family:var(--font-mono);font-size:14px;color:#fff;white-space:nowrap}
+.slide.cur .grp .bar i{width:var(--w)}
+.grp .bar.cmp i{background:var(--color-text-2)}
+.grp .bar.vel i{background:var(--color-brand)}
+.grp .bar.vel::after{content:"";position:absolute;left:96.5%;right:0;top:0;bottom:0;border-radius:0 8px 8px 0;background:repeating-linear-gradient(135deg,var(--v-plum-300) 0 4px,var(--v-plum-100) 4px 8px)}
+.eqline{margin-top:14px;padding:12px 16px;border-radius:var(--radius-md);background:var(--color-brand-soft);font-size:17px;color:var(--color-brand-strong)}
+.eqline b{font-family:var(--font-mono);font-weight:500}
+.mp ul{margin-top:12px;list-style:none;display:grid;gap:7px}
+.mp li{display:flex;gap:10px;font-size:16px;line-height:1.38;color:var(--color-text-2)}
+.mp li::before{content:"";flex:none;margin-top:8px;width:7px;height:7px;border-radius:50%;background:var(--color-brand)}
+.cal{margin-top:12px;display:grid;gap:0}
+.cal>div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--color-line)}
+.cal>div:first-child{border-top:none}
+.cal b{font-weight:500;font-size:17px}
+.cal span{font-size:16px;line-height:1.38;color:var(--color-text-2)}
+.jnote{margin-top:10px;font-size:15px;line-height:1.4;color:var(--color-muted)}
+.prot{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.prot .k{margin-right:6px}
+.prot span:not(.k){font-size:15px;padding:5px 12px;border-radius:var(--radius-pill);background:rgba(255,255,255,.8);color:var(--color-text-2);box-shadow:inset 0 0 0 1px var(--color-line-strong)}
+
+/* ---------- 15 MERCADO */
+.mk{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:center;flex:1;min-height:0}
+.mk svg{width:100%;height:auto}
+.mk circle{transition:transform 1.2s var(--ease);transform-box:view-box;transform-origin:150px 298px;transform:scale(0)}
+.slide.cur .mk circle{transform:scale(1)}
+.slide.cur .mk circle:nth-child(2){transition-delay:.25s}.slide.cur .mk circle:nth-child(3){transition-delay:.5s}
+.mrows{display:grid;gap:10px}
+.mrow{display:grid;grid-template-columns:250px 1fr;gap:22px;padding:14px 20px;align-items:center}
+.mrow .nm{display:flex;flex-direction:column;gap:2px}
+.mrow .nm .k{display:flex;align-items:center;gap:8px}
+.mrow .nm .k::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
+.mrow .nm b{font-size:32px;font-weight:500;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
+.mrow .nm span{font-size:15px;color:var(--color-muted)}
+.calc{font-size:15.5px;line-height:1.5;color:var(--color-text-2)}
+.calc code{font-family:var(--font-mono);font-size:14px;color:var(--color-text)}
+.calc .tot{font-weight:500;color:var(--color-text)}
+.base{margin-top:12px;font-size:15px;line-height:1.4;color:var(--color-muted)}
+.base b{color:var(--color-text-2);font-weight:500}
+
+/* ---------- 16 AVENIDAS */
+.avmap{position:relative;height:60px;flex:none}
+.avmap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.avmap .o{fill:none;stroke:var(--color-brand);stroke-width:1.6;stroke-dasharray:3 7;animation:dash 1.4s linear infinite reverse;opacity:.85}
+.coreN{position:absolute;left:50%;top:-8px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 20px 8px 12px;border-radius:var(--radius-pill);background:var(--color-night);color:#fff;box-shadow:var(--shadow-3);z-index:2;white-space:nowrap}
+.coreN img{width:26px}
+.coreN b{font-weight:500;font-size:16.5px}
+.coreN small{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-night-brand)}
+.avs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;flex:1;min-height:0}
+.avc{padding:18px 22px 14px;display:flex;flex-direction:column}
+.avc .top2{display:flex;justify-content:space-between;align-items:center}
+.avc .ord{font-family:var(--font-mono);font-size:13px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--color-brand-strong)}
+.avc .ico{width:40px;height:40px;border-radius:var(--radius-md);display:grid;place-items:center;background:var(--color-surface);box-shadow:var(--shadow-1);color:var(--color-brand);transition:background var(--dur-2),color var(--dur-2)}
+.avc:hover .ico{background:var(--color-brand);color:#fff}
+.avc .ico svg{width:20px;height:20px}
+.avc h3{margin-top:2px;font-size:28px}
+.avc .ben{margin-top:8px;padding:10px 12px;border-radius:var(--radius-md);background:var(--color-brand-soft);font-size:15.5px;line-height:1.36;color:var(--v-plum-900)}
+.avc .ben em{font-style:normal;display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--color-brand-strong);margin-bottom:2px}
+.avc dl{margin-top:6px}
+.avc dl div{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:7px 0;border-top:1px solid rgba(214,207,196,.7);font-size:15.5px;line-height:1.34}
+.avc dl div:first-child{border-top:none}
+.avc dt{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--color-muted);padding-top:3px}
+.avc dd{color:var(--color-text-2)}
+.avc .when{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:center;font-size:15.5px;color:var(--color-muted);border-top:1px solid rgba(214,207,196,.7)}
+.avc .when b{font-family:var(--font-mono);font-weight:500;font-size:17px;color:var(--color-brand-strong)}
+
+/* ---------- 17 FECHO */
+.end{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.end h2{font-size:96px;color:#fff;letter-spacing:var(--ls-display);line-height:1;max-width:none}
+.end h2 span{color:var(--type-emph-color-night)}
+.end .links{margin-top:44px;display:flex;gap:14px}
+.end .btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px var(--color-night-line)}
+.end .btn.line:hover{box-shadow:inset 0 0 0 1px var(--v-plum-300)}
+.end .elogo{margin-top:70px;height:34px;opacity:.95}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<main class="stage" id="stage">
+  <div class="prog" id="prog"></div>
+  <div class="chrome t">
+    <a class="logo" href="../case/" aria-label="Voltar ao case"><img class="l1" src="../assets/ds/logo/vela-logo-noite.svg" alt="Vela"><img class="l2" src="../assets/ds/logo/vela-logo-claro.svg" alt="Vela"></a>
+    <span class="sec" id="sec">O projeto</span>
+    <a class="home" href="../case/">← O case</a>
+  </div>
+
+  <!-- ===================================================== 1 CAPA -->
+  <section class="slide" data-sec="Case Compass" data-nologo="1">
+    <div class="cv">
+      <div class="cv-logos rv">
+        <img class="vl" src="../assets/ds/logo/vela-logo-noite.svg" alt="Vela">
+        <span class="x"></span>
+        <!-- logo da Norte: salve o arquivo como project/norte-compass.png; até lá aparece o nome em texto -->
+        <span class="norte" id="norte"><img src="norte-compass.png" alt="Norte Ventures · Compass" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"><span class="nt">Norte Ventures<b>Compass</b></span></span>
+      </div>
+      <h1 class="rv d1">Vela.<br><span>Uma empresa de 2035.</span></h1>
+      <p class="lead rv d2">IA que ajuda o plano de saúde a perceber cedo a piora do idoso de alto risco em casa e a resolver antes da internação.</p>
+      <div class="cv-meta rv d3"><span>Case Compass · Norte Ventures</span><span>João Sobreira</span><span>Dezembro de 2026</span></div>
+      <img class="cv-mark rv d2" src="../assets/ds/logo/vela-simbolo-vigilia.svg" alt="" aria-hidden="true">
+    </div>
+  </section>
+
+  <!-- ===================================================== 2 SUMÁRIO -->
+  <section class="slide" data-sec="Sumário">
+    <div class="sh"><div><span class="label rv">Sumário</span><h2 class="rv d1">O que vamos ver.</h2></div></div>
+    <div class="toc">
+      <button class="glass lift rv d1" data-go="3"><span class="n">01</span><h3>O problema</h3><p>Por que a internação do idoso aperta a margem do plano.</p></button>
+      <button class="glass lift rv d1" data-go="5"><span class="n">02</span><h3>Público-alvo</h3><p>Quem compra, quem usa e quem é acompanhado.</p></button>
+      <button class="glass lift rv d2" data-go="6"><span class="n">03</span><h3>A solução</h3><p>Como a Vela liga a casa à rede do plano.</p></button>
+      <button class="glass lift rv d2" data-go="7"><span class="n">04</span><h3>Por que 2035</h3><p>O que já existe e o que assumimos.</p></button>
+      <button class="glass lift rv d3" data-go="9"><span class="n">05</span><h3>O produto</h3><p>Ontologia, três camadas e um caso típico.</p></button>
+      <button class="glass lift rv d3" data-go="12"><span class="n">06</span><h3>Modelo de negócio</h3><p>Como cobramos, simulação e medição.</p></button>
+      <button class="glass lift rv d4" data-go="15"><span class="n">07</span><h3>Mercado</h3><p>Tamanho do mercado e como foi calculado.</p></button>
+      <button class="glass lift rv d4" data-go="16"><span class="n">08</span><h3>Avenidas de crescimento</h3><p>Hospitais, governo e famílias.</p></button>
+    </div>
+  </section>
+
+  <!-- ===================================================== 3 PROBLEMA: cadeia -->
+  <section class="slide" data-sec="01 · O problema" data-run="mini">
+    <div class="sh">
+      <div><span class="label rv">01 <b>· O problema</b></span><h2 class="rv d1">A internação mais cara <span>é a que ninguém viu chegar.</span></h2></div>
+      <p class="lead rv d2">A saúde suplementar tem 53 mi de beneficiários e gastou R$ 307 bi com assistência em 2025. Quatro forças apertam o plano ao mesmo tempo, e todas se somam no idoso.</p>
+    </div>
+    <div class="body">
+      <div class="chain">
+        <div class="ch glass rv d1"><span class="k">1 · Mais idosos</span><div class="n">8,8<small> mi</small></div><p>beneficiários com 59 anos ou mais. Crescem 3,1% ao ano, mais rápido que o resto da carteira.</p><div class="mini" id="mini"></div><div class="mini-l"><span>2026</span><span>11,6 mi em 2035</span></div><p class="src">IESS, ago/2026 · 2035: tendência (premissa)</p></div>
+        <div class="ch glass rv d2"><span class="k">2 · Preço travado</span><div class="n">59<small> anos</small></div><p>é a última faixa de reajuste por idade. Depois dela, o custo do idoso continua subindo e a mensalidade não acompanha.</p><p class="src">RN ANS 563/2022 · Estatuto da Pessoa Idosa</p></div>
+        <div class="ch glass rv d3"><span class="k">3 · Custo alto</span><div class="n">81,9<small>%</small></div><p>da receita dos planos vai para assistência (sinistralidade). Sobra pouco para absorver qualquer aumento de custo.</p><p class="src">FenaSaúde com dados da ANS, 1º sem. 2026</p></div>
+        <div class="ch glass rv d4"><span class="k">4 · Margem mínima</span><div class="n">0,6<small>%</small></div><p>de margem operacional sem o resultado financeiro. Com os juros, 3,2%. O lucro vem do caixa aplicado, não do cuidado.</p><p class="src">FenaSaúde com dados da ANS, 1º sem. 2026</p></div>
+      </div>
+      <div class="concl darkbox rv d4"><span class="k">Resultado</span><p>Cada internação de idoso que poderia ter sido resolvida em casa sai direto da margem. <span>E hoje o plano não tem como vê-la chegar.</span></p></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 4 PROBLEMA: por que ninguém vê -->
+  <section class="slide" data-sec="01 · O problema" data-run="week">
+    <div class="sh">
+      <div><span class="label rv">01 <b>· O problema</b></span><h2 class="rv d1">O idoso piora em casa por dias. <span>O plano só vê a conta.</span></h2></div>
+      <p class="lead rv d2">Os sinais aparecem, mas ficam espalhados entre a família, a farmácia, o relógio e a própria casa. Ninguém junta as peças a tempo.</p>
+    </div>
+    <div class="body">
+      <div class="wk glass rv d1">
+        <div class="wk-h"><h3>Exemplo típico: idosa de 79 anos, insuficiência cardíaca, mora sozinha</h3><span class="k">7 dias antes da internação</span></div>
+        <div class="wk-g" id="week">
+          <span></span><span class="d">Seg</span><span class="d">Ter</span><span class="d">Qua</span><span class="d">Qui</span><span class="d">Sex</span><span class="d">Sáb</span><span class="d">Dom</span>
+          <span class="rl">Quem percebeu</span>
+          <div class="sig"><small>A própria idosa</small>Tosse nova</div>
+          <div class="sig"><small>Relógio</small>Dormiu 4 horas</div>
+          <div class="sig"><small>Conta de luz</small>Luz acesa às 3h</div>
+          <div class="sig"><small>Farmácia</small>Diurético 9 dias atrasado</div>
+          <div class="sig"><small>Filha</small>“Quase não comeu”</div>
+          <div class="sig"><small>Cuidadora</small>“Falta de ar ao deitar”</div>
+          <div class="sig bill"><small>23:40</small>Pronto-socorro e internação</div>
+          <span class="rl">O que o plano viu</span>
+          <div class="pl">nada</div><div class="pl">nada</div><div class="pl">nada</div><div class="pl">nada</div><div class="pl">nada</div><div class="pl">nada</div><div class="pl bill">conta de ~R$ 20 mil</div>
+        </div>
+      </div>
+      <div class="why3">
+        <div class="glass rv d2"><b><em>1</em>Sinais espalhados</b><p>Cinco fontes diferentes, nenhuma ligada ao plano. Cada uma vê só um pedaço.</p></div>
+        <div class="glass rv d3"><b><em>2</em>Sem referência</b><p>Ninguém sabe o que é normal para aquela pessoa. Sozinho, nenhum sinal parece grave.</p></div>
+        <div class="glass rv d4"><b><em>3</em>Informação atrasada</b><p>O plano só recebe dado quando o atendimento vira conta. Aí já é tarde.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 5 PÚBLICO -->
+  <section class="slide" data-sec="02 · Público-alvo">
+    <div class="sh">
+      <div><span class="label rv">02 <b>· Público-alvo</b></span><h2 class="rv d1">Nosso cliente é o plano. <span>Nosso foco é o idoso que mais interna.</span></h2></div>
+      <p class="lead rv d2">1 em cada 10 idosos do plano é de alto risco. É um grupo pequeno, caro e previsível, e é por ele que começamos.</p>
+    </div>
+    <div class="body">
+      <div class="aud">
+        <div class="funnel glass rv d1">
+          <div class="fl a"><span class="v">53 mi</span><span class="t">beneficiários de planos</span></div>
+          <div class="fl b"><span class="v">11,6 mi</span><span class="t">idosos nos planos em 2035<br>(8,8 mi hoje)</span></div>
+          <div class="fl c"><span class="v">~1,1 mi</span><span class="t">idosos de alto risco<br>(~10% dos idosos)</span></div>
+          <div class="fl d"><span class="v">~R$ 33 bi</span><span class="t">por ano de custo<br>aos planos</span></div>
+          <p class="sub" style="margin-top:4px">Cada idoso de alto risco custa R$ 25–35 mil por ano. Cerca de 40% disso é internação.</p>
+          <p class="src">ANS · IESS · 2035 e custos: premissas da Vela</p>
+        </div>
+        <div class="roles">
+          <div class="role main glass rv d2"><span class="k">Quem compra<br>e paga</span><div><h3>Operadoras médias e autogestões</h3><p>Com 5 mil ou mais idosos de alto risco, margem apertada e sem programa próprio de cuidado em casa. Decidem a compra: diretoria médica e financeiro (atuário).</p></div></div>
+          <div class="role glass rv d3"><span class="k">Quem usa</span><div><h3>A equipe de cuidado do plano</h3><p>Enfermeiras coordenadoras. Trabalham por exceção: a IA resolve a rotina e a equipe cuida dos casos que precisam dela.</p></div></div>
+          <div class="role glass rv d4"><span class="k">Quem é<br>acompanhado</span><div><h3>O idoso de alto risco e a família</h3><p>59 anos ou mais, internado nos últimos 12 meses ou com 2+ doenças crônicas graves. Não paga nem instala nada.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 6 SOLUÇÃO -->
+  <section class="slide" data-sec="03 · A solução">
+    <div class="sh">
+      <div><span class="label rv">03 <b>· A solução</b></span><h2 class="rv d1">O plano pode agir, mas não vê. <span>A família vê, mas não pode agir.</span></h2></div>
+      <p class="lead rv d2">A Vela fica no meio: leva o que acontece em casa até a rede do plano, a tempo de resolver sem internação.</p>
+    </div>
+    <div class="body">
+      <div class="sol">
+        <div class="side glass rv d1">
+          <span class="k">O plano de saúde</span>
+          <h3>Pode agir. Não vê.</h3>
+          <ul><li class="y">Tem a rede: médicos, telemedicina, exames, farmácia, home care</li><li class="n">Só fica sabendo quando a conta chega</li><li class="n">Gerencia o custo, não o risco</li></ul>
+        </div>
+        <div class="arw rv d2" aria-hidden="true"><svg viewBox="0 0 70 200" preserveAspectRatio="none"><path class="flow r" d="M0 100 L70 100"/></svg></div>
+        <div class="vela-c rv d2">
+          <div class="top"><img src="../assets/ds/logo/vela-simbolo-claro.svg" alt=""><span class="k">O que a Vela faz</span></div>
+          <ol>
+            <li><span><b>Coleta os sinais da casa todo dia:</b> ligação da IA, WhatsApp, relógio, farmácia e dados do plano.</span></li>
+            <li><span><b>Compara com o normal de cada idoso</b> e calcula o risco de internação em 30 dias.</span></li>
+            <li><span><b>Aciona o recurso certo:</b> a IA resolve a rotina, a rede do plano resolve o resto.</span></li>
+          </ol>
+        </div>
+        <div class="arw rv d3" aria-hidden="true"><svg viewBox="0 0 70 200" preserveAspectRatio="none"><path class="flow r" d="M70 100 L0 100"/></svg></div>
+        <div class="side glass rv d3">
+          <span class="k">A família e a cuidadora</span>
+          <h3>Veem primeiro. Não podem agir.</h3>
+          <ul><li class="y">Percebem a tosse, o jantar recusado, a confusão</li><li class="n">Não sabem se é grave nem para quem ligar</li><li class="n">Cuidam sozinhas, sem apoio</li></ul>
+        </div>
+      </div>
+      <div class="prop rv d4">
+        <q>Ajudamos o plano a perceber cedo a piora do idoso de alto risco em casa e a resolver antes da internação. <span>Só ganhamos quando o plano gasta menos.</span></q>
+        <div class="rules"><span>Sem aparelho novo</span><span>Sem médico próprio</span><span>A rede é do plano</span><span>White label</span><span>A IA cita a fonte</span><span>Caso grave vai ao SAMU</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 7 POR QUE 2035: tabela -->
+  <section class="slide" data-sec="04 · Por que 2035">
+    <div class="sh" style="margin-bottom:18px">
+      <div><span class="label rv">04 <b>· Por que 2035</b></span><h2 class="rv d1">Cada peça já existe em 2026. <span>Em 2035, fica barata e regulada.</span></h2></div>
+      <p class="lead rv d2">À esquerda, o que já existe e dá para conferir. À direita, o que assumimos para 2035.</p>
+    </div>
+    <div class="body" style="justify-content:flex-start">
+      <div class="whyhead rv d1"><span>Peça</span><span>Hoje (dez/2026)</span><span>Premissa para 2035</span></div>
+      <div class="why">
+        <div class="wrow rv d1"><div class="kk">IA de voz<small>ligação 3x por semana</small></div><div class="c"><span class="chip today">Existe</span>Agentes de voz já fazem ligações de acompanhamento. Custo e qualidade ainda variam.</div><div class="c f"><span class="chip prem">Premissa</span>Ligação de rotina custa centavos. Fala e tosse viram sinal clínico confiável.</div></div>
+        <div class="wrow rv d2"><div class="kk">Relógio<small>o que o idoso já usa</small></div><div class="c"><span class="chip today">Existe</span>Apple Watch avisa sinais de hipertensão (FDA, set/2025), sem dar o número. Medir pressão ainda exige calibrar com manguito.</div><div class="c f"><span class="chip prem">Premissa</span>Relógio comum mede pressão com confiança, sem calibrar.</div></div>
+        <div class="wrow rv d2"><div class="kk">Open Energy<small>consumo de luz da casa</small></div><div class="c"><span class="chip today">Regra nova</span>ANEEL publicou as regras (RN 1.175, nov/2026): dados por API, com consentimento, em até 24 meses.</div><div class="c f"><span class="chip prem">Premissa</span>Com consentimento, o consumo mostra a rotina: hora de acordar, banho, madrugada.</div></div>
+        <div class="wrow rv d3"><div class="kk">IA que age<small>dentro de protocolos</small></div><div class="c"><span class="chip today">Piloto</span>Utah (EUA) autorizou IA a renovar receitas de doenças crônicas, com médico revisando (Doctronic, jan/2026).</div><div class="c f"><span class="chip prem">Premissa</span>A IA resolve casos de rotina dentro de protocolos. Pessoas cuidam das exceções.</div></div>
+        <div class="wrow rv d3"><div class="kk">Pagar por resultado<small>plano e fornecedor</small></div><div class="c"><span class="chip today">Piloto</span>ANS selecionou 20 projetos-piloto de remuneração por valor (edital de 2024). A Agenda 2026–28 prevê regras mínimas.</div><div class="c f"><span class="chip prem">Premissa</span>Contrato por resultado é comum. Economia auditada basta para assinar.</div></div>
+        <div class="wrow rv d4"><div class="kk">Idoso conectado<small>que responde</small></div><div class="c"><span class="chip today">Existe</span>59% dos idosos usam internet (TIC Domicílios 2025); 74,5% pela PNAD 2025.</div><div class="c f"><span class="chip prem">Premissa</span>Quem tem 60 hoje chega aos 70 usando áudio, vídeo e aplicativo.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 8 LINHA DO TEMPO -->
+  <section class="slide" data-sec="04 · Por que 2035">
+    <div class="sh">
+      <div><span class="label rv">04 <b>· Por que 2035</b></span><h2 class="rv d1">De 2026 a 2035: <span>o que muda e o que a Vela faz.</span></h2></div>
+      <p class="lead rv d2">Em cima, o mundo. Embaixo, a Vela. Cada item diz se é fato, cronograma oficial, premissa nossa ou meta.</p>
+    </div>
+    <div class="body">
+      <div class="tl2">
+        <span></span><div class="yr rv d1">2026</div><div class="yr rv d1">2027</div><div class="yr rv d2">2028</div><div class="yr rv d2">2030</div><div class="yr rv d3">2032</div><div class="yr rv d4">2035</div>
+        <span></span><div class="axis"></div>
+        <span class="rl" style="padding-top:26px">O mundo</span>
+        <div class="it w rv d1" style="margin-top:12px"><span class="chip today">Fato</span>ANEEL publica as regras do Open Energy. Utah libera IA para renovar receitas. ANS põe remuneração por valor na agenda.</div>
+        <div class="it w rv d1" style="margin-top:12px"><span class="chip prev">Previsto</span>Open Energy começa a liberar o acesso aos dados de consumo.</div>
+        <div class="it w rv d2" style="margin-top:12px"><span class="chip prev">Previsto</span>Dados de energia por API, com consentimento. ANS define regras mínimas de pagamento por valor.</div>
+        <div class="it w rv d2" style="margin-top:12px"><span class="chip prem">Premissa</span>Contrato por resultado vira prática comum entre planos e fornecedores.</div>
+        <div class="it w rv d3" style="margin-top:12px"><span class="chip prem">Premissa</span>Relógio comum mede pressão. IA resolve casos de rotina dentro de protocolos.</div>
+        <div class="it w rv d4" style="margin-top:12px"><span class="chip prem">Premissa</span>Ligação de IA custa centavos. O idoso conectado é a regra.</div>
+        <span class="rl" style="padding-top:22px">A Vela</span>
+        <div class="it v rv d2" style="margin-top:10px"><span class="chip today">Hoje</span>Desenho do produto, do modelo de cobrança e da medição.</div>
+        <div class="it v rv d2" style="margin-top:10px"><span class="chip meta">Meta</span>1º piloto: pós-alta, numa região de uma operadora.</div>
+        <div class="it v rv d3" style="margin-top:10px"><span class="chip meta">Meta</span>2–3 operadoras e o 1º resultado auditado.</div>
+        <div class="it v rv d3" style="margin-top:10px"><span class="chip meta">Meta</span>~10 operadoras. Success fee em escala.</div>
+        <div class="it v rv d4" style="margin-top:10px"><span class="chip meta">Meta</span>Open Energy entra como fonte de sinal.</div>
+        <div class="it v rv d4" style="margin-top:10px"><span class="chip meta">Meta</span>25 operadoras, ~150 mil idosos, ~R$ 70 mi por ano.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 9 PRODUTO: ontologia (slide inteiro) -->
+  <section class="slide night onto-s" data-sec="05 · O produto" data-run="onto" data-dark="1">
+    <div class="ohead rv">
+      <div>
+        <span class="label">05 <b>· O produto · Ontologia Vela</b></span>
+        <h2>Perceber, decidir, agir. <span>E aprender.</span></h2>
+        <p class="def">A ontologia é o mapa que liga sete conceitos: idoso, sinal, normal, risco, protocolo, rede e resultado. Exemplo: idosa de 79 anos, insuficiência cardíaca.</p>
+      </div>
+      <div class="ocap" id="cap"></div>
+    </div>
+    <svg id="onto" viewBox="0 0 1160 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Os sinais entram na ontologia da Vela, que escolhe uma ação; o resultado volta e a ontologia aprende."></svg>
+    <div class="steps rv d1" id="steps">
+      <button data-p="0" class="act">01 Perceber</button>
+      <button data-p="1">02 Decidir</button>
+      <button data-p="2">03 Agir</button>
+      <button data-p="3">04 Aprender</button>
+      <span class="h">Clique numa etapa ou passe o mouse numa fonte</span>
+    </div>
+  </section>
+
+  <!-- ===================================================== 10 PRODUTO: camadas (uma por clique) -->
+  <section class="slide" data-sec="05 · O produto">
+    <div class="sh" style="margin-bottom:18px">
+      <div><span class="label rv">05 <b>· O produto</b></span><h2 class="rv d1">Três camadas. <span>Sem aparelho novo, sem médico próprio.</span></h2></div>
+      <p class="lead rv d2">White label: o idoso fala com o próprio plano. A Vela trabalha por trás, usando a rede do plano.</p>
+    </div>
+    <div class="layers">
+      <div class="layer-w" style="position:relative;flex:1;display:flex"><span class="slot"></span>
+        <div class="layer l1 frag" style="flex:1">
+          <div><span class="n">Camada 01</span><h3>Monitoramento contínuo</h3><p class="what">Coleta sinais do idoso todos os dias, com consentimento.</p></div>
+          <div class="mods">
+            <div><b>Vela Voz</b><span>A IA liga 3x por semana e manda bom-dia diário no WhatsApp. Analisa fala, fôlego e tosse.</span></div>
+            <div><b>Canal da Família</b><span>Filha e cuidadora mandam áudio no WhatsApp. A IA transforma o relato em sinal.</span></div>
+            <div><b>Sinais da Casa</b><span>Relógio, celular, retirada na farmácia, dados do plano e consumo de energia (Open Energy).</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="layer-w" style="position:relative;flex:1;display:flex"><span class="slot"></span>
+        <div class="layer l2 frag" style="flex:1">
+          <div><span class="n">Camada 02</span><h3>Inteligência de risco</h3><p class="what">Transforma sinais em risco de internação, sempre com o porquê.</p></div>
+          <div class="mods">
+            <div><b>Ontologia Vela</b><span>Liga idoso, sinais, protocolos e rede do plano. Aprende a cada caso fechado.</span></div>
+            <div><b>O Normal de Cada Um</b><span>Compara cada idoso com o próprio histórico, não com a média.</span></div>
+            <div><b>Risco em 30 Dias</b><span>Baixo, médio ou alto, com a fonte de cada sinal citada.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="layer-w" style="position:relative;flex:1;display:flex"><span class="slot"></span>
+        <div class="layer l3 frag" style="flex:1">
+          <div><span class="n">Camada 03</span><h3>Ação orquestrada</h3><p class="what">Resolve antes da internação, pela IA ou pela rede do plano.</p></div>
+          <div class="mods">
+            <div><b>Vela Resolve · IA</b><span>Liga, orienta, confere o remédio e avisa a família.</span></div>
+            <div><b>Vela Orquestra · rede</b><span>Escolhe o melhor recurso: telemedicina, exame em casa, remédio, home care.</span></div>
+            <div><b>Pós-alta 30</b><span>Acompanha os 30 dias depois da alta. Caso grave vai direto ao SAMU.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 11 PRODUTO: caso típico -->
+  <section class="slide" data-sec="05 · O produto">
+    <div class="sh" style="margin-bottom:16px">
+      <div><span class="label rv">05 <b>· Na prática</b></span><h2 class="rv d1">Um caso típico: <span>resolvido em casa, sem internação.</span></h2></div>
+      <p class="lead rv d2">Idosa de 79 anos, insuficiência cardíaca, mora sozinha; a filha mora a 20 minutos. Caso ilustrativo, o mesmo da plataforma.</p>
+    </div>
+    <div class="body">
+      <div class="case glass rv d1">
+        <div class="ct">
+          <div class="hd">Quando</div><div class="hd">O que a Vela percebeu</div><div class="hd">O que a Vela fez</div><div class="hd">Risco em 30 dias</div>
+          <div class="w">Seg</div><div>Tosse nova na ligação. Filha: “comeu pouco”. Sono curto. Diurético 9 dias atrasado.</div><div>Juntou os sinais e comparou com o normal dela.</div><div class="rk"><span class="risk lo">Baixo · 18%</span></div>
+          <div class="w">Ter · 07:05</div><div>Padrão compatível com início de descompensação cardíaca, a confirmar por médico.</div><div><b>Vela Resolve:</b> a IA ligou, confirmou falta de ar ao deitar, orientou, conferiu o remédio e avisou a filha.</div><div class="rk"><span class="risk hi">Alto · 72%</span></div>
+          <div class="w">Ter · 09:00</div><div>Só a orientação não bastou.</div><div><b>Vela Orquestra:</b> comparou 5 opções da rede. Pronto-socorro custaria ~12x mais; home care, só no dia seguinte. Escolheu telemedicina + exame em casa.</div><div class="rk"><span class="risk hi">Alto · 72%</span></div>
+          <div class="w">Ter · 14:30</div><div>—</div><div>Consulta com a IA de copiloto, diurético ajustado e coleta em casa. Remédio entregue às 17:10.</div><div class="rk"><span class="risk hi">Alto · 72%</span></div>
+          <div class="w">Qua – Sex</div><div>Sinais voltam para a faixa normal dela.</div><div>Ligações em 24, 48 e 72 horas. Caso fechado no 3º dia.</div><div class="rk"><span class="risk md">Médio · 24%</span></div>
+        </div>
+        <div class="outc">
+          <div class="cost">
+            <span class="k">Custo para o plano</span>
+            <div class="r"><span>Com a Vela</span><span class="bar"><i style="--w:1.1%;background:var(--color-brand)"></i></span><b>~R$ 220</b></div>
+            <div class="r"><span>Sem a Vela</span><span class="bar"><i style="--w:100%;background:var(--risk-high)"></i></span><b>~R$ 20 mil</b></div>
+          </div>
+          <p class="learn"><b>O que a Vela aprendeu:</b> o padrão e a ação que funcionou entram na ontologia e melhoram o próximo caso. Sem a Vela = pronto-socorro + internação (estimativa).</p>
+          <a class="btn line" href="../platform/">Ver na plataforma <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 12 MODELO: como cobramos -->
+  <section class="slide" data-sec="06 · Modelo de negócio">
+    <div class="sh" style="margin-bottom:18px">
+      <div><span class="label rv">06 <b>· Modelo de negócio</b></span><h2 class="rv d1">Só ganhamos <span>quando o plano gasta menos.</span></h2></div>
+      <p class="lead rv d2">Três regras. O exemplo em cada uma usa economia de 3,5% sobre R$ 30 mil por idoso por ano.</p>
+    </div>
+    <div class="body">
+      <div class="payer darkbox rv d1"><span class="k">Quem paga</span><p><b>O plano de saúde.</b> O idoso e a família não pagam nada. A rede do plano não paga a Vela, e a Vela não ganha sobre o que o plano paga à rede.</p></div>
+      <div class="eq">
+        <div class="rule glass rv d1">
+          <span class="k">1 · Taxa fixa</span>
+          <div class="v">R$ 25 <small>/ idoso / mês</small></div>
+          <p>Por idoso acompanhado, sempre paga. Cobre a operação.</p>
+          <div class="ex"><em>Exemplo</em>R$ 25 × 12 = <b>R$ 300</b> por ano</div>
+        </div>
+        <div class="op rv d2">+</div>
+        <div class="rule glass rv d2">
+          <span class="k">2 · Success fee · só acima de 2%</span>
+          <div class="tiers"><div><span>Até 4%</span><b>15%</b></div><div><span>4% a 6%</span><b>25%</b></div><div><span>Acima de 6%</span><b>35%</b></div></div>
+          <p>Percentual sobre os reais economizados, por faixa de economia.</p>
+          <div class="ex"><em>Exemplo</em>3,5% × R$ 30 mil = R$ 1.050 economizados<br>15% × R$ 1.050 = <b>R$ 158</b></div>
+        </div>
+        <div class="op rv d3">≤</div>
+        <div class="rule glass rv d3">
+          <span class="k">3 · Teto</span>
+          <div class="v">50% <small>da economia</small></div>
+          <p>Taxa + success fee nunca passam da metade do que o plano economizou.</p>
+          <div class="ex"><em>Exemplo</em>R$ 300 + R$ 158 = R$ 458<br>= 44% de R$ 1.050 → <b>dentro do teto</b></div>
+        </div>
+      </div>
+      <div class="res rv d4">
+        <div class="bar"><i style="width:28.6%;background:var(--color-text-2)">Taxa R$ 300</i><i style="width:15%;background:var(--v-plum-400)">Fee R$ 158</i><i style="width:56.4%;background:var(--color-brand)">Fica com o plano: R$ 592 (56%)</i></div>
+        <p class="pil"><b>Piloto</b> (1º ano ou menos de 5 mil idosos): R$ 35 por idoso por mês, sem success fee; R$ 10 dos 35 dependem de metas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 13 MODELO: simulador -->
+  <section class="slide" data-sec="06 · Modelo de negócio">
+    <div class="sh" style="margin-bottom:16px">
+      <div><span class="label rv">06 <b>· Simule</b></span><h2 class="rv d1">Quanto o plano economiza. <span>Quanto a Vela ganha.</span></h2></div>
+      <p class="lead rv d2">Arraste a economia. Valores por idoso de alto risco por ano, com o cálculo de cada linha.</p>
+    </div>
+    <div class="sim glass rv d1" id="sim">
+      <div>
+        <h3>Economia sobre o custo do idoso</h3>
+        <div class="pct"><output id="pv">3,5%</output><span>de R$ 30 mil por idoso por ano</span></div>
+        <div class="range">
+          <div class="band"></div><div class="trig"></div>
+          <input type="range" id="pr" min="0" max="8" step="0.1" value="3.5" aria-label="Economia em porcentagem">
+        </div>
+        <div class="ticks"><span>0%</span><span>2%</span><span>4%</span><span>6%</span><span>8%</span></div>
+        <div class="sizes" id="sizes"><span class="sub" style="margin-right:4px">Tamanho do plano:</span><button data-n="1000">1.000</button><button data-n="5000" class="act">5.000</button><button data-n="20000">20.000</button><span class="sub">idosos</span></div>
+        <p class="assume"><b>Por que 3% a 4,5%:</b> a internação é ~40% do custo do idoso de alto risco. Com ~12% menos internações, a economia bruta é ~4,8%; tirando os serviços que a Vela aciona, sobra 3% a 4,5%.</p>
+      </div>
+      <div class="out">
+        <div class="row"><span>Economia do plano</span><small id="f-s">3,5% × R$ 30.000</small><b id="o-s">R$ 1.050</b></div>
+        <div class="row"><span>Vela · taxa fixa</span><small>R$ 25 × 12 meses</small><b id="o-f">R$ 300</b></div>
+        <div class="row"><span>Vela · success fee</span><small id="f-sf">15% × R$ 1.050</small><b id="o-sf">R$ 158</b></div>
+        <div class="row tot"><span>Fica com o plano</span><small>economia − taxa − success fee</small><b id="o-p">R$ 593</b></div>
+        <div class="stack" id="stack"><i class="fx"></i><i class="sf"></i><i class="pl"></i></div>
+        <div class="legend"><span style="--c:var(--color-text-2)">Taxa fixa</span><span style="--c:var(--v-plum-400)">Success fee</span><span style="--c:var(--color-brand)">Fica com o plano</span></div>
+        <div class="note" id="note"></div>
+        <div class="big2"><div><small id="o-pl-l">O plano fica com, por ano</small><b id="o-pl">R$ 3,0 mi</b></div><div><small>A Vela recebe, por ano</small><b id="o-v">R$ 2,3 mi</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 14 MODELO: como medimos -->
+  <section class="slide" data-sec="06 · Modelo de negócio">
+    <div class="sh" style="margin-bottom:18px">
+      <div><span class="label rv">06 <b>· Como medimos</b></span><h2 class="rv d1">A economia é medida, <span>não declarada pela Vela.</span></h2></div>
+      <p class="lead rv d2">Comparamos dois grupos de idosos com o mesmo perfil de risco. A diferença de custo é a economia.</p>
+    </div>
+    <div class="body">
+      <div class="meas">
+        <div class="mp glass rv d1">
+          <h3><em>1</em>Dois grupos, a mesma régua</h3>
+          <div class="grp">
+            <div class="r"><span class="t"><b>Grupo de comparação</b>regiões que a Vela ainda não atende</span><span class="bar cmp"><i style="--w:100%">R$ 30.000</i></span></div>
+            <div class="r"><span class="t"><b>Grupo Vela</b>mesmo perfil de risco</span><span class="bar vel"><i style="--w:96.5%">R$ 28.950</i></span></div>
+          </div>
+          <div class="eqline">Economia = <b>R$ 30.000 − R$ 28.950 = R$ 1.050</b> por idoso (3,5%) × idosos da Vela</div>
+          <ul>
+            <li>A Vela entra por ondas, região por região. Quem ainda não tem a Vela é o grupo de comparação.</li>
+            <li>Conta tudo o que o plano pagou, inclusive os serviços que a Vela acionou. Só a fatura da Vela fica de fora.</li>
+            <li>Custo ajustado pelo risco de cada idoso.</li>
+          </ul>
+        </div>
+        <div class="mp glass rv d2">
+          <h3><em>2</em>Quando medimos e cobramos</h3>
+          <div class="cal">
+            <div><b>Todo mês</b><span>A comparação aparece no painel do plano. Sem cobrança.</span></div>
+            <div><b>Todo trimestre</b><span>Cobrança do success fee sobre a economia acumulada no ano, 3 meses depois de o trimestre fechar.</span></div>
+            <div><b>Todo ano</b><span>O atuário do plano e um auditor independente conferem e ajustam.</span></div>
+          </div>
+          <p class="jnote">Por que olhar o acumulado: nos primeiros meses o custo sobe (mais telemedicina e exames) antes de cair. O plano não paga success fee antes de a economia aparecer.</p>
+        </div>
+      </div>
+      <div class="prot rv d3"><span class="k">Proteções do plano</span><span>Gatilho de 2%</span><span>Teto de 50%</span><span>Serviços entram no custo</span><span>Limite de serviços por idoso</span><span>Saída se ficar abaixo do gatilho</span></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 15 MERCADO -->
+  <section class="slide" data-sec="07 · Mercado">
+    <div class="sh" style="margin-bottom:16px">
+      <div><span class="label rv">07 <b>· Mercado</b></span><h2 class="rv d1">Tamanho do mercado em 2035, <span>conta por conta.</span></h2></div>
+      <p class="lead rv d2">Receita por idoso: R$ 300 de taxa + ~R$ 170 de success fee esperado (economia de 3% a 4,5%) = <b>~R$ 470 por ano</b>.</p>
+    </div>
+    <div class="mk">
+      <svg viewBox="0 0 300 300" class="rv d1" aria-hidden="true">
+        <circle cx="150" cy="150" r="148" fill="var(--v-plum-100)" stroke="var(--color-brand-tint)"/>
+        <circle cx="150" cy="222" r="76" fill="var(--v-plum-300)"/>
+        <circle cx="150" cy="270" r="28" fill="var(--color-brand)"/>
+      </svg>
+      <div>
+        <div class="mrows">
+          <div class="mrow glass rv d1" style="--c:var(--v-plum-100)">
+            <div class="nm"><span class="k">Mercado total</span><b>~R$ 1,7 bi / ano</b><span>todos os idosos dos planos</span></div>
+            <div class="calc">Alto risco: <code>1,1 mi × R$ 470 = R$ 520 mi</code><br>Crônicos graves sem internação recente: <code>2,3 mi × R$ 300 = R$ 690 mi</code> <span class="chip prem">20% dos idosos</span><br>Demais idosos, prevenção: <code>8,2 mi × R$ 60 = R$ 490 mi</code> <span class="chip prem">R$ 5 por mês</span><br><span class="tot">Total ≈ R$ 1,7 bi (faixa de R$ 1,5 a 2 bi)</span></div>
+          </div>
+          <div class="mrow glass rv d2" style="--c:var(--v-plum-300)">
+            <div class="nm"><span class="k">Mercado de entrada</span><b>~R$ 520 mi / ano</b><span>idosos de alto risco</span></div>
+            <div class="calc"><code>11,6 mi idosos × 10% de alto risco = 1,1 mi</code><br><code>1,1 mi × R$ 470 = R$ 520 mi por ano</code></div>
+          </div>
+          <div class="mrow glass rv d3" style="--c:var(--color-brand)">
+            <div class="nm"><span class="k">Meta da Vela em 2035</span><b>~R$ 70 mi / ano</b><span>~13% do mercado de entrada</span></div>
+            <div class="calc"><code>25 operadoras × ~6 mil idosos = ~150 mil idosos</code><br><code>150 mil × R$ 470 = ~R$ 70 mi por ano</code></div>
+          </div>
+        </div>
+        <p class="base rv d4"><b>Base:</b> 11,6 mi de idosos nos planos em 2035 (8,8 mi hoje, IESS, + 3,1% ao ano). <b>Para os planos:</b> economia possível de R$ 1 a 1,5 bi por ano (1,1 mi × R$ 30 mil × 3% a 4,5%).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 16 AVENIDAS -->
+  <section class="slide" data-sec="08 · Avenidas de crescimento">
+    <div class="sh" style="margin-bottom:18px">
+      <div><span class="label rv">08 <b>· Avenidas de crescimento</b></span><h2 class="rv d1">Quais avenidas de crescimento temos?</h2></div>
+      <p class="lead rv d2">O plano de saúde continua no centro. As três opções usam a mesma ontologia, que aprende com todos os clientes.</p>
+    </div>
+    <div class="avmap rv d1" aria-hidden="true">
+      <div class="coreN"><img src="../assets/ds/logo/vela-simbolo-claro.svg" alt=""><div><small>Hoje · B2B</small><b>Planos de saúde</b></div></div>
+      <svg viewBox="0 0 1288 60" preserveAspectRatio="none">
+        <path class="o" d="M644 26 C 644 46, 214 38, 214 60"/>
+        <path class="o" d="M644 26 L644 60"/>
+        <path class="o" d="M644 26 C 644 46, 1074 38, 1074 60"/>
+      </svg>
+    </div>
+    <div class="avs">
+      <div class="avc glass lift rv d2">
+        <div class="top2"><span class="ord">Opção 1 · B2B</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v16M2 21h20M12 8v5M9.5 10.5h5M10 21v-4h4v4"/></svg></span></div>
+        <h3>Hospitais</h3>
+        <div class="ben"><em>Benefício</em>Menos reinternação em 30 dias e alta mais segura para o idoso.</div>
+        <dl>
+          <div><dt>Quem paga</dt><dd>Hospitais com contrato por pacote ou resultado, e redes com plano próprio.</dd></div>
+          <div><dt>Vendemos</dt><dd>O Pós-alta 30, como ele já é.</dd></div>
+          <div><dt>Desafio</dt><dd>No pagamento por serviço, reinternar é receita para o hospital.</dd></div>
+        </dl>
+        <div class="when"><span>Quando</span><b>~2029</b></div>
+      </div>
+      <div class="avc glass lift rv d3">
+        <div class="top2"><span class="ord">Opção 2 · B2G</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6M5 10v9M19 10v9M9 10v9M15 10v9M3 21h18"/></svg></span></div>
+        <h3>Governo · SUS</h3>
+        <div class="ben"><em>Benefício</em>Menos internação e pronto-socorro no SUS, onde estão 3 em cada 4 idosos.</div>
+        <dl>
+          <div><dt>Quem paga</dt><dd>Prefeituras e estados, por idoso, com parte ligada a menos internações.</dd></div>
+          <div><dt>Vendemos</dt><dd>Monitoramento diário para a Saúde da Família, as UBS e o SAMU.</dd></div>
+          <div><dt>Desafio</dt><dd>Licitação, ciclo de 18–24 meses e orçamento que muda com a eleição.</dd></div>
+        </dl>
+        <div class="when"><span>Quando</span><b>~2031</b></div>
+      </div>
+      <div class="avc glass lift rv d4">
+        <div class="top2"><span class="ord">Opção 3 · B2C</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M12 17s-3-1.8-3-3.6A1.6 1.6 0 0 1 12 12a1.6 1.6 0 0 1 3 1.4C15 15.2 12 17 12 17z"/></svg></span></div>
+        <h3>Famílias</h3>
+        <div class="ben"><em>Benefício</em>Saber como o pai ou a mãe está todo dia, e o que fazer quando algo muda.</div>
+        <dl>
+          <div><dt>Quem paga</dt><dd>Os filhos, numa assinatura mensal.</dd></div>
+          <div><dt>Vendemos</dt><dd>Ligações da IA, Canal da Família e resumo semanal.</dd></div>
+          <div><dt>Desafio</dt><dd>Custo para conquistar cada família e nenhuma rede própria para agir.</dd></div>
+        </dl>
+        <div class="when"><span>Quando</span><b>~2033</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 17 FECHO -->
+  <section class="slide night" data-sec="Vela" data-dark="1" data-nologo="1">
+    <div class="end">
+      <h2 class="rv">Veja a Vela <span>funcionando.</span></h2>
+      <div class="links rv d1">
+        <a class="btn pri" href="../">Abrir o site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="btn line" href="../platform/">Abrir a plataforma <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+      <img class="elogo rv d2" src="../assets/ds/logo/vela-logo-claro.svg" alt="Vela">
+    </div>
+  </section>
+
+  <div class="chrome b">
+    <span class="count" id="count"><b>01</b> / 17</span>
+    <div class="dots" id="dots"></div>
+    <div class="navb">
+      <button id="fs" aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button id="prev" aria-label="Slide anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
+      <button id="next" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+  </div>
+</main>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var fmt=function(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR')};
+  var fmtM=function(v){var a=Math.abs(v);var s=a>=1e6?(a/1e6).toFixed(1).replace('.',',')+' mi':Math.round(a/1e3)+' mil';return (v<0?'−':'')+'R$ '+s};
+  var pct1=function(p){return p.toFixed(1).replace('.',',')+'%'};
+
+  /* palco: 1440×810 escalado para caber na tela */
+  var stage=$('#stage'),scale=1;
+  function fit(){scale=Math.min(innerWidth/1440,innerHeight/810);stage.style.setProperty('--s',scale)}
+  addEventListener('resize',fit);fit();
+
+  /* brilho do vidro que segue o mouse (corrigido pela escala) */
+  $$('.glass').forEach(function(el){
+    el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)/scale+'px');el.style.setProperty('--my',(e.clientY-r.top)/scale+'px')});
+  });
+
+  /* ===================== slides */
+  var slides=$$('.slide'),N=slides.length,cur=-1,dots=$('#dots');
+  slides.forEach(function(s,i){var b=document.createElement('button');b.setAttribute('aria-label','Slide '+(i+1)+': '+s.dataset.sec);b.title=s.dataset.sec;b.addEventListener('click',function(){go(i)});dots.appendChild(b)});
+  var dotEls=$$('button',dots);
+  function pad(n){return (n<10?'0':'')+n}
+  function frags(i){return $$('.frag',slides[i])}
+  function go(i,fromBack){
+    i=Math.max(0,Math.min(N-1,i));if(i===cur)return;
+    cur=i;
+    slides.forEach(function(s,k){s.classList.toggle('cur',k===i);s.classList.toggle('back',k<i)});
+    frags(i).forEach(function(f){f.classList.toggle('on',!!fromBack)});
+    dotEls.forEach(function(d,k){d.classList.toggle('act',k===i)});
+    $('#count').innerHTML='<b>'+pad(i+1)+'</b> / '+N;
+    $('#sec').textContent=slides[i].dataset.sec;
+    $('#prog').style.width=((i+1)/N*100)+'%';
+    $('#prev').disabled=i===0;$('#next').disabled=i===N-1;
+    document.body.classList.toggle('dark',!!slides[i].dataset.dark);
+    document.body.classList.toggle('nologo',!!slides[i].dataset.nologo);
+    document.body.style.setProperty('--gx',(i/(N-1)-.5));
+    history.replaceState(null,'','#'+(i+1));
+    var run=slides[i].dataset.run;
+    if(run==='mini')runMini();
+    if(run==='week')runWeek();
+    ontoActive(run==='onto');
+  }
+  /* avançar: primeiro mostra os blocos do slide, um por clique; depois passa de slide */
+  function next(){var f=frags(cur).filter(function(x){return !x.classList.contains('on')});if(f.length){f[0].classList.add('on');return}go(cur+1)}
+  function prevS(){go(cur-1,true)}
+  $('#next').addEventListener('click',next);$('#prev').addEventListener('click',prevS);
+  $('#fs').addEventListener('click',toggleFs);
+  $$('.toc button').forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.go-1)})});
+  function toggleFs(){if(!document.fullscreenElement){if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}else document.exitFullscreen()}
+  addEventListener('keydown',function(e){
+    if(e.target&&e.target.tagName==='INPUT'&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))return;
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '){e.preventDefault();next()}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();prevS()}
+    else if(k==='Home')go(0);else if(k==='End')go(N-1,true);
+    else if(k==='f'||k==='F')toggleFs();
+  });
+  var tx=null,ty=null;
+  addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+  addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)&&e.target.tagName!=='INPUT'){dx<0?next():prevS()}tx=null},{passive:true});
+
+  /* ===================== problema: minibarras e semana */
+  var mini=$('#mini');
+  for(var i=0;i<10;i++){var v=8.8*Math.pow(1.031,i),b=document.createElement('i');b.dataset.h=(v/11.7*100);b.title=(2026+i)+': '+v.toFixed(1).replace('.',',')+' mi';mini.appendChild(b)}
+  var mT=[];
+  function runMini(){mT.forEach(clearTimeout);mT=[];var bs=$$('i',mini);bs.forEach(function(b){b.style.transition='none';b.style.height='0'});void mini.offsetHeight;bs.forEach(function(b,k){b.style.transition='';mT.push(setTimeout(function(){b.style.height=b.dataset.h+'%'},500+k*60))})}
+  var wT=[];
+  function runWeek(){wT.forEach(clearTimeout);wT=[];var sg=$$('#week .sig');sg.forEach(function(s){s.style.transition='none';s.style.opacity=0;s.style.transform='translateY(10px)'});void sg[0].offsetHeight;sg.forEach(function(s,k){s.style.transition='';wT.push(setTimeout(function(){s.style.opacity=1;s.style.transform='none'},600+k*300))})}
+
+  /* ===================== simulador */
+  var pr=$('#pr'),SZ=5000,COST=30000;
+  function pc(n){return Math.round(n*100)+'%'}
+  function calc(){
+    var p=+pr.value,s=COST*p/100,fx=300,sf=0,capped=false,parts=[];
+    if(p>2){
+      [[Math.min(p,4),.15],[Math.max(0,Math.min(p,6)-4),.25],[Math.max(0,p-6),.35]].forEach(function(t){if(t[0]>0){sf+=COST*t[0]/100*t[1];parts.push(Math.round(t[1]*100)+'% × '+fmt(COST*t[0]/100))}});
+    }
+    sf=Math.round(sf);
+    var vela=fx+sf;
+    if(sf>0&&vela>s*.5){vela=Math.max(fx,Math.round(s*.5));sf=vela-fx;capped=true}
+    var plan=s-vela;
+    $('#pv').textContent=pct1(p);
+    $('#f-s').textContent=pct1(p)+' × R$ 30.000';
+    $('#f-sf').textContent=p<=2?'economia abaixo do gatilho de 2%: sem success fee':parts.join(' + ')+(capped?' → limitado pelo teto':'');
+    $('#o-s').textContent=fmt(s);$('#o-f').textContent=fmt(fx);$('#o-sf').textContent=fmt(sf);
+    var op=$('#o-p');op.textContent=(plan<0?'−':'')+fmt(Math.abs(plan));op.classList.toggle('neg',plan<0);
+    var st=$('#stack').children;
+    st[0].style.width=(fx/2400*100)+'%';st[1].style.width=(sf/2400*100)+'%';st[2].style.width=(Math.max(plan,0)/2400*100)+'%';
+    var note=$('#note');note.className='note';
+    if(p<=2){note.textContent=p<1?'Abaixo de 1%, a taxa fixa é maior que a economia. Se ficar vários trimestres abaixo do gatilho, o plano pode sair.':'Abaixo do gatilho de 2%: o plano paga só a taxa fixa.'}
+    else if(capped){note.className='note hl';note.textContent='O teto vale: a Vela fica com 50% da economia, nunca mais.'}
+    else if(p>=3&&p<=4.5){note.className='note hl';note.textContent='Dentro da faixa esperada. A Vela fica com '+pc(vela/s)+' da economia; o plano, com '+pc(plan/s)+'.'}
+    else{note.textContent='A Vela fica com '+pc(vela/s)+' da economia; o plano, com '+pc(plan/s)+'.'}
+    $('#o-pl').textContent=fmtM(plan*SZ);$('#o-v').textContent=fmtM(vela*SZ);
+    $('#o-pl-l').textContent=plan<0?'O plano perde, por ano':'O plano fica com, por ano';
+  }
+  pr.addEventListener('input',calc);
+  $$('#sizes button').forEach(function(b){b.addEventListener('click',function(){SZ=+b.dataset.n;$$('#sizes button').forEach(function(x){x.classList.toggle('act',x===b)});calc()})});
+  calc();
+
+  /* ===================== ontologia animada */
+  var NS='http://www.w3.org/2000/svg',svg=$('#onto');
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+  var SRC=[['Ligação da IA','3x por semana'],['WhatsApp','bom-dia diário'],['Família e cuidadora','áudio no WhatsApp'],['Relógio e celular','sono, pressão, marcha'],['Open Energy','consumo da casa'],['Farmácia','retirada de remédio'],['Dados do plano','contas e histórico']];
+  var ACT=[['Ligação e orientação','Vela Resolve · IA'],['Checagem de remédio','Vela Resolve · IA'],['Telemedicina + IA','Vela Orquestra · rede'],['Exame em casa','Vela Orquestra · rede'],['Entrega de remédio','Vela Orquestra · rede'],['SAMU','caso grave, direto']];
+  var C={x:580,y:262},R=108,W=228,H=54,AX=1152-W;
+  var gP=el('g'),gN=el('g'),gO=el('g'),gD=el('g');
+  var sPaths=[],aPaths=[],sNodes=[],aNodes=[];
+  SRC.forEach(function(s,i){
+    var y=46+i*70;
+    sPaths.push(el('path',{d:'M'+(8+W)+' '+y+' C 360 '+y+', 400 '+C.y+', '+(C.x-R-28)+' '+C.y,class:'path'},gP));
+    var g=el('g',{class:'node',transform:'translate(8,'+(y-H/2)+')'},gN);
+    el('rect',{width:W,height:H,rx:11},g);
+    el('text',{x:16,y:24},g).textContent=s[0];
+    el('text',{x:16,y:43,class:'s'},g).textContent=s[1].toUpperCase();
+    sNodes.push(g);
+  });
+  ACT.forEach(function(a,i){
+    var y=64+i*72;
+    aPaths.push(el('path',{d:'M'+(C.x+R+28)+' '+C.y+' C 760 '+C.y+', 800 '+y+', '+AX+' '+y,class:'path'},gP));
+    var g=el('g',{class:'node',transform:'translate('+AX+','+(y-H/2)+')'},gN);
+    el('rect',{width:W,height:H,rx:11},g);
+    el('text',{x:16,y:24},g).textContent=a[0];
+    el('text',{x:16,y:43,class:'s'},g).textContent=a[1].toUpperCase();
+    aNodes.push(g);
+  });
+  var back=el('path',{d:'M'+(AX+W/2)+' '+(64+5*72+H/2+4)+' C '+(AX+W/2)+' 548, 720 552, 610 480 C 590 466, 580 430, 580 '+(C.y+R+22),class:'loopline'},gP);
+  el('text',{x:830,y:552,'text-anchor':'middle',class:'mono',fill:'#eaaae3','font-size':'13','letter-spacing':'1'},gP).textContent='RESULTADO → A ONTOLOGIA APRENDE';
+  var ON=['Idoso','Sinal','Normal','Risco','Protocolo','Rede','Resultado'],onPos=[[C.x,C.y]],onG=[];
+  el('circle',{cx:C.x,cy:C.y,r:R+22,fill:'rgba(142,56,137,.14)',stroke:'rgba(234,170,227,.28)'},gO);
+  var ringPulse=el('circle',{cx:C.x,cy:C.y,r:R+22,fill:'none',stroke:'rgba(234,170,227,.5)'},gO);
+  for(var k=1;k<ON.length;k++){var ang=-Math.PI/2+(k-1)*Math.PI/3;onPos[k]=[C.x+Math.cos(ang)*R*.84,C.y+Math.sin(ang)*R*.84]}
+  var edges=[];for(k=1;k<ON.length;k++){edges.push([0,k]);edges.push([k,k===ON.length-1?1:k+1])}
+  var edgeEls=edges.map(function(e){return el('line',{x1:onPos[e[0]][0],y1:onPos[e[0]][1],x2:onPos[e[1]][0],y2:onPos[e[1]][1],class:'edge'},gO)});
+  ON.forEach(function(n,i){
+    var g=el('g',{class:'on',transform:'translate('+onPos[i][0]+','+onPos[i][1]+')'},gO);
+    el('circle',{r:i===0?34:30},g);
+    el('text',{'text-anchor':'middle',y:4.5,'font-size':i===0?'14':(n.length>7?'10.5':'12.5')},g).textContent=n;
+    onG.push(g);
+  });
+  el('text',{x:C.x,y:C.y-R-38,'text-anchor':'middle',class:'mono',fill:'#eaaae3','font-size':'14','letter-spacing':'1.5'},gO).textContent='ONTOLOGIA VELA';
+  var rg=el('g',{transform:'translate('+C.x+','+(C.y+R+52)+')'},gO);
+  var rb=el('rect',{x:-78,y:-19,width:156,height:38,rx:19},rg);
+  var rdot=el('circle',{cx:-56,cy:0,r:5},rg);
+  var rt=el('text',{x:8,y:5.5,'text-anchor':'middle','font-size':'16','font-weight':'600'},rg);
+  var parts=[];
+  function spawn(path,dur,color,r,delay,rev){parts.push({p:path,L:path.getTotalLength(),t0:performance.now()+(delay||0),d:dur,c:color,r:r||3.4,rev:rev,e:null})}
+  function riskSet(v){
+    var c=v>=40?['#ff9aa5','rgba(255,154,165,.14)','Alto']:v>=20?['#eead86','rgba(238,173,134,.14)','Médio']:['#98cabe','rgba(152,202,190,.14)','Baixo'];
+    rt.textContent=c[2]+' · '+Math.round(v)+'%';rt.setAttribute('fill',c[0]);rdot.setAttribute('fill',c[0]);rb.setAttribute('fill',c[1]);
+  }
+  var CAPS=[
+    ['01 Perceber · segunda','Tosse nova na ligação. A filha conta que ela quase não comeu. Dormiu 4 horas, luz acesa às 3h e diurético 9 dias atrasado.'],
+    ['02 Decidir · terça, 07:05','Cada sinal é comparado com o normal dela, com a fonte citada. Padrão compatível com início de descompensação cardíaca: risco de Baixo · 18% para Alto · 72%.'],
+    ['03 Agir · terça','Vela Resolve: a IA liga, orienta e confere o remédio. Não basta: a Vela compara as opções da rede por segurança, tempo, cobertura e custo e aciona telemedicina e exame em casa.'],
+    ['04 Aprender · sexta','De volta ao normal dela, sem internação. O padrão e a ação que funcionou voltam para a ontologia e melhoram o próximo caso.']
+  ];
+  var cap=$('#cap'),stepBtns=$$('#steps button');
+  var PH=[0,5000,9000,13500],CYCLE=18000,start=performance.now(),phase=-1,running=false;
+  function hot(list,on){list.forEach(function(x){x.classList.toggle('hot',on)})}
+  function clearHot(){hot(sPaths.concat(aPaths,sNodes,aNodes,onG,edgeEls),false)}
+  function enter(ph){
+    phase=ph;stepBtns.forEach(function(b,i){b.classList.toggle('act',i===ph)});
+    cap.innerHTML='<b>'+CAPS[ph][0]+'</b>'+CAPS[ph][1];
+    clearHot();
+    if(ph===0){[0,2,3,4,5].forEach(function(i,k){setTimeout(function(){if(phase!==0)return;sPaths[i].classList.add('hot');sNodes[i].classList.add('hot')},k*450);spawn(sPaths[i],1600,'#eaaae3',3.8,k*450)})}
+    if(ph===1){var seq=[1,2,3,4,5];seq.forEach(function(n,k){setTimeout(function(){if(phase!==1)return;onG[0].classList.add('hot');onG[n].classList.add('hot');edgeEls.forEach(function(e,j){if(edges[j][0]===0&&edges[j][1]===n||edges[j][0]===seq[k-1]&&edges[j][1]===n)e.classList.add('hot')})},k*420)})}
+    if(ph===2){[0,1,2,3,4].forEach(function(i,k){setTimeout(function(){if(phase!==2)return;aPaths[i].classList.add('hot');aNodes[i].classList.add('hot')},k*520);spawn(aPaths[i],1500,'#ffffff',3.8,k*520)})}
+    if(ph===3){onG[6].classList.add('hot');onG[0].classList.add('hot');spawn(back,2200,'#eaaae3',4.4,0,true);spawn(back,2200,'#eaaae3',3.2,500,true);spawn(back,2200,'#eaaae3',2.6,1000,true)}
+  }
+  function riskAt(t){
+    if(t<PH[1])return 18;
+    if(t<PH[2])return 18+54*Math.min((t-PH[1])/1800,1);
+    if(t<PH[3])return 72;
+    return 72-48*Math.min((t-PH[3])/2200,1);
+  }
+  var lastAmb=0;
+  function frame(now){
+    if(!running)return;
+    var t=(now-start)%CYCLE,ph=t<PH[1]?0:t<PH[2]?1:t<PH[3]?2:3;
+    if(ph!==phase)enter(ph);
+    riskSet(riskAt(t));
+    var pr2=(now/14)%28;ringPulse.setAttribute('r',R+22+pr2);ringPulse.setAttribute('opacity',1-pr2/28);
+    if(now-lastAmb>260){lastAmb=now;if(Math.random()<.5)spawn(sPaths[Math.floor(Math.random()*sPaths.length)],2600,'rgba(234,170,227,.45)',2.2);else spawn(aPaths[Math.floor(Math.random()*aPaths.length)],2400,'rgba(255,255,255,.35)',2.2)}
+    for(var i=parts.length-1;i>=0;i--){
+      var q=parts[i],u=(now-q.t0)/q.d;
+      if(u<0)continue;
+      if(u>1){if(q.e)q.e.remove();parts.splice(i,1);continue}
+      if(!q.e)q.e=el('circle',{r:q.r,fill:q.c},gD);
+      var pt=q.p.getPointAtLength((q.rev?1-u:u)*q.L);
+      q.e.setAttribute('cx',pt.x);q.e.setAttribute('cy',pt.y);q.e.setAttribute('opacity',Math.sin(u*Math.PI));
+    }
+    requestAnimationFrame(frame);
+  }
+  function ontoActive(on){
+    if(reduce){enter(3);riskSet(24);return}
+    if(on&&!running){running=true;start=performance.now();phase=-1;parts.forEach(function(q){if(q.e)q.e.remove()});parts=[];requestAnimationFrame(frame)}
+    else if(!on){running=false}
+  }
+  stepBtns.forEach(function(b,i){b.addEventListener('click',function(){start=performance.now()-PH[i]-1;phase=-1;if(reduce)enter(i)})});
+  sNodes.forEach(function(g,i){g.style.cursor='pointer';g.addEventListener('mouseenter',function(){sPaths[i].classList.add('hot');g.classList.add('hot');spawn(sPaths[i],1200,'#ffffff',4)});g.addEventListener('mouseleave',function(){if(phase!==0){sPaths[i].classList.remove('hot');g.classList.remove('hot')}})});
+  aNodes.forEach(function(g,i){g.style.cursor='pointer';g.addEventListener('mouseenter',function(){aPaths[i].classList.add('hot');g.classList.add('hot');spawn(aPaths[i],1200,'#ffffff',4)});g.addEventListener('mouseleave',function(){if(phase!==2){aPaths[i].classList.remove('hot');g.classList.remove('hot')}})});
+  riskSet(18);enter(0);
+
+  /* começa no slide do endereço (#5) ou no primeiro */
+  var h=parseInt(location.hash.slice(1),10);
+  go(h>=1&&h<=N?h-1:0,true);
+})();
+</script>
+</body>
+</html>
