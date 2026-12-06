@@ -9,7 +9,7 @@
   /* ---------- utilidades ---------- */
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function fmt(n) { return n.toLocaleString('en-US'); }
-  function pctTxt(n, total) { return (n / total * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%'; }
+  function pctTxt(n, total) { return (n / total * 100).toLocaleString('en-US', { maximumFractionDigits: 1 }) + '%'; }
   function band(r) { return r >= 40 ? 'high' : r >= 20 ? 'medium' : 'low'; }
   var BAND = { high: 'High', medium: 'Medium', low: 'Low' };
   var ROUTINE = { alta: ['Very different', 'high'], leve: ['Different', 'medium'], nenhuma: ['Usual', 'none'] };
@@ -37,7 +37,7 @@
   var VIEWS = {
     vela: { name: 'Vela', who: 'Operations center · all plans', brand: ['Vela', 'Operations center'], user: ['RV', 'Rafaela Vidal', 'Vela operations'], href: '#/vela',
       nav: [['#/vela', 'Operations center', 'vela', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'], ['#/vela/acoes', 'Actions', 'acoes', '<svg viewBox="0 0 24 24"><path d="M4 7h11"/><path d="m12 4 3 3-3 3"/><path d="M20 17H9"/><path d="m12 14-3 3 3 3"/></svg>']] },
-    plano: { name: 'Health plan', who: 'Member base management · plan team', brand: ['Your health plan', 'Care at Home'], user: [USER_IC, D.user.name, D.user.role], href: '#/' },
+    plano: { name: 'Health plan', who: 'Member base management · plan’s team', brand: ['Your health plan', 'Care at Home'], user: [USER_IC, D.user.name, D.user.role], href: '#/' },
     medico: { name: 'Family doctor', who: 'Family doctor · plan network', brand: ['Family doctor', 'Plan network'], mark: ICON.medico, user: [USER_IC, 'Family doctor', 'Plan network'], href: '#/medico/maria-souza',
       nav: [['#/medico/maria-souza', 'Today’s visit · Maria', 'medico', '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>']] },
     familia: { name: 'Family', who: 'Ana, Maria’s daughter · no login', brand: ['Souza family', 'Following Maria'], mark: '<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg>', user: ['AS', 'Ana Souza', 'Maria’s daughter'], href: '#/familia/maria-souza',
@@ -72,7 +72,7 @@
     viewMenu.className = 'vmenu';
     viewMenu.innerHTML = '<div class="vmenu-t">View the platform as</div>' + Object.keys(VIEWS).map(function (k) {
       return '<a href="' + VIEWS[k].href + '" class="' + (k === curView ? 'on' : '') + '"><span class="vm-i">' + ICON[k] + '</span><span><b>' + VIEWS[k].name + '</b><small>' + VIEWS[k].who + '</small></span></a>';
-    }).join('') + '<div class="vmenu-f">Demo: the plan, doctor and family views all follow the same senior, Maria Souza. Vela sees every plan.</div>';
+    }).join('') + '<div class="vmenu-f">Demo: the health plan, family doctor, and family views all follow the same senior, Maria Souza. Vela sees every plan.</div>';
     document.body.appendChild(viewMenu); document.body.classList.add('vm-open');
     viewMenu.addEventListener('click', function (ev) { if (ev.target.closest('a')) closeViewMenu(); });
   });
@@ -107,14 +107,14 @@
 
   var FILTERS = [
     { k: 'region', label: 'Region', opts: Object.keys(D.regions).map(function (r) { return [r, D.regions[r]]; }) },
-    { k: 'risk', label: 'Risk', opts: [['high', 'High · 40% or more'], ['medium', 'Medium · 20 to 39%'], ['low', 'Low · under 20%']] },
+    { k: 'risk', label: 'Risk', opts: [['high', 'High · 40% or higher'], ['medium', 'Medium · 20–39%'], ['low', 'Low · below 20%']] },
     { k: 'status', label: 'Status', opts: Object.keys(D.statuses).map(function (s) { return [s, D.statuses[s]]; }) },
     { k: 'cond', label: 'Condition', opts: Object.keys(D.conditions).map(function (c) { return [c, D.conditions[c]]; }) },
-    { k: 'age', label: 'Age', opts: [['75', '75 to 79'], ['80', '80 to 84'], ['85', '85 to 89'], ['90', '90 and older']] }
+    { k: 'age', label: 'Age', opts: [['75', '75–79'], ['80', '80–84'], ['85', '85–89'], ['90', '90 and older']] }
   ];
-  var SORTS = [['recent', 'Recently updated'], ['risk', 'Highest risk'], ['change', 'Biggest rise this week']];
+  var SORTS = [['recent', 'Recently updated'], ['risk', 'Highest risk'], ['change', 'Biggest risk increase']];
   var SEGMENTS = [
-    ['all', 'Todos', D.totals.followed],
+    ['all', 'All', D.totals.followed],
     ['post', 'Post-discharge (30 days)', D.totals.segments.post],
     ['alone', 'Live alone', D.totals.segments.alone],
     ['moved', 'Risk up this week', D.totals.segments.moved]
@@ -184,7 +184,7 @@
   function table(items) {
     return '<div class="tbl-wrap"><table class="tbl"><thead><tr>' +
       '<th>Patient</th><th class="r">Age</th><th>Neighborhood</th><th>Conditions</th><th>30-day risk</th><th>This week</th><th>Status</th><th>Routine today</th>' +
-      '<th class="r">Contact</th><th class="r">Hospitalizations 12m</th><th class="r">Vela actions 90d</th>' +
+      '<th class="r">In touch</th><th class="r">Hospitalizations, 12 mo</th><th class="r">Vela actions, 90 days</th>' +
       '</tr></thead><tbody>' + items.map(row).join('') + '</tbody></table></div>';
   }
 
@@ -198,9 +198,9 @@
 
       '<section class="strip">' +
       '<div><div class="sl">Followed</div><div class="sval">' + fmt(T.followed) + '</div></div>' +
-      '<div><div class="sl"><i class="i-high"></i>High risk · 40% or more</div><div class="sval">' + fmt(T.red) + '<small>' + pctTxt(T.red, T.followed) + '</small></div></div>' +
-      '<div><div class="sl"><i class="i-medium"></i>Medium risk · 20 to 39%</div><div class="sval">' + fmt(T.amber) + '<small>' + pctTxt(T.amber, T.followed) + '</small></div></div>' +
-      '<div><div class="sl"><i class="i-low"></i>Low risk · under 20%</div><div class="sval">' + fmt(T.green) + '<small>' + pctTxt(T.green, T.followed) + '</small></div></div>' +
+      '<div><div class="sl"><i class="i-high"></i>High risk · 40% or higher</div><div class="sval">' + fmt(T.red) + '<small>' + pctTxt(T.red, T.followed) + '</small></div></div>' +
+      '<div><div class="sl"><i class="i-medium"></i>Medium risk · 20–39%</div><div class="sval">' + fmt(T.amber) + '<small>' + pctTxt(T.amber, T.followed) + '</small></div></div>' +
+      '<div><div class="sl"><i class="i-low"></i>Low risk · below 20%</div><div class="sval">' + fmt(T.green) + '<small>' + pctTxt(T.green, T.followed) + '</small></div></div>' +
       '</section>' +
 
       '<div class="tools"><div class="segs" role="tablist"><span class="seg-ind"></span>' + SEGMENTS.map(function (s) {
@@ -235,7 +235,7 @@
       FILTERS.map(function (f) {
         var cur = f.opts.filter(function (o) { return o[0] === S[f.k]; })[0];
         if (cur && !(f.k === 'status' && S.segment === 'post')) {
-          return '<button class="chip set" data-k="' + f.k + '"><span class="lbl">' + f.label + '</span>' + esc(cur[1].split(' · ')[0]) + '<span class="x" data-clear="' + f.k + '" aria-label="Clear">×</span></button>';
+          return '<button class="chip set" data-k="' + f.k + '"><span class="lbl">' + f.label + '</span>' + esc(cur[1].split(' · ')[0]) + '<span class="x" data-clear="' + f.k + '" aria-label="Clear filter">×</span></button>';
         }
         return '<button class="chip" data-k="' + f.k + '">' + f.label + '<i class="cv"></i></button>';
       }).join('') +

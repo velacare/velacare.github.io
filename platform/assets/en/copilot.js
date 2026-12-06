@@ -9,37 +9,37 @@ window.VelaCopilot = (function () {
     var K = VelaKPI, R = K.risk, F = K.forecast, Rz = K.results, P = K.portfolio;
     return [
       { k: ['the ' + R.high + ' high-risk', 'melhor dos ' + R.high], q: 'How can we better care for the ' + R.high + ' high-risk seniors?',
-        a: 'Today Vela calls them every day, books a video visit within 24 h and notifies the family. With the Avena network, we could go further:<ol>' +
+        a: 'Today Vela calls them every day, books a video visit within 24 h, and notifies the family. With the Avena network, we could go further:<ol>' +
           '<li><b>At-home nurse visit</b> within 48 h for the 11 who are out of medication.</li>' +
           '<li><b>Automatic medication delivery</b> when a refill is 2 days late, without waiting for the call.</li>' +
-          '<li><b>Cardiologist within 7 days</b> for the 9 with heart failure whose routine is changing.</li></ol>Want me to set up these care rules?' },
+          '<li><b>Cardiologist visit within 7 days</b> for the 9 with heart failure whose routine is changing.</li></ol>Want me to set up these care rules?' },
       { k: ['the ' + R.medium + ' medium-risk', 'melhor dos ' + R.medium], q: 'How can we better care for the ' + R.medium + ' medium-risk seniors?',
-        a: 'This is the group where the most people move up to high risk. Three ideas using the Avena network:<ol>' +
-          '<li><b>Pharmacist medication review</b> for the 33 with late medication.</li>' +
+        a: 'This group has the most people moving up to high risk. Three ideas using the Avena network:<ol>' +
+          '<li><b>Pharmacist medication review</b> for the 33 who are late on refills.</li>' +
           '<li><b>Home blood pressure monitor</b> for the 41 with blood pressure or glucose out of range.</li>' +
-          '<li><b>Earlier routine visit</b> for the 28 post-discharge, before the holidays.</li></ol>Want me to estimate how many would avoid moving up a risk level?' },
+          '<li><b>Earlier routine visit</b> for the 28 in the post-discharge period, before the holidays.</li></ol>Want me to estimate how many would avoid moving up a risk level?' },
       { k: ['the ' + VelaUI.fmt(R.low) + ' low-risk', 'melhor dos ' + VelaUI.fmt(R.low)], q: 'How can we better care for the ' + VelaUI.fmt(R.low) + ' low-risk seniors?',
-        a: 'Here the goal is to keep them stable: 96% replied to Vela this week. We could <b>switch the weekly call to every two weeks</b> for those stable for 90 days and spend the team’s time on high risk. And help the 26% without a connected smartwatch or phone get set up with their family.' },
+        a: 'Here the goal is to keep them stable: 96% replied to Vela this week. We could <b>switch the weekly call to every two weeks</b> for those who have been stable for 90 days and focus the team’s time on high-risk seniors. We could also help the 26% without a connected smartwatch or phone get set up, with their family’s help.' },
       { k: ['risco alto', 'alto risco', 'mais grave', 'maior risco', 'piores', 'high risk', 'high-risk', 'highest risk', 'most at risk', 'sickest'], q: 'How many seniors are at high risk?',
         a: '<b>' + R.high + ' seniors</b> are at high risk today (a 40% or higher chance of hospitalization within 30 days), ' + R.wk.high + ' more than a week ago. ' + K.highWeek.withCare + ' of them already have an appointment or visit booked.' },
       { k: ['previs', 'próximos dias', 'proximos dias', 'semana que vem', 'esperad', 'quantas internações', 'forecast', 'predict', 'expect', 'next few days', 'coming days', 'next week', 'how many hospitalizations'], q: 'How many hospitalizations are expected?',
-        a: 'Vela expects <b>' + F.week + ' hospitalizations in the next 7 days</b> (range ' + F.weekRange + ') and ' + F.month + ' in 30 days. A normal week would be about 9: the heat on Thursday and Friday pushes it up. ' + F.fromHigh + '% should come from the ' + R.high + ' high-risk seniors.' },
+        a: 'Vela expects <b>' + F.week + ' hospitalizations in the next 7 days</b> (range ' + F.weekRange + ') and ' + F.month + ' in the next 30 days. A typical week is about 9; the heat on Thursday and Friday pushes it up. ' + F.fromHigh + '% are expected to come from the ' + R.high + ' high-risk seniors.' },
       { k: ['maria', 'souza'], q: 'Why was Maria Souza flagged?',
         a: 'Maria’s risk rose from 18% to <b>72%</b> in 7 days. She’s sleeping 4.8 h (baseline: 6.5–7.5 h), wakes up 6 times a night, sounded short of breath on today’s call, and ran out of her diuretic 9 days ago. Under Avena’s care rule, Vela booked a video visit with Dr. Helena Prado for today at 14:30 and notified her daughter.' },
       { k: ['equipe', 'precisa', 'encaminh', 'fila', 'team', 'needs', 'escalat', 'queue'], q: 'Who needs the team today?',
-        a: '<b>3 cases</b>: Joaquim Teixeira (no contact since Monday), José Almeida (worsening despite care) and Sebastião Lima (declined his post-discharge follow-up visit). There were ' + K.team.month + ' in the last 30 days, and the top reason is no contact with the senior (31%).' },
+        a: '<b>3 cases</b>: Joaquim Teixeira (no contact since Monday), José Almeida (worsening despite care), and Sebastião Lima (declined his post-discharge follow-up visit). There were ' + K.team.month + ' in the last 30 days, and the top reason was not being able to reach the senior (31%).' },
       { k: ['econom', 'custo', 'gasto', 'dinheiro', 'retorno', 'roi', 'evitad', 'a menos', 'save', 'saving', 'cost', 'spend', 'spent', 'money', 'return', 'avoided', 'fewer'], q: 'How much did we save on hospitalizations?',
-        a: 'In November, your members had <b>' + Rz.avoidedMonth + ' fewer hospitalizations</b> than the comparison group, about <b>' + Rz.savedMonth + '</b> less in hospital spending, against ' + Rz.feeMonth + ' paid to Vela. Since March: ' + Rz.avoidedYear + ' fewer hospitalizations and ' + Rz.savedYear + ' less spent.' },
+        a: 'In November, your members had <b>' + Rz.avoidedMonth + ' fewer hospitalizations</b> than the comparison group, about <b>' + Rz.savedMonth + '</b> less in hospital spending, versus ' + Rz.feeMonth + ' paid to Vela. Since March: ' + Rz.avoidedYear + ' fewer hospitalizations and ' + Rz.savedYear + ' less in spending.' },
       { k: ['taxa', 'comparação', 'comparacao', 'resultado', 'rate', 'comparison', 'result'], q: 'What’s the hospitalization rate?',
-        a: 'The 30-day hospitalization rate is <b>' + Rz.rate + '</b>, vs. ' + Rz.cmpRate + ' in a comparison group with the same profile and no Vela: <b>' + Rz.drop + '</b>. The gap opened in March, when Vela started.' },
+        a: 'The 30-day hospitalization rate is <b>' + Rz.rate + '</b>, vs. ' + Rz.cmpRate + ' in a comparison group with the same profile but without Vela: <b>' + Rz.drop + '</b>. The gap opened in March, when Vela started.' },
       { k: ['calor', 'clima', 'temperatura', 'heat', 'weather', 'temperature'], q: 'What will Vela do during the heat wave?',
-        a: 'Tomorrow’s high is 34 °C. <b>418 seniors</b> on diuretics or living alone will get a hydration call between 14:00 and 17:00. Anyone who doesn’t answer gets another try, and the family is notified.' },
-      { k: ['pós-alta', 'pos-alta', 'pós alta', 'alta hospitalar', 'internados', 'post-discharge', 'discharge', 'hospitalized', 'in the hospital'], q: 'How is post-discharge going?',
-        a: '<b>' + P.postDischarge + ' seniors</b> are in the 30-day post-discharge period. ' + P.hospitalized + ' are in the hospital today and 5 discharges are expected by Monday; they start follow-up as soon as they leave.' },
+        a: 'Tomorrow’s high is 34 °C. <b>418 seniors</b> on diuretics or living alone will get a hydration call between 14:00 and 17:00. Anyone who doesn’t pick up gets a second call, and the family is notified.' },
+      { k: ['pós-alta', 'pos-alta', 'pós alta', 'alta hospitalar', 'internados', 'post-discharge', 'discharge', 'hospitalized', 'in the hospital'], q: 'How is post-discharge follow-up going?',
+        a: '<b>' + P.postDischarge + ' seniors</b> are in the 30-day post-discharge period. ' + P.hospitalized + ' are in the hospital today, and 5 are expected to be discharged by Monday. Their follow-up starts as soon as they leave.' },
       { k: ['sozinho', 'sozinha', 'alone', 'by themselves'], q: 'How many seniors live alone?',
         a: '<b>' + P.alone + ' seniors</b> live alone (31% of your members). For them, Vela also uses power usage data (Open Energy), with consent, to spot changes in routine.' },
       { k: ['fim de ano', 'natal', 'feriado', 'agenda', 'holiday', 'christmas', 'new year', 'year-end', 'year end', 'schedule'], q: 'What about the holidays?',
-        a: 'From Dec 24 to Jan 1, the network runs on a reduced schedule. Vela will move up appointments for <b>63 high- and medium-risk seniors</b> to before Dec 22. To do that, it needs appointment slots in the network.' }
+        a: 'From Dec 24 to Jan 1, the network runs on a reduced schedule. Vela will move appointments for <b>63 high- and medium-risk seniors</b> to before Dec 22. To do that, it needs open appointment slots in the network.' }
     ];
   }
 
@@ -49,12 +49,12 @@ window.VelaCopilot = (function () {
   function mount(root, D) {
     var A = answers(D);
     function find(q) { return A.filter(function (x) { return x.q === q; })[0]; }
-    var GREET = 'Hi! Ask about risk, forecasts, patients or results across your members.';
+    var GREET = 'Hi! Ask me about risk, forecasts, patients, or results across your members.';
     var chats = [
       { id: 1, title: 'Your members today', when: 'now', msgs: [] },
       { id: 2, title: 'Heat wave tomorrow', when: '08:12', msgs: [['me', 'What will Vela do during the heat wave?'], ['bot', find('What will Vela do during the heat wave?').a]] },
       { id: 3, title: 'November results', when: 'yesterday', msgs: [['me', 'What’s the hospitalization rate?'], ['bot', find('What’s the hospitalization rate?').a], ['me', 'How much did we save on hospitalizations?'], ['bot', find('How much did we save on hospitalizations?').a]] },
-      { id: 4, title: 'Network over the holidays', when: 'Dec 2', msgs: [['me', 'What about the holidays?'], ['bot', find('What about the holidays?').a]] }
+      { id: 4, title: 'Network during the holidays', when: 'Dec 2', msgs: [['me', 'What about the holidays?'], ['bot', find('What about the holidays?').a]] }
     ];
     var cur = chats[0], seq = 5;
 
@@ -134,7 +134,7 @@ window.VelaCopilot = (function () {
       msgs.appendChild(typing); msgs.scrollTop = msgs.scrollHeight;
       setTimeout(function () {
         typing.remove();
-        var a = hit ? hit.a : 'In this demo, I can answer questions about member risk, the hospitalization forecast, who needs the team, Maria Souza, results, the heat wave, post-discharge and the holidays.';
+        var a = hit ? hit.a : 'In this demo, I can answer questions about member risk, the hospitalization forecast, who needs the team, Maria Souza, results, the heat wave, post-discharge, and the holidays.';
         cur.msgs.push(['bot', a]);
         msgs.appendChild(el('div', 'cp-m bot', a));
         drawSug(hit); msgs.scrollTop = msgs.scrollHeight;

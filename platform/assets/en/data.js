@@ -79,43 +79,43 @@
     { id: 'benedito-carvalho', card: '8736', change: 'nenhuma', checkins: 6, actions: { total: 1, ai: 1, net: 0 }, adm12: 0, ps12: 0,
       name: 'Benedito Carvalho', age: 80, sex: 'm', hood: 'Lapa', region: 'Oeste',
       conds: ['DPOC'], alone: true, risk: 16, prev: 15, s: [15, 15, 16, 1],
-      status: 'stable', note: 'Acompanhamento de rotina',
+      status: 'stable', note: 'Routine follow-up',
       last: { src: 'whatsapp', when: '08:02', text: '“Good morning! Off to the market.”' }, tone: '#e9e1d4' },
 
     { id: 'joaquim-teixeira', card: '2954', change: 'nenhuma', checkins: 4, actions: { total: 1, ai: 1, net: 0 }, adm12: 0, ps12: 1,
       name: 'Joaquim Teixeira', age: 87, sex: 'm', hood: 'Vila Matilde', region: 'Leste',
       conds: ['DPOC', 'HAS'], alone: false, risk: 14, prev: 14, s: [14, 14, 14, 1],
-      status: 'stable', note: 'Acompanhamento de rotina',
+      status: 'stable', note: 'Routine follow-up',
       last: { src: 'call', when: 'Mon', text: 'Routine check-in: no changes' }, tone: '#e6e4df' },
 
     { id: 'helena-costa', card: '7460', change: 'nenhuma', checkins: 7, actions: { total: 0, ai: 0, net: 0 }, adm12: 0, ps12: 0,
       name: 'Helena Costa', age: 76, sex: 'f', hood: 'Pinheiros', region: 'Oeste',
       conds: ['HAS', 'FA'], alone: true, risk: 12, prev: 11, s: [11, 11, 12, 1],
-      status: 'stable', note: 'Acompanhamento de rotina',
+      status: 'stable', note: 'Routine follow-up',
       last: { src: 'whatsapp', when: '07:48', text: '“Good morning! I slept well.”' }, tone: '#dbe6e9' },
 
     { id: 'terezinha-martins', card: '3087', change: 'nenhuma', checkins: 7, actions: { total: 1, ai: 1, net: 0 }, adm12: 0, ps12: 0,
       name: 'Terezinha Martins', age: 82, sex: 'f', hood: 'Casa Verde', region: 'Norte',
       conds: ['DM2'], alone: true, risk: 11, prev: 12, s: [12, 12, 11, 1],
-      status: 'stable', note: 'Acompanhamento de rotina',
+      status: 'stable', note: 'Routine follow-up',
       last: { src: 'energy', when: '07:10', text: 'Morning routine on time (shower at 07:10)' }, tone: '#efe3d2' },
 
     { id: 'raimundo-santos', card: '5512', change: 'nenhuma', checkins: 7, actions: { total: 2, ai: 2, net: 0 }, adm12: 0, ps12: 0,
       name: 'Raimundo Santos', age: 78, sex: 'm', hood: 'Butantã', region: 'Oeste',
       conds: ['DM2', 'DRC'], alone: false, risk: 9, prev: 10, s: [10, 10, 9, 1],
-      status: 'stable', note: 'Acompanhamento de rotina',
+      status: 'stable', note: 'Routine follow-up',
       last: { src: 'whatsapp', when: '07:30', text: '“Good morning. Blood sugar was 112 today.”' }, tone: '#e0e5ee' },
 
     { id: 'aparecida-gomes', card: '6928', change: 'nenhuma', checkins: 6, actions: { total: 0, ai: 0, net: 0 }, adm12: 0, ps12: 0,
       name: 'Aparecida Gomes', age: 77, sex: 'f', hood: 'Vila Prudente', region: 'Leste',
       conds: ['DM2', 'HAS'], alone: false, risk: 8, prev: 9, s: [9, 9, 8, 1],
-      status: 'stable', note: 'Acompanhamento de rotina',
+      status: 'stable', note: 'Routine follow-up',
       last: { src: 'whatsapp', when: '06:58', text: 'Voice note: “all good, my granddaughter is here”' }, tone: '#f1e0d5' },
 
     { id: 'oswaldo-moreira', card: '1375', change: 'nenhuma', checkins: 7, actions: { total: 0, ai: 0, net: 0 }, adm12: 0, ps12: 0,
       name: 'Oswaldo Moreira', age: 75, sex: 'm', hood: 'Perdizes', region: 'Oeste',
       conds: ['DM2', 'IC'], alone: false, risk: 6, prev: 6, s: [6, 6, 6, 1],
-      status: 'stable', note: 'Acompanhamento de rotina',
+      status: 'stable', note: 'Routine follow-up',
       last: { src: 'whatsapp', when: '07:05', text: '“Good morning, all good here.”' }, tone: '#e3e9de' }
   ];
 

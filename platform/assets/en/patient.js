@@ -4,16 +4,16 @@ window.VelaPatient = (function () {
     'maria-souza': {
       lives: 'Lives alone · daughter Ana 20 min away',
       why: 'Why Vela flagged Maria', chip: 'Case opened at 07:05', famTo: 'to Ana',
-      intake: 'Intake assessment by a nurse on Mar 12, 2035',
+      intake: 'Nurse intake assessment on Mar 12, 2035',
       changeText: 'Very different from her usual',
       contacts: { self: 'Call Maria', family: 'Message Ana' },
 
-      summary: 'Over the past 3 days, Maria has been sleeping poorly, waking up several times a night, and sounding more short of breath. Her diuretic ran out 9 days ago, and she bought an anti-inflammatory.',
+      summary: 'Over the past 3 days, Maria has been sleeping poorly, waking up several times a night, and sounding more short of breath. Her diuretic ran out 9 days ago, and she bought an over-the-counter anti-inflammatory.',
       signals: [
         { w: 30, src: 'AI call', when: 'today, 07:20', title: 'Shortness of breath and a new cough', detail: '9 breathing pauses per minute while talking (her usual: 2 to 4)' },
         { w: 24, src: 'Pharmacy', when: 'since Nov 26', title: 'Diuretic ran out 9 days ago', detail: 'Furosemide not picked up; ibuprofen bought on Nov 28' },
-        { w: 18, src: 'Smartwatch', when: 'last 3 nights', title: 'Short, broken sleep', detail: '4.8 h a night (her usual: 6.5 to 7.5 h)' },
-        { w: 14, src: 'Power usage', premise: true, when: 'last 3 nights', title: 'Awake in the middle of the night', detail: 'Lights and appliances on 6 times a night (usual: 1 to 2)' },
+        { w: 18, src: 'Smartwatch', when: 'last 3 nights', title: 'Short, interrupted sleep', detail: '4.8 h a night (her usual: 6.5 to 7.5 h)' },
+        { w: 14, src: 'Power usage', premise: true, when: 'last 3 nights', title: 'Awake in the middle of the night', detail: 'Lights and appliances on 6 times a night (her usual: 1 to 2)' },
         { w: 9, src: 'Family', when: 'yesterday, 19:40', title: 'Daughter noticed a change', detail: 'Ana: “she ate very little and was confused this morning”' },
         { w: 5, src: 'Phone', when: 'yesterday', title: 'Walked much less', detail: '1,400 steps (her usual: 2,800 to 3,600)' }
       ],
@@ -22,7 +22,7 @@ window.VelaPatient = (function () {
       normal: [
         { label: 'Sleep', unit: 'h', fmt: 1, band: [6.5, 7.5], src: 'Smartwatch',
           v: [7.1, 6.9, 7.2, 7.0, 6.8, 7.3, 7.1, 6.9, 7.0, 7.2, 6.8, 5.6, 5.1, 4.8] },
-        { label: 'Woke up at night', unit: 'times', fmt: 0, band: [1, 2], src: 'Power usage', premise: true,
+        { label: 'Nighttime awakenings', unit: 'times', fmt: 0, band: [1, 2], src: 'Power usage', premise: true,
           v: [1, 2, 1, 1, 2, 1, 1, 2, 1, 1, 3, 5, 6, 6] },
         { label: 'Resting heart rate', unit: 'bpm', fmt: 0, band: [66, 74], src: 'Smartwatch',
           v: [70, 71, 69, 72, 70, 71, 70, 72, 71, 73, 77, 81, 84, 86] },
@@ -30,7 +30,7 @@ window.VelaPatient = (function () {
           v: [3.2, 3.4, 3.1, 3.5, 3.3, 3.0, 3.35, 3.25, 3.4, 3.1, 2.6, 2.1, 1.7, 1.4] },
         { label: 'Showers per week', unit: '', fmt: 0, band: [6, 7], src: 'Power usage', premise: true,
           v: [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 5, 4, 4] },
-        { label: 'Breath while talking', unit: 'pauses/min', fmt: 0, band: [2, 4], src: 'AI call',
+        { label: 'Breathing pauses while talking', unit: 'pauses/min', fmt: 0, band: [2, 4], src: 'AI call',
           v: [3, 3, 2, 3, 3, 2, 3, 3, 3, 2, 4, 6, 8, 9] }
       ],
 
@@ -47,7 +47,7 @@ window.VelaPatient = (function () {
 
       outlook: [
         { title: 'Frailty over the next 6 to 12 months', tone: 'medium', value: 'Slowly getting worse',
-          text: 'Walking 12% slower over 3 months, fewer showers, and a weaker voice.',
+          text: 'Walking speed down 12% over 3 months, fewer showers, and a weaker voice.',
           tags: ['At-home physical therapy', 'Nutrition assessment', 'Hearing test'] },
         { title: 'Local conditions', tone: 'high', value: 'Heat wave tomorrow',
           text: 'High of 34 °C in Mooca. She’s on a diuretic and lives alone, so her dehydration risk goes up.',
@@ -55,12 +55,12 @@ window.VelaPatient = (function () {
       ],
 
       sources: [
-        { name: 'AI call', freq: 'Mon, Wed, and Fri · 10:00', status: 'Last one today at 07:20 (extra, triggered by the alert)',
+        { name: 'AI call', freq: 'Mon, Wed, and Fri · 10:00', status: 'Last call today at 07:20 (extra call, triggered by the alert)',
           kpis: [['Duration', '6 min'], ['Speech rate', '−18%'], ['Breathing pauses', '9/min']],
-          quote: [['AI', 'Good morning, Mrs. Maria. How did you sleep?'], ['Maria', 'Badly, dear. When I lie down, I can’t catch my breath…', 'flag'], ['AI', 'Are your feet swollen?'], ['Maria', 'Yes, they are. I can’t even get my shoes on. *coughs*', 'flag']],
-          note: 'Next call: Friday, 10:00' },
+          quote: [['AI', 'Good morning, Mrs. Maria. How did you sleep?'], ['Maria', 'Not well, dear. When I lie down, I can’t catch my breath…', 'flag'], ['AI', 'Are your feet swollen?'], ['Maria', 'Yes, they are. I can’t even get my shoes on. *coughs*', 'flag']],
+          note: 'Next call: Friday at 10:00' },
         { name: 'WhatsApp good-morning message', freq: 'Every day · 07:00', status: 'Replied today at 08:40',
-          kpis: [['Replies this week', '7 of 7'], ['Average reply time', '8:40'], ['Her usual', '7:10']],
+          kpis: [['Replies this week', '7 of 7'], ['Replies around', '8:40'], ['Her usual', '7:10']],
           quote: [['Vela', 'Good morning, Maria! Júlia sent a photo from her graduation 🎓'], ['Maria', 'My granddaughter looks beautiful. I woke up tired today.', 'flag']],
           note: 'She’s replying later and later' },
         { name: 'Family and caregiver', freq: 'Anytime, by voice message, photo, or text', status: 'Last update yesterday at 19:40',
@@ -71,24 +71,24 @@ window.VelaPatient = (function () {
           kpis: [['Blood pressure', '142/88'], ['Resting HR', '86 bpm'], ['Falls', 'None']],
           note: 'Walking speed: 0.71 m/s (her usual: 0.9)' },
         { name: 'Home (power usage)', premise: true, freq: 'Continuous · only for seniors who live alone', status: 'Updated at 09:00',
-          kpis: [['Woke up', '06:10'], ['Her usual', '06:40'], ['Overnight', '6 times']],
-          note: 'The electric shower shows when she bathes: 4 times this week (usual: 7)' },
+          kpis: [['Got up', '06:10'], ['Her usual', '06:40'], ['Up at night', '6 times']],
+          note: 'Her electric shower shows when she showers: 4 times this week (her usual: 7)' },
         { name: 'Pharmacy and plan', freq: 'Refills and plan usage', status: 'Updated today',
           kpis: [['Furosemide', '9 days overdue'], ['New purchase', 'Ibuprofen'], ['Last visit', 'Nov 14']],
           note: 'Pharmacy and Avena plan data' }
       ],
 
       meds: [
-        { name: 'Furosemide', dose: '40 mg · once every morning', why: 'Diuretic (heart)', by: 'Dr. Ricardo Lemos, cardiologist', last: 'Oct 27', adherence: 40, flag: 'Ran out 9 days ago' },
+        { name: 'Furosemide', dose: '40 mg · every morning', why: 'Diuretic (heart)', by: 'Dr. Ricardo Lemos, cardiologist', last: 'Oct 27', adherence: 40, flag: 'Ran out 9 days ago' },
         { name: 'Losartan', dose: '50 mg · twice a day', why: 'Blood pressure', by: 'Dr. Ricardo Lemos', last: 'Nov 20', adherence: 92 },
         { name: 'Carvedilol', dose: '6.25 mg · twice a day', why: 'Heart', by: 'Dr. Ricardo Lemos', last: 'Nov 20', adherence: 90 },
         { name: 'Metformin', dose: '850 mg · twice a day', why: 'Diabetes', by: 'Dr. Helena Prado, family doctor', last: 'Nov 2', adherence: 88 },
         { name: 'Aspirin', dose: '100 mg · once a day', why: 'Prevention', by: 'Dr. Ricardo Lemos', last: 'Nov 2', adherence: 95 },
-        { name: 'Ibuprofen', dose: '400 mg · bought over the counter', why: 'Knee pain', by: 'No prescription', last: 'Nov 28', adherence: null, flag: 'Not recommended for her', novo: true }
+        { name: 'Ibuprofen', dose: '400 mg · over the counter', why: 'Knee pain', by: 'No prescription', last: 'Nov 28', adherence: null, flag: 'Not advised for her', novo: true }
       ],
       medAlerts: [
         { tone: 'high', title: 'Furosemide ran out 9 days ago', text: 'Without the diuretic, the body holds on to fluid. Delivery ordered for today.' },
-        { tone: 'high', title: 'Ibuprofen + heart failure', text: 'Anti-inflammatories cause fluid retention and weaken the effect of losartan and the diuretic. She was told to stop.' },
+        { tone: 'high', title: 'Ibuprofen + heart failure', text: 'Anti-inflammatories cause fluid retention and weaken the effect of losartan and the diuretic. She was advised to stop.' },
         { tone: 'medium', title: 'New medication in the last 30 days', text: 'Ibuprofen, bought over the counter on Nov 28.' }
       ],
 
@@ -98,8 +98,8 @@ window.VelaPatient = (function () {
         { name: 'Dr. Helena Prado', role: 'Family doctor · Avena network', info: 'Gets the clinical summary', init: 'HP' },
         { name: 'Dr. Ricardo Lemos', role: 'Cardiologist · Avena network', info: 'Last visit on Nov 14', init: 'RL' }
       ],
-      familyNote: 'Hi Ana! This week your mom slept worse and was more tired. Her heart medication (furosemide) had run out, and we’ve already ordered a delivery for today. She has a video visit at 14:30. If you can, stop by at lunch. If you need anything, just reply here.',
-      doctorNote: ['Maria Souza, 79 · HF, T2D, HTN', 'Last 3 days: sleep 4.8 h, nocturnal awakenings 6/night, resting HR 86 bpm (baseline 70), reported orthopnea and LE edema.', 'Furosemide not refilled in 9 days. Ibuprofen 400 mg since 11/28 (stopped today).', '30-day hospitalization risk: 72% (was 18%). Consider diuretic adjustment.'],
+      familyNote: 'Hi Ana! This week your mom hasn’t been sleeping well and has been more tired. Her heart medication (furosemide) ran out, and we’ve already ordered a delivery for today. She has a video visit at 14:30. If you can, stop by at lunch. Need anything? Just reply here.',
+      doctorNote: ['Maria Souza, 79 · HF, T2D, HTN', 'Last 3 days: sleep 4.8 h, nocturnal awakenings 6/night, resting HR 86 bpm (baseline 70), reported orthopnea and LE edema.', 'Furosemide not refilled in 9 days. Ibuprofen 400 mg since Nov 28 (stopped today).', '30-day hospitalization risk: 72% (was 18%). Consider diuretic adjustment.'],
       consents: [['AI calls', 'Mar 12, 2035'], ['WhatsApp', 'Mar 12, 2035'], ['Smartwatch and phone', 'Mar 12, 2035'], ['Power usage', 'Mar 15, 2035'], ['Sharing with family', 'Mar 12, 2035']],
 
       timeline: [
@@ -108,14 +108,14 @@ window.VelaPatient = (function () {
         { d: 'Dec 4', t: '19:40', type: 'family', title: 'Ana sent a voice message', text: '“She ate very little and was confused”' },
         { d: 'Dec 3', t: '10:12', type: 'call', title: 'Routine call', text: 'New cough and shorter sentences' },
         { d: 'Dec 2', t: '', type: 'watch', title: 'First night of poor sleep', text: '5.6 h, woke up 5 times' },
-        { d: 'Nov 28', t: '', type: 'pharmacy', title: 'Ibuprofen bought', text: 'Over the counter, for knee pain' },
-        { d: 'Nov 26', t: '', type: 'pharmacy', title: 'Furosemide not picked up', text: 'Scheduled refill didn’t happen' },
+        { d: 'Nov 28', t: '', type: 'pharmacy', title: 'Bought ibuprofen', text: 'Over the counter, for knee pain' },
+        { d: 'Nov 26', t: '', type: 'pharmacy', title: 'Furosemide not picked up', text: 'Scheduled refill was missed' },
         { d: 'Nov 21', t: '', type: 'vela', title: 'Vela intervention', text: 'High blood pressure 3 days in a row: routine video visit, dose unchanged' },
         { d: 'Nov 14', t: '', type: 'plan', title: 'Cardiology visit', text: 'Routine, no medication changes' },
         { d: 'Nov 9', t: '', type: 'vela', title: 'Vela intervention', text: 'Missed her evening meds 2 days in a row: AI adjusted the reminder' },
-        { d: 'Oct 22', t: '', type: 'vela', title: 'Vela intervention', text: 'No reply to the good-morning message for 2 days: AI called, it was a mild virus' },
-        { d: 'Jul 22', t: '', type: 'vela', title: 'Post-discharge period ended', text: '30 days without going back to the hospital' },
-        { d: 'Jun 22', t: '', type: 'plan', title: 'Hospital discharge', text: 'Start of 30-day follow-up' },
+        { d: 'Oct 22', t: '', type: 'vela', title: 'Vela intervention', text: 'No reply to the good-morning message for 2 days: AI called; it was a mild virus' },
+        { d: 'Jul 22', t: '', type: 'vela', title: 'Post-discharge period ended', text: '30 days with no readmission' },
+        { d: 'Jun 22', t: '', type: 'plan', title: 'Hospital discharge', text: 'Start of 30-day post-discharge follow-up' },
         { d: 'Jun 18', t: '', type: 'plan', title: 'Hospitalization', text: 'Decompensated heart failure · 4 days' }
       ]
     }
@@ -199,7 +199,7 @@ window.VelaPatient = (function () {
       '<div class="pv-ch"><div class="pv-eyebrow">Hospitalization risk · last 14 days</div></div>' +
       '<div class="rc-head"><span class="rc-now">' + p.risk + '%</span><span class="rc-was">was ' + p.prev + '% 7 days ago</span></div>' +
       chart(p.series, null, { w: 320, h: 150, min: 0, max: 80, axis: true, yAxis: true, grid: [0, 20, 40, 60, 80], cls: 'risk', zones: [[40, 80, 'z-high'], [20, 40, 'z-medium']] }) +
-      '<div class="rc-legend"><span><i class="lg-h"></i>High: 40% or more</span><span><i class="lg-m"></i>Medium: 20 to 39%</span></div>' +
+      '<div class="rc-legend"><span><i class="lg-h"></i>High: 40% or more</span><span><i class="lg-m"></i>Medium: 20–39%</span></div>' +
       '</section>';
 
     // plano em andamento
@@ -222,7 +222,7 @@ window.VelaPatient = (function () {
 
     // o normal dela x agora
     html += '<section class="pv-card span-3">' +
-      '<div class="pv-ch"><div><div class="pv-eyebrow">' + W.Her + ' baseline vs. now</div><p class="pv-sub">The gray band is ' + esc(W.poss) + ' baseline, learned over the past few months. Everything is compared with ' + W.her + ' own history, not with an average.</p></div></div>' +
+      '<div class="pv-ch"><div><div class="pv-eyebrow">' + W.Her + ' baseline vs. now</div><p class="pv-sub">The gray band is ' + esc(W.poss) + ' baseline, learned over the past few months. Everything is compared with ' + W.her + ' own history, not with a population average.</p></div></div>' +
       '<div class="pv-normal">' + M.normal.map(function (m) {
         var now = m.v[m.v.length - 1], out = now < m.band[0] || now > m.band[1];
         return '<div class="nm"><div class="nm-top"><span class="nm-l">' + esc(m.label) + '</span>' + (out ? '<span class="nm-flag">off baseline</span>' : '<span class="nm-ok">normal</span>') + '</div>' +

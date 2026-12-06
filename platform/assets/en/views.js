@@ -54,10 +54,10 @@ window.VelaViews = (function () {
       '<div class="wa-m in"><b class="wa-t">Your week in review</b>Your mom had a calm week: she slept well, answered every good-morning message, and talked with us on Monday, Wednesday, and Friday.<span class="wa-h">10:00</span></div>' +
       '<div class="wa-day">Today</div>' +
       '<div class="wa-m in">' + esc(d.familyNote) + '<span class="wa-h">07:40</span></div>' +
-      '<div class="wa-m out">Thank you! I’ll stop by at lunch and see if her medication came.<span class="wa-h">07:52 <em>✓✓</em></span></div>' +
-      '<div class="wa-m in">Sounds good, Ana. After the 14:30 visit, I’ll tell you what the doctor said.<span class="wa-h">07:53</span></div>' +
+      '<div class="wa-m out">Thanks! I’ll stop by at lunch and check whether her medication arrived.<span class="wa-h">07:52 <em>✓✓</em></span></div>' +
+      '<div class="wa-m in">Sounds good, Ana. After the 14:30 visit, I’ll let you know what the doctor said.<span class="wa-h">07:53</span></div>' +
       '</div>' +
-      '<div class="wa-quick" id="wa-quick"><button>How is she right now?</button><button>Did her meds arrive?</button><button>Can I join the visit?</button></div>' +
+      '<div class="wa-quick" id="wa-quick"><button>How is she doing right now?</button><button>Did her meds arrive?</button><button>Can I join the visit?</button></div>' +
       '<div class="wa-in" id="wa-in">' +
       '<span class="wa-plus">' + IC.plus + '</span>' +
       '<form class="wa-field" id="wa-form"><input id="wa-text" placeholder="Message" autocomplete="off"><span class="wa-cam">' + IC.cam + '</span></form>' +
@@ -74,15 +74,15 @@ window.VelaViews = (function () {
       '<span class="fa-pill"><i></i>Needs attention</span>' +
       '<div class="fa-hero-t"><small>Your mom</small><b>Maria Souza, 79</b><span>Updated today at 09:40</span></div></div>' +
 
-      '<div class="fa-now"><b>She slept worse and is more tired.</b> We’re on it: her heart medication arrives today, and she has a video visit at 14:30.</div>' +
+      '<div class="fa-now"><b>She’s been sleeping worse and is more tired.</b> We’re on it: her heart medication arrives today, and she has a video visit at 14:30.</div>' +
 
-      '<div class="fa-next"><span class="fa-next-i">' + IC.video + '</span><div><small>Next</small><b>Video visit · 14:30</b><span>Dr. Helena Prado</span></div><button class="fa-join" data-fa="consulta">Join her</button></div>' +
+      '<div class="fa-next"><span class="fa-next-i">' + IC.video + '</span><div><small>Next</small><b>Video visit · 14:30</b><span>Dr. Helena Prado</span></div><button class="fa-join" data-fa="consulta">Join</button></div>' +
 
       '<div class="fa-h">Her numbers</div>' +
       '<div class="fa-grid">' +
       '<div class="fa-k warn"><span class="fa-ki">' + IC.moon + '</span><small>Sleep last night</small><b>4h 48m</b><em>her usual: 7h</em></div>' +
-      '<div class="fa-k warn"><span class="fa-ki">' + IC.walk + '</span><small>Steps yesterday</small><b>1,400</b><em>usual: 3,200</em></div>' +
-      '<div class="fa-k ok"><span class="fa-ki">' + IC.pill + '</span><small>Medications</small><b>5 of 6</b><em>1 arrives today, 12:00</em></div>' +
+      '<div class="fa-k warn"><span class="fa-ki">' + IC.walk + '</span><small>Steps yesterday</small><b>1,400</b><em>her usual: 3,200</em></div>' +
+      '<div class="fa-k ok"><span class="fa-ki">' + IC.pill + '</span><small>Medications</small><b>5 of 6</b><em>1 arrives today at 12:00</em></div>' +
       '<div class="fa-k ok"><span class="fa-ki">' + IC.heart + '</span><small>Talked with Vela</small><b>7 of 7</b><em>days this week</em></div>' +
       '</div>' +
 
@@ -90,7 +90,7 @@ window.VelaViews = (function () {
       sleep.map(function (v, i) {
         return '<div class="fa-bar' + (v < 6.5 ? ' low' : '') + '"><em>' + num(v, 1) + '</em><i style="height:' + Math.round(v / maxS * 84) + 'px"></i><span>' + wkd[i] + '</span></div>';
       }).join('') + '<span class="fa-norm" style="bottom:' + Math.round(18 + 6.5 / maxS * 84) + 'px"></span></div>' +
-      '<div class="fa-cf">The line marks her usual: 6h 30m or more.</div></div>' +
+      '<div class="fa-cf">The line shows her usual: 6h 30m or more.</div></div>' +
 
       '<div class="fa-h">Today</div><div class="fa-card fa-tl">' +
       '<div class="ok"><time>07:20</time><span>Vela called her</span></div>' +
@@ -103,10 +103,10 @@ window.VelaViews = (function () {
       '<label class="done"><input type="checkbox" checked><span>Stop by at lunch</span></label>' +
       '<label><input type="checkbox"><span>Check that the medication arrived</span></label>' +
       '<label><input type="checkbox"><span>Put away the knee pain pills</span></label>' +
-      '<label><input type="checkbox"><span>Leave water nearby tomorrow (34 °C)</span></label></div>' +
+      '<label><input type="checkbox"><span>Leave water within reach tomorrow (34 °C)</span></label></div>' +
 
       '<div class="fa-share">' + '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>' +
-      '<span>Maria chose what you see: how she’s doing, medications, and appointments. Full conversations stay private to her.</span></div>' +
+      '<span>Maria chose what you see: how she’s doing, medications, and appointments. Her full conversations stay private.</span></div>' +
       '<div class="fa-pad"></div>' +
       '<nav class="fa-tab"><a class="on">' + IC.home + '<span>Home</span></a><a data-fa="agenda">' + IC.cal + '<span>Schedule</span></a><a data-fa="conversar">' + IC.chat + '<span>Chat</span></a><a data-fa="ajustes">' + IC.gear + '<span>Settings</span></a></nav>' +
       '</div></div>';
@@ -130,10 +130,10 @@ window.VelaViews = (function () {
     }
     function reply(q) {
       var t = q.toLowerCase(), a;
-      if (q === '__audio') a = 'Got your voice message, Ana. I noted that she <b>felt dizzy when standing up</b> and passed it on to the nurse, along with Dr. Helena’s summary. If it gets worse, let me know here.';
-      else if (/medic|meds|pill|furosemide|pharmacy|prescription/.test(t)) a = 'The furosemide left the pharmacy at 10:12 and <b>arrives by 12:00</b>. When you’re there, can you check that the white and blue box came?';
-      else if (/visit|appointment|doctor|join|video/.test(t)) a = 'Yes, you can! The visit is <b>today at 14:30</b> with Dr. Helena. I’ll send you the link 10 minutes before, here and in the app.';
-      else if (/how (is|’s|'s) (she|mom)|how (she|mom) is|right now|doing/.test(t)) a = 'This morning she said she’s tired, but has no chest pain. She’s still more short of breath than usual when she talks. <b>Nothing urgent</b>: the plan is the 14:30 visit.';
+      if (q === '__audio') a = 'Got your voice message, Ana. I noted that she <b>felt dizzy when she stood up</b> and passed it on to the nurse, along with Dr. Helena’s summary. If it gets worse, let me know here.';
+      else if (/medic|meds|pill|furosemide|pharmacy|prescription/.test(t)) a = 'The furosemide left the pharmacy at 09:12 and <b>should arrive by 12:00</b>. When you’re there, can you make sure the blue and white box arrived?';
+      else if (/visit|appointment|doctor|join|video/.test(t)) a = 'Yes, you can! The visit is <b>today at 14:30</b> with Dr. Helena. I’ll send you the link 10 minutes before it starts, here and in the app.';
+      else if (/how (is|’s|'s) (she|mom)|how (she|mom) is|right now|doing/.test(t)) a = 'This morning she said she was tired but had no chest pain. She’s still more short of breath than usual when she talks. <b>Nothing urgent</b> right now; the 14:30 visit is still the plan.';
       else if (/thank|thx|ok|great|cool/.test(t)) a = 'You’re welcome, Ana. I’m keeping an eye on her.';
       else a = 'Got it, Ana. I’ll add this to what we already know about your mom, and if it’s important, I’ll let the nurse know.';
       st.textContent = 'typing…'; st.classList.add('typing');
@@ -166,7 +166,7 @@ window.VelaViews = (function () {
     app.querySelectorAll('[data-fa]').forEach(function (b) {
       b.addEventListener('click', function () {
         var k = b.dataset.fa;
-        toast(k === 'consulta' ? 'Demo: Ana would join her mom’s video visit at 14:30.' : 'Demo: this tab isn’t in this version of the app.');
+        toast(k === 'consulta' ? 'Demo: Ana would join her mom’s video visit at 14:30.' : 'Demo: this tab isn’t available in this version of the app.');
       });
     });
   }
@@ -189,29 +189,29 @@ window.VelaViews = (function () {
 
   function doctor(app, p, d, toast) {
     var labs = [
-      ['Echocardiogram', 'LVEF 38%', 'Jun 2035, during hospitalization'],
+      ['Echocardiogram', 'LVEF 38%', 'Jun 2035, inpatient'],
       ['NT-proBNP', '1,450 pg/mL', 'Jun 21, 2035, at discharge'],
       ['Creatinine', '1.3 mg/dL', 'Aug 12, 2035'],
       ['Potassium', '4.6 mEq/L', 'Aug 12, 2035'],
       ['HbA1c', '7.4%', 'Oct 10, 2035']
     ];
     var hist = [
-      ['Jun 2035', 'Hospitalized for decompensated HF, 4 days. Discharged on furosemide 40 mg.'],
-      ['Jul 2035', '30-day post-discharge period with no readmission.'],
+      ['Jun 2035', 'Admitted for decompensated HF (4 days). Discharged on furosemide 40 mg.'],
+      ['Jul 2035', 'Completed 30-day post-discharge period without readmission.'],
       ['Nov 14', 'Cardiologist (Dr. Ricardo Lemos): routine visit, no medication changes.'],
-      ['Nov 21', 'Elevated BP 3 days in a row: routine video visit, dose unchanged.']
+      ['Nov 21', 'Elevated BP 3 consecutive days: routine video visit, no dose change.']
     ];
     var consider = [
       ['Off diuretic for 9 days, with signs of congestion', 'Furosemide 40 mg not refilled since Nov 26. Pharmacy delivery expected today at 12:00.'],
-      ['NSAID in a patient with HF on losartan', 'Ibuprofen 400 mg since Nov 28 for knee pain. Stopped today on Vela’s guidance.'],
-      ['No renal function or potassium labs in 4 months', 'Last drawn Aug 12. May be useful when restarting or adjusting the diuretic.'],
+      ['NSAID use in HF patient on losartan', 'Ibuprofen 400 mg since Nov 28 for knee pain. Vela advised stopping it today.'],
+      ['No renal function or potassium labs in 4 months', 'Last drawn Aug 12. Worth checking when restarting or adjusting the diuretic.'],
       ['Lives alone; heat wave tomorrow (34 °C)', 'Dehydration risk on a diuretic. Vela has already scheduled a hydration call.']
     ];
     var chips = ['Restart or adjust diuretic', 'Order labs', 'Refer to cardiologist', 'Nurse visit', 'Reassess in 48 h'];
 
     app.innerHTML =
       '<div class="dr">' +
-      '<div class="dr-bar"><span class="fm-logo"><svg class="vl" viewBox="0 0 1361.9 418.8" role="img" aria-label="Vela"><use href="#vela-logo"/></svg></span><span class="dr-bar-t">Clinical brief for the visit</span>' +
+      '<div class="dr-bar"><span class="fm-logo"><svg class="vl" viewBox="0 0 1361.9 418.8" role="img" aria-label="Vela"><use href="#vela-logo"/></svg></span><span class="dr-bar-t">Pre-visit clinical brief</span>' +
       '<span class="dr-who"><span class="initials"><svg viewBox="0 0 24 24" class="ui-ic"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1-3.6 3.7-5.5 7-5.5s6 1.9 7 5.5"/></svg></span><span><b>Family doctor</b><small>Plan network</small></span></span></div>' +
 
       '<header class="dr-head">' + photo(p.id, 'dr-av') +
@@ -262,8 +262,8 @@ window.VelaViews = (function () {
       '<textarea placeholder="E.g., restart furosemide 40 mg today; creatinine and potassium in 5 days"></textarea>' +
       '<button class="btn dark" id="send">Send to Vela <span class="arr">↗</span></button>' +
       '<div class="sv-t">Vela follows up</div><ul class="fl-l">' +
-      '<li>Calls at 24, 48, and 72 h: breathing, swelling, and sleep</li><li>Confirms the pharmacy refill</li><li>Resting HR and sleep from her smartwatch</li>' +
-      '<li class="b">Alerts you if breathing doesn’t improve in 48 h or resting HR goes above 95</li></ul></section>' +
+      '<li>Calls at 24, 48, and 72 h: breathing, swelling, and sleep</li><li>Confirms the pharmacy refill</li><li>Tracks resting HR and sleep from her smartwatch</li>' +
+      '<li class="b">Alerts you if breathing doesn’t improve in 48 h or resting HR rises above 95 bpm</li></ul></section>' +
       '</div>' +
       '<div class="dr-foot">Maria authorized sharing this brief with the plan network on Mar 12, 2035. Fictional data.</div>' +
       '</div>';

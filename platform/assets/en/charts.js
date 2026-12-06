@@ -4,9 +4,9 @@ window.VelaKPI = {
   portfolio: { alone: 402, postDischarge: 64, hospitalized: 7, replied: '96%' },
   highWeek: { in: 9, out: 4, withCare: 27 },
   bands: {
-    high: { care: 'Daily call, video visit within 24 h, family notified', drivers: [['Missing or late medication', 11], ['Routine changed (sleep, bathing, steps)', 9], ['Recent discharge', 7], ['Heat and lives alone', 5]] },
-    medium: { care: 'Call 3 times a week and medication review', drivers: [['Blood pressure or glucose out of range', 41], ['Routine changed', 37], ['Late medication', 33], ['Post-discharge', 28]] },
-    low: { care: 'Daily WhatsApp good-morning message and weekly call', drivers: [['Replied to Vela this week', '96%'], ['No change in 30 days', '1,018'], ['Smartwatch or phone connected', '74%']] }
+    high: { care: 'Daily call, video visit within 24 h, family notified', drivers: [['Missing or late medication', 11], ['Change in routine (sleep, bathing, steps)', 9], ['Recent discharge', 7], ['Heat while living alone', 5]] },
+    medium: { care: 'Calls 3 times a week, medication review', drivers: [['Blood pressure or glucose out of range', 41], ['Change in routine', 37], ['Late medication', 33], ['Post-discharge', 28]] },
+    low: { care: 'Daily WhatsApp good-morning message, weekly call', drivers: [['Replied to Vela this week', '96%'], ['No change in 30 days', '1,018'], ['Smartwatch or phone connected', '74%']] }
   },
   risk: { high: 32, medium: 139, low: 1141, wk: { high: 5, medium: -4, low: 9 }, up: 46, down: 61 },
   riskSpark: [26, 27, 27, 28, 26, 27, 27, 28, 29, 30, 31, 30, 31, 32],
@@ -25,7 +25,7 @@ window.VelaKPI = {
   upcoming: [
     { when: 'Tomorrow', date: 'Thu, Dec 6', tone: 'medium', title: 'Heat wave, 34 °C', text: '418 seniors on diuretics or living alone get a hydration call between 14:00 and 17:00.', tag: 'Scheduled by Vela' },
     { when: 'By Monday', date: 'Dec 6–10', tone: 'neutral', title: '5 hospital discharges expected', text: '7 of your members are in the hospital today. Anyone discharged starts the 30-day post-discharge program.', tag: 'Scheduled by Vela' },
-    { when: 'Holidays', date: 'Dec 24–Jan 1', tone: 'high', title: 'Network on a reduced schedule', text: 'Vela will move up appointments for 63 high- and medium-risk seniors to before Dec 22.', tag: 'Needs appointment slots in the network' }
+    { when: 'Holidays', date: 'Dec 24–Jan 1', tone: 'high', title: 'Network on a reduced schedule', text: 'Vela will move up appointments for 63 high- and medium-risk seniors to before Dec 22.', tag: 'Needs network appointment slots' }
   ],
   /* resultados */
   months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
@@ -93,7 +93,7 @@ window.VelaCharts = (function () {
         'H' + (x + bw / 2 - rr) + 'Q' + (x + bw / 2) + ' ' + top + ' ' + (x + bw / 2) + ' ' + (top + rr) + 'V' + base + 'Z"/>';
       if (!nar || hot || i % 3 === 0) s += '<text x="' + x + '" y="' + (y(hi(v)) - 5) + '" class="fcv' + (hot ? ' hot' : '') + '" text-anchor="middle">' + num(v, 1) + '</text>';
       var parts = F.days[i].split(' ');
-      if (!nar || i % 2 === 0) s += '<text x="' + x + '" y="' + (H - 15) + '" class="ax' + (i === 0 ? ' t' : '') + '" text-anchor="middle">' + (i === 0 && !nar ? 'tomorrow' : parts[0]) + '</text>' +
+      if (!nar || i % 2 === 0) s += '<text x="' + x + '" y="' + (H - 15) + '" class="ax' + (i === 0 ? ' t' : '') + '" text-anchor="middle">' + (i === 0 && !nar ? 'Tomorrow' : parts[0]) + '</text>' +
         '<text x="' + x + '" y="' + (H - 3) + '" class="ax d" text-anchor="middle">' + parts[1] + '</text>';
       s += '<rect class="hit" data-i="' + i + '" x="' + (pl + slot * i) + '" y="0" width="' + slot + '" height="' + H + '"/>';
     });

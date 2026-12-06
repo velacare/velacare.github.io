@@ -131,7 +131,7 @@ window.VelaViews = (function () {
     function reply(q) {
       var t = q.toLowerCase(), a;
       if (q === '__audio') a = 'Ouvi seu áudio, Ana. Anotei que ela <b>reclamou de tontura ao levantar</b> e passei para a enfermeira, junto com o resumo da Dra. Helena. Se piorar, me avise aqui.';
-      else if (/remédio|remedio|furosemida|farmácia/.test(t)) a = 'A furosemida saiu da farmácia às 10:12 e <b>chega até as 12h</b>. Quando você estiver lá, confere se veio a caixa branca e azul?';
+      else if (/remédio|remedio|furosemida|farmácia/.test(t)) a = 'A furosemida saiu da farmácia às 09:12 e <b>chega até as 12h</b>. Quando você estiver lá, confere se veio a caixa branca e azul?';
       else if (/consulta|médica|medica|entrar|vídeo|video/.test(t)) a = 'Pode sim! A consulta é <b>hoje às 14h30</b> com a Dra. Helena. Te mando o link 10 minutos antes, aqui e no app.';
       else if (/como (ela|a mãe|mae|mãe)|está agora|esta agora|como está|como esta/.test(t)) a = 'Agora de manhã ela disse que está cansada, mas sem dor no peito. O fôlego ao falar ainda está pior que o normal. <b>Nada de urgência</b>: o plano é a consulta das 14h30.';
       else if (/obrigad|valeu|ok|beleza/.test(t)) a = 'Por nada, Ana. Estou de olho nela por aqui.';

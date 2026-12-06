@@ -20,7 +20,7 @@ window.VelaHome = (function () {
       return '<div class="stl l-' + key + '"><span class="kc-sheen"></span>' +
         '<div class="stl-m"><strong>' + U.fmt(n) + '</strong><div class="t"><b><i class="sq i-' + key + '"></i>' + label + ' risk <small>' + pct(n) + '</small></b><span>' + range + ' · <em class="' + (wk > 0 ? (key === 'low' ? 'down' : 'up') : 'down') + '">' + chg(wk) + '</em> in 7 days</span></div></div>' +
         '<div class="kc-more"><div>' + b.drivers.map(function (d) { return '<div class="kc-row"><span>' + d[0] + '</span><b>' + d[1] + '</b></div>'; }).join('') +
-        '<button class="kc-row ask" data-ask="' + key + '"><span>Ask Vela how to take better care of this group</span><b>Ask ↗</b></button></div></div></div>';
+        '<button class="kc-row ask" data-ask="' + key + '"><span>Ask Vela how to better care for this group</span><b>Ask ↗</b></button></div></div></div>';
     }
 
     app.innerHTML =
@@ -35,10 +35,10 @@ window.VelaHome = (function () {
         [['Live alone', U.fmt(P.alone)], ['Post-discharge (30 days)', P.postDischarge], ['In the hospital today', P.hospitalized]]) +
       kc(2, 'High risk', R.high, pct(R.high), '<em class="up">+' + R.wk.high + '</em> in 7 days', C.spark(K.riskSpark, '#ae3a4e', 84, 28),
         [['Moved into high risk', K.highWeek.in], ['Moved out of high risk', K.highWeek.out], ['Visit or appointment already booked', K.highWeek.withCare + ' of ' + R.high]], 'hot') +
-      kc(3, 'Hospitalizations · 7 days', F.week, 'range ' + F.weekRange, 'peaks Thu and Fri, with the heat', C.spark(K.forecastSpark, '#72246e', 84, 28),
+      kc(3, 'Expected hospitalizations · 7 days', F.week, 'range ' + F.weekRange, 'heat drives a peak on Thu and Fri', C.spark(K.forecastSpark, '#72246e', 84, 28),
         [['From high-risk seniors', F.fromHigh + '%'], ['In a normal week', '9'], ['Next 30 days', F.month + ' (' + F.monthRange + ')']]) +
       kc(4, 'Need the team today', K.team.today, '', 'of ' + K.ops24.changes + ' changes noticed', C.spark(K.team.spark, '#6c675f', 84, 28),
-        [['Handled by Vela in 24 h', K.ops24.solved + ' of ' + K.ops24.changes], ['Time until the team takes over', K.team.takeover], ['Last 30 days', K.team.month + ' cases']]) +
+        [['Handled by Vela in 24 h', K.ops24.solved + ' of ' + K.ops24.changes], ['Time for the team to take over', K.team.takeover], ['Last 30 days', K.team.month + ' cases']]) +
       '</section>' +
 
       /* previsão + risco */
@@ -87,7 +87,7 @@ window.VelaHome = (function () {
         return '<div class="sv-row"><span>' + s[0] + '</span><div class="sv-bar"><i style="width:' + (s[1] / maxHow * 100) + '%"></i></div><b>' + s[1] + '</b></div>';
       }).join('') + '</div></section>' +
 
-      '<section class="box"><div class="box-h"><div><span class="mono">Coming days</span><h2>What could change the risk</h2><p>And what Vela has already set up</p></div></div>' +
+      '<section class="box"><div class="box-h"><div><span class="mono">Next few days</span><h2>What could change the risk</h2><p>And what Vela has already set up</p></div></div>' +
       '<div class="up-l">' + K.upcoming.map(function (u) {
         return '<div class="up-i t-' + u.tone + '"><div class="up-d"><b>' + u.when + '</b><span>' + u.date + '</span></div>' +
           '<div class="up-b"><b>' + u.title + '</b><p>' + u.text + '</p><span class="up-tag">' + u.tag + '</span></div></div>';

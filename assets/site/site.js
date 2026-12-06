@@ -255,7 +255,7 @@
     });
     sizeBody(); window.addEventListener('resize', sizeBody);
     var hint = document.getElementById('layerhint');
-    if(hint && window.matchMedia('(hover: none)').matches) hint.textContent = 'Toque em cada camada';
+    if(hint && window.matchMedia('(hover: none)').matches) hint.textContent = 'Tap each layer';
     if(!reduce){
       ltimer = setInterval(function(){
         if(touched) return;
@@ -337,7 +337,7 @@
   if(screens){
     rotator(screens, [].slice.call(screens.querySelectorAll('.scr-item')), {period:4600, delay:1400, hoverDelay:90, threshold:.3});
     var sh = document.getElementById('scrhint');
-    if(sh && window.matchMedia('(hover: none)').matches) sh.querySelector('span').textContent = 'Toque em cada tela';
+    if(sh && window.matchMedia('(hover: none)').matches) sh.querySelector('span').textContent = 'Tap each screen';
   }
   // ontologia: cada nó explica o seu papel; gira sozinho até alguém mexer
   var omap = document.getElementById('ontomap'), ocap = document.getElementById('ontocap');

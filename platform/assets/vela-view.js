@@ -24,7 +24,7 @@ window.VelaCentral = (function () {
   ];
   var POOL = [
     ['ia', 'Francisco Oliveira', 'avena', 'Bom-dia respondido. Passos de ontem no normal dele.'],
-    ['rede', 'Maria Souza', 'avena', 'Farmácia confirmou: a furosemida saiu às 10:12 e chega até as 12h.'],
+    ['rede', 'Maria Souza', 'avena', 'Farmácia confirmou: a furosemida saiu às 09:12 e chega até as 12h.'],
     ['ia', 'Sebastião Lima', 'avena', 'Pós-alta, dia 6: sem febre e comendo bem. Segue o plano de 30 dias.'],
     ['ia', 'Raimundo Santos', 'p2', 'Conta de luz da madrugada no normal: dormiu a noite toda.'],
     ['exc', 'Oswaldo Moreira', 'p2', 'Dor no peito relatada na ligação. Regra de urgência: SAMU acionado e família avisada.'],
