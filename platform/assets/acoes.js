@@ -61,7 +61,7 @@ window.VelaAcoes = (function () {
   var POSTNAMED = [['Sebastião Lima', 6, 'pneumonia'], ['Conceição Rodrigues', 19, 'cardíaca'], ['Irene Nascimento', 27, 'fratura']];
 
   function slug(name) { return name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '-'); }
-  var PHOTOS = ['maria-souza', 'jose-almeida', 'antonia-ferreira', 'sebastiao-lima', 'francisco-oliveira', 'lourdes-pereira', 'conceicao-rodrigues', 'geraldo-ribeiro', 'irene-nascimento', 'benedito-carvalho', 'joaquim-teixeira'];
+  var PHOTOS = ['maria-souza', 'jose-almeida', 'antonia-ferreira', 'sebastiao-lima', 'francisco-oliveira', 'lourdes-pereira', 'conceicao-rodrigues', 'geraldo-ribeiro', 'irene-nascimento', 'benedito-carvalho', 'joaquim-teixeira', 'helena-costa', 'raimundo-santos', 'aparecida-gomes', 'oswaldo-moreira'];
   function av(name) {
     var id = slug(name);
     return PHOTOS.indexOf(id) >= 0 ? '<span class="cv-av"><img src="assets/fotos/' + id + '.jpg" alt=""></span>'
